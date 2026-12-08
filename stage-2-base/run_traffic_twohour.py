@@ -139,7 +139,7 @@ def supervise(args):
                 "--candidate-budget", str(args.candidate_budget),
                 "--program-budget", str(args.program_budget), "--recovery-limit", "3",
                 "--focused-round", "--open-layer-exploration", "--device", "cuda:3"]
-            if args.task_driven:
+            if getattr(args, "task_driven", False):
                 command.append("--task-driven")
             else:
                 command.extend(["--research-set-setup", str(ROOT / "splits/traffic-research-1024-v1/manifest.json")])

@@ -43,13 +43,13 @@ def eligible(metrics, baseline):
             and metrics["recall"] > baseline["recall"])
 
 
-def compact_evaluation(value):
+def compact_evaluation(value, *, include_classes=True):
     result = {key: value[key] for key in ("version", "parent", "state_sha256",
-              "evaluation_set", "business_delta", "job_id", "scope", "seconds")
+              "evaluation_set", "business_delta", "job_id", "scope", "seconds", "weights_file")
               if key in value}
     metric = value.get("business", {})
     result["business"] = {key: metric[key] for key in METRICS if key in metric}
-    if "per_class" in metric:
+    if include_classes and "per_class" in metric:
         result["business"]["per_class"] = [
             {key: row[key] for key in ("class_id", "class_name", "tp", "fp", "fn",
                                        "precision", "recall") if key in row}
@@ -64,7 +64,8 @@ def compact_evaluation(value):
 
 def compact_batch(result):
     return {**result, "trials": [
-        {**row, **({"evaluation": compact_evaluation(row["evaluation"])}
+        {**{key: val for key, val in row.items() if key not in ("upstream_proof", "evaluation")},
+         **({"evaluation": compact_evaluation(row["evaluation"], include_classes=False)}
                   if "evaluation" in row else {})}
         for row in result.get("trials", [])]}
 
@@ -84,9 +85,10 @@ class TaskEvolution:
         if (self.atlas.summary["images"] != len(self.development)
                 or any(self.full_baseline[k] != self.atlas.summary[k] for k in ("tp", "fp", "fn"))):
             raise ValueError("W000 atlas/evidence does not match the frozen development population")
+        screen_names = set(self.names["screen"])
         self.baselines = {"full": self.full_baseline,
                           "screen": counts([x for x in self.baseline_cases
-                                            if x["image"] in set(self.names["screen"])])}
+                                            if x["image"] in screen_names])}
         self.manifests = {}
         for scope, names in self.names.items():
             path = self.root / (scope + "-manifest.json")
@@ -96,6 +98,8 @@ class TaskEvolution:
             else:
                 atomic_json(path, names, create=True)
             self.manifests[scope] = path
+        if not (self.root / "champion.json").exists():
+            atomic_json(self.root / "champion.json", self.champion())
 
     def _result_paths(self, scope):
         return sorted((self.root / scope).glob("W*/result.json"))
@@ -118,8 +122,17 @@ class TaskEvolution:
         return max(rows, key=lambda row: (row["business"]["recall"],
                                           row["business"]["precision"], row["version"]))
 
+    @staticmethod
+    def class_summary(atlas, class_id=None):
+        rows = atlas.class_stats()
+        if class_id is not None:
+            return [row for row in rows if row["class_id"] == class_id]
+        keys = ("class_id", "name", "threshold", "business_included", "gt", "tp", "fp",
+                "fn", "precision", "recall", "fn_types", "fp_types", "e01_gap_buckets")
+        return [{key: row[key] for key in keys if key in row} for row in rows]
+
     def initial(self):
-        return {"summary": self.atlas.summary, "class_stats": self.atlas.class_stats(),
+        return {"summary": self.atlas.summary, "class_stats": self.class_summary(self.atlas),
                 "scopes": {"fast": self.workspace.eval_manifest_images,
                            "screen": len(self.names["screen"]), "full": len(self.development)},
                 "baseline_screen": self.baselines["screen"],
@@ -141,7 +154,7 @@ class TaskEvolution:
                        if key in arguments}
             limit = min(int(arguments.get("limit", 20)), 40)
             if action == "summary":
-                value = {"summary": atlas.summary, "class_stats": atlas.class_stats()}
+                value = {"summary": atlas.summary, "class_stats": self.class_summary(atlas, arguments.get("class_id"))}
             elif action == "groups":
                 value = {"groups": atlas.groups(**filters, limit=limit)}
             elif action == "case":
@@ -206,6 +219,8 @@ class TaskEvolution:
                                              save_raw_predictions=raw)
                 if actual["images"] != names or actual["image_count"] != len(names):
                     raise ValueError("Candidate evaluator did not cover the exact manifest")
+                if actual["weights_sha256"] != sha256_file(weights):
+                    raise ValueError("Candidate evaluator weights hash mismatch")
                 analysis = business.analyze_cache(raw, ws.adapter.labels_dir(), self.profile,
                                                   names=names, device=str(ws.adapter.device))
                 metric = analysis["business"]
@@ -256,6 +271,8 @@ class TaskEvolution:
                             raise ValueError("Candidate evidence already exists with different bytes")
                     else:
                         shutil.copy2(source, dest)
+                atomic_json(evidence / "images.json", analysis["image_rows"])
+                atomic_json(evidence / "images_manifest.json", names)
                 atomic_json(evidence / "manifest.json", {"version": version,
                             "state_sha256": record["state_sha256"], "images": len(names),
                             "metric_scope": "business/user_thresholds@IoU.3",
@@ -275,16 +292,17 @@ class TaskEvolution:
         events = [x["event"] for x in ws.journal.verify()]
         candidates = [x["observation"]["version"] for x in events if x["kind"] == "candidate"
                       and not x["observation"].get("noop")]
-        fast = [compact_evaluation(x["observation"]) for x in events if x["kind"] == "evaluation"]
-        screen = [compact_evaluation(r) for r in self.results("screen")]
-        full = [compact_evaluation(r) for r in self.results("full")]
+        fast = [compact_evaluation(x["observation"], include_classes=False) for x in events if x["kind"] == "evaluation"]
+        screen = [compact_evaluation(r, include_classes=False) for r in self.results("screen")]
+        full = [compact_evaluation(r, include_classes=False) for r in self.results("full")]
         last = max((i for i, event in enumerate(events)
                     if event["kind"] in ("candidate", "evaluation")), default=-1)
         idle = sum(event["kind"] in ("program", "forward_capture", "case_intervention")
                    for event in events[last + 1:])
         best = self.champion()
         value = {"candidates": len(set(candidates)), "fast_evaluations": len(fast),
-                 "screen_evaluations": screen[-12:], "full_evaluations": full,
+                 "screen_evaluations": screen[-8:], "full_evaluations": full[-8:],
+                 "full_evaluation_count": len(full),
                  "best_full": compact_evaluation(best), "last_fast_evaluations": fast[-6:],
                  "analysis_without_edit": idle,
                  "best_error_summary": (self.atlas.summary if best["version"] == "W000"

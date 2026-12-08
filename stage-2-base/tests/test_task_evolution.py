@@ -25,11 +25,13 @@ class TaskEvolutionTests(unittest.TestCase):
         result = compact_batch({"trials": [{"ok": True, "version": "W001",
             "evaluation": {"version": "W001", "business": {"precision": .9,
             "recall": .8, "f1": .847, "tp": 10, "fp": 1, "fn": 2,
-            "confidence": {"raw": [1] * 1000}},
+            "confidence": {"raw": [1] * 1000},
+            "per_class": [{"class_id": 0, "precision": .9}]},
             "object_feedback": {"repaired_fn": 3, "broken_tp": 1}}}]})
         item = result["trials"][0]["evaluation"]
         self.assertEqual(item["business"]["precision"], .9)
         self.assertNotIn("confidence", item["business"])
+        self.assertNotIn("per_class", item["business"])
         self.assertEqual(item["object_feedback"]["repaired_fn"], 3)
 
 

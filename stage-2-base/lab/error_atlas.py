@@ -156,7 +156,7 @@ def build(stage1=STAGE1, output=ATLAS):
 
     totals = collections.Counter(row["kind"] for row in rows)
     expected = {key: aggregate[key] for key in ("tp", "fp", "fn")}
-    if dict(totals) != expected:
+    if {key: totals[key] for key in expected} != expected:
         raise ValueError(f"Atlas totals {dict(totals)} differ from business evaluator {expected}")
 
     per_class = {}

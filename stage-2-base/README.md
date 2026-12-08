@@ -10,7 +10,7 @@
 
 ```bash
 cd stage-2-base
-../yolo1/bin/python -I -B -m unittest discover -s tests -p 'test_task_evolution.py'
+../yolo1/bin/python -I -B run_tests.py --pattern 'test_task_evolution.py'
 ../yolo1/bin/python -B -m lab.error_atlas
 ```
 

@@ -1198,7 +1198,9 @@ def _run_locked(args, run_root, steps, *, client_factory=None):
         error = {"code": type(caught).__name__, "message": str(caught)[:1000]}
         raise
     finally:
-        if (evolution is not None and state_name != "blocked"
+        if (evolution is not None and state_name in {"astra_concluded", "decision_budget_finished",
+                "round_saved_time_bound", "round_success_budget_finished",
+                "project_call_budget_finished", "round_api_cost_budget_finished"}
                 and not session.snapshot().get("pending") and not args.prepare_only):
             try:
                 evolution.finalize()
