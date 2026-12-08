@@ -1,0 +1,37 @@
+{
+  "runs/paper_conservative/global_full13356": {
+    "images": 13356,
+    "ap_match_differences": 0,
+    "fixed_match_differences": 0,
+    "comparison": "historical CPU IoU/matching vs saved actual GPU matching",
+    "examples": []
+  },
+  "runs/paper_conservative/global_paper_gate_full13356": {
+    "images": 13356,
+    "ap_match_differences": 0,
+    "fixed_match_differences": 0,
+    "comparison": "historical CPU IoU/matching vs saved actual GPU matching",
+    "examples": []
+  },
+  "runs/paper_conservative/native_control_full13356": {
+    "images": 13356,
+    "ap_match_differences": 0,
+    "fixed_match_differences": 0,
+    "comparison": "historical CPU IoU/matching vs saved actual GPU matching",
+    "examples": []
+  },
+  "runs/fixed_default_suite/val_coco_part_4/shipped_gate_only": {
+    "images": 13356,
+    "ap_match_differences": 0,
+    "fixed_match_differences": 0,
+    "comparison": "historical CPU IoU/matching vs saved actual GPU matching",
+    "examples": []
+  },
+  "runs/fixed_default_suite/val_coco_part_4/paper_gate_only": {
+    "images": 13356,
+    "ap_match_differences": 0,
+    "fixed_match_differences": 0,
+    "comparison": "historical CPU IoU/matching vs saved actual GPU matching",
+    "examples": []
+  }
+}

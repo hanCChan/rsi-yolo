@@ -1,0 +1,2396 @@
+{
+  "generation": 3,
+  "plan": {
+    "assignments": {
+      "D": "T0",
+      "E": "T1",
+      "U": "T0",
+      "V": "T1"
+    },
+    "created": 1796401052.5149117,
+    "generation": 3,
+    "mode": "pairs",
+    "rationale": "本代采用pairs，避免四人重复共享目标的只读审计，同时保留发现—求解—独立验证的协作链路。两线都以已评测champion W003为真实父模型，新增P/R收益必须相对父模型及当前global best核验，不能继承W000旧收益或用mAP替代P/R。D/U与E/V交换诊断程序、反例和独立预测；候选创建者之外的研究者须在结果揭示前提交独立预测，重要机制干预也须先公开冻结可检验预测。每个候选先freeze_prediction，再evaluate_candidate或compare_candidate_errors，随后读取prediction_status，分别比较内部变化、对象身份、P/R方向与副作用，不改写原预测。共同最低验收契约由V牵头、U复核：绑定状态哈希、manifest、推理配置、坐标编码、原pred_index及唯一内部身份；program 4恢复16/16来源FN只是覆盖改善，不等于原GT或正式匹配已验证。评价器规则不可读时请求宿主授权提供可信规则，不搜索隔离外路径。处理固定128图盲区：E0核验目标及阴性对照；E1使用完整FN子类型、类别、尺度、置信度尾部与真实邻近对象的区分队列；E2保持固定128协议作回归和晋升门槛；先查询E3预冻结开发面板是否真实存在，不存在则在宿主授权下结果揭示前登记独立面板的选样规则与manifest；E4仅在获准预算与权限后进行同协议全量确认。E1/E3局部收益不能替代E2晋升条件，也不能把研究集误称保留评估集。当前没有data views，所有track均使用null；需要新view时先propose_data_view，不虚构已有面板。禁止借盲区反复扫描阈值或幅值；依据真实计算证据选择最小可区分实验。每条线交付版本化诊断/预测程序、真实job/program/hash与失败或空结果，并将数学关系、观察、机制假设、反例和工具经验分开记录；允许本代无新champion，但不能以数据量或工具数量宣称研究能力提升。",
+    "schema_version": 1,
+    "tracks": [
+      {
+        "control": false,
+        "data_view": null,
+        "focus": "检验高IoU定位误差究竟来自回归距离分布的尺寸/中心误差、neck/backbone特征不足，还是分类分数与候选定位质量排序失配。先核验真实回归通道、DFL/解码及运行分支，再在固定image/level/anchor/class上联合读取共享特征、回归分支特征、距离分布和解码框；比较正确单检、定位FN、同对象重复候选及不同GT邻近对照。依据观测选择可证伪的分支或跨层反事实，检验能否提高目标对象高IoU匹配且保留W003工作点TP；不默认回归偏置或某个层是根因。",
+        "id": "T0",
+        "mode": "A",
+        "rationale": "W003保留当前最佳已记录P/R，适合研究如何修复尚未解决的定位问题而不撤销已有收益。所报W003与W000 mAP50–95为0.5413281209与0.5955291377，提示约0.0542的差距，但知识21要求先核对集合与协议，尤其缺少W000同协议固定128图mAP50–95；不能把该差距直接解释为普遍定位退化。继承知识20的条件性尺寸/中心分解，仅作待验证数学工具；知识7说明定位改善对象数不保证P/R改善，因此必须跟踪IoU阈值跨越和实际匹配。复用program 4完整FN队列及program 5/6通过身份核验的候选，隔离类别8 TP pred_index=4失败引用，不沿用知识5/6中未经后续核验的anchor9188绑定。W000仅作为历史机制控制，使用时显式记录control=true、版本和来源，不作为新增收益参照；若需要独立W000研究track，另行修订计划。优先形成内部误差的预测与干预证据，而非重复W003/W007/W008式bias消融。",
+        "target": "W003"
+      },
+      {
+        "control": false,
+        "data_view": null,
+        "focus": "检验固定线性分类投影上的低响应扰动编辑能否选择性降低错误类别输出，同时保留正确类别TP及邻近真实对象。继承E的开放claim及program 5–8，补充独立同level类别16 TP、类别11 TP/FP和不同图像对照；分别测量目标logit、稠密响应扩散、TP/FP扰动分布、两阶段top-k身份与最终匹配。先核验父tensor真实shape/dtype并修复归档兼容性，再按证据决定采用约束投影、不同层或跨层方法；方向选择与幅值选择分开，不以存储特征约束残差或排名翻转替代去除FP的证据。",
+        "id": "T1",
+        "mode": "B",
+        "rationale": "知识30已验证anchor9142上的类别11 FP与类别16 TP共存，偏置项反而偏向正确类别；知识33/34表明有限TP约束不保证响应局部性，响应代价方向只在存储特征上缓解扩散。知识35记录program 8归档因架构不兼容未产生候选，故本线首先区分构造、提交、真实前向和任务验证四个状态，不能将修复提交算作机制成功。用户给出的W010 host-repaired/W011 host-control及TP/FP选择性结论作为待读取的历史线索：先读取真实registry、episode和评价协议；当前population中W011仅有mAP50–95，不能编造其P/R或独立预测。E负责继承开放claim，V独立检验归档、身份、选择性及评价可见性，双方均可提出编辑。分类线不承担修复mAP50–95差距的承诺；定位问题由T0独立研究。",
+        "target": "W003"
+      }
+    ],
+    "workers": 4
+  },
+  "budget": {
+    "limits": {
+      "candidates": 100,
+      "decisions": 48,
+      "evaluations": 80,
+      "forwards": 240,
+      "programs": 100
+    },
+    "used": {
+      "candidates": 0,
+      "decisions": 48,
+      "evaluations": 0,
+      "forwards": 7,
+      "programs": 5
+    },
+    "remaining": {
+      "candidates": 100,
+      "decisions": 0,
+      "evaluations": 80,
+      "forwards": 233,
+      "programs": 95
+    }
+  },
+  "champion": {
+    "champion": "W003",
+    "history": [
+      {
+        "best_new": null,
+        "candidates": 0,
+        "champion": "W003",
+        "created": 1796365615.4028468,
+        "generation": 1,
+        "promoted": null,
+        "status": "no_candidate"
+      },
+      {
+        "best_new": null,
+        "candidates": 0,
+        "champion": "W003",
+        "created": 1796366838.6427155,
+        "generation": 2,
+        "promoted": null,
+        "status": "no_candidate"
+      },
+      {
+        "best_new": null,
+        "candidates": 0,
+        "champion": "W003",
+        "created": 1796401735.7205493,
+        "generation": 3,
+        "promoted": null,
+        "status": "no_candidate"
+      }
+    ],
+    "metrics": {
+      "f1": 0.8087912087912088,
+      "map50": 0.7959683501492673,
+      "map50_95": 0.5413281208977685,
+      "map50_95_128": 0.5120699658072562,
+      "map50_95_128_source": "fixed_128",
+      "map50_95_source": "full_13356",
+      "precision": 0.7650727650727651,
+      "recall": 0.8578088578088578
+    },
+    "schema_version": 1
+  },
+  "selection": {
+    "best_new": null,
+    "best_new_for_diagnostics": null,
+    "candidates": [],
+    "fingerprint": "{\"best_new\":null,\"global_best\":\"W003\",\"promoted\":null}",
+    "generation": 3,
+    "global_best": "W003",
+    "global_best_metrics": {
+      "f1": 0.8087912087912088,
+      "map50": 0.7959683501492673,
+      "map50_95": 0.5413281208977685,
+      "map50_95_128": 0.5120699658072562,
+      "map50_95_128_source": "fixed_128",
+      "map50_95_source": "full_13356",
+      "precision": 0.7650727650727651,
+      "recall": 0.8578088578088578
+    },
+    "input_fingerprint": "84b1667fdb68715f4a8868cf0b14875c87fed63bdcf6347a1f4f350ceb311521",
+    "plan": {
+      "assignments": {
+        "D": "T0",
+        "E": "T1",
+        "U": "T0",
+        "V": "T1"
+      },
+      "created": 1796401052.5149117,
+      "generation": 3,
+      "mode": "pairs",
+      "rationale": "本代采用pairs，避免四人重复共享目标的只读审计，同时保留发现—求解—独立验证的协作链路。两线都以已评测champion W003为真实父模型，新增P/R收益必须相对父模型及当前global best核验，不能继承W000旧收益或用mAP替代P/R。D/U与E/V交换诊断程序、反例和独立预测；候选创建者之外的研究者须在结果揭示前提交独立预测，重要机制干预也须先公开冻结可检验预测。每个候选先freeze_prediction，再evaluate_candidate或compare_candidate_errors，随后读取prediction_status，分别比较内部变化、对象身份、P/R方向与副作用，不改写原预测。共同最低验收契约由V牵头、U复核：绑定状态哈希、manifest、推理配置、坐标编码、原pred_index及唯一内部身份；program 4恢复16/16来源FN只是覆盖改善，不等于原GT或正式匹配已验证。评价器规则不可读时请求宿主授权提供可信规则，不搜索隔离外路径。处理固定128图盲区：E0核验目标及阴性对照；E1使用完整FN子类型、类别、尺度、置信度尾部与真实邻近对象的区分队列；E2保持固定128协议作回归和晋升门槛；先查询E3预冻结开发面板是否真实存在，不存在则在宿主授权下结果揭示前登记独立面板的选样规则与manifest；E4仅在获准预算与权限后进行同协议全量确认。E1/E3局部收益不能替代E2晋升条件，也不能把研究集误称保留评估集。当前没有data views，所有track均使用null；需要新view时先propose_data_view，不虚构已有面板。禁止借盲区反复扫描阈值或幅值；依据真实计算证据选择最小可区分实验。每条线交付版本化诊断/预测程序、真实job/program/hash与失败或空结果，并将数学关系、观察、机制假设、反例和工具经验分开记录；允许本代无新champion，但不能以数据量或工具数量宣称研究能力提升。",
+      "schema_version": 1,
+      "tracks": [
+        {
+          "control": false,
+          "data_view": null,
+          "focus": "检验高IoU定位误差究竟来自回归距离分布的尺寸/中心误差、neck/backbone特征不足，还是分类分数与候选定位质量排序失配。先核验真实回归通道、DFL/解码及运行分支，再在固定image/level/anchor/class上联合读取共享特征、回归分支特征、距离分布和解码框；比较正确单检、定位FN、同对象重复候选及不同GT邻近对照。依据观测选择可证伪的分支或跨层反事实，检验能否提高目标对象高IoU匹配且保留W003工作点TP；不默认回归偏置或某个层是根因。",
+          "id": "T0",
+          "mode": "A",
+          "rationale": "W003保留当前最佳已记录P/R，适合研究如何修复尚未解决的定位问题而不撤销已有收益。所报W003与W000 mAP50–95为0.5413281209与0.5955291377，提示约0.0542的差距，但知识21要求先核对集合与协议，尤其缺少W000同协议固定128图mAP50–95；不能把该差距直接解释为普遍定位退化。继承知识20的条件性尺寸/中心分解，仅作待验证数学工具；知识7说明定位改善对象数不保证P/R改善，因此必须跟踪IoU阈值跨越和实际匹配。复用program 4完整FN队列及program 5/6通过身份核验的候选，隔离类别8 TP pred_index=4失败引用，不沿用知识5/6中未经后续核验的anchor9188绑定。W000仅作为历史机制控制，使用时显式记录control=true、版本和来源，不作为新增收益参照；若需要独立W000研究track，另行修订计划。优先形成内部误差的预测与干预证据，而非重复W003/W007/W008式bias消融。",
+          "target": "W003"
+        },
+        {
+          "control": false,
+          "data_view": null,
+          "focus": "检验固定线性分类投影上的低响应扰动编辑能否选择性降低错误类别输出，同时保留正确类别TP及邻近真实对象。继承E的开放claim及program 5–8，补充独立同level类别16 TP、类别11 TP/FP和不同图像对照；分别测量目标logit、稠密响应扩散、TP/FP扰动分布、两阶段top-k身份与最终匹配。先核验父tensor真实shape/dtype并修复归档兼容性，再按证据决定采用约束投影、不同层或跨层方法；方向选择与幅值选择分开，不以存储特征约束残差或排名翻转替代去除FP的证据。",
+          "id": "T1",
+          "mode": "B",
+          "rationale": "知识30已验证anchor9142上的类别11 FP与类别16 TP共存，偏置项反而偏向正确类别；知识33/34表明有限TP约束不保证响应局部性，响应代价方向只在存储特征上缓解扩散。知识35记录program 8归档因架构不兼容未产生候选，故本线首先区分构造、提交、真实前向和任务验证四个状态，不能将修复提交算作机制成功。用户给出的W010 host-repaired/W011 host-control及TP/FP选择性结论作为待读取的历史线索：先读取真实registry、episode和评价协议；当前population中W011仅有mAP50–95，不能编造其P/R或独立预测。E负责继承开放claim，V独立检验归档、身份、选择性及评价可见性，双方均可提出编辑。分类线不承担修复mAP50–95差距的承诺；定位问题由T0独立研究。",
+          "target": "W003"
+        }
+      ],
+      "workers": 4
+    },
+    "promoted": null,
+    "rejected": [],
+    "revision": 1,
+    "rule": "promotion requires Pareto improvement over the real parent and global best via either: (a) the fixed 128-image P/R protocol, or (b) dev_8381 P/R while 128-image metrics do not regress.  No duplicate.  Independent prediction frozen before evaluation.  Formal activation confirmed by promotion_gate on dev_8381.",
+    "schema_version": 1,
+    "status": "no_candidate",
+    "supersedes": null,
+    "unevaluated": [],
+    "written_at": 1796401735.7200487,
+    "written_reason": "generation"
+  },
+  "sessions": {
+    "dm-g1-D-r1": {
+      "decisions": 2,
+      "pending": false
+    },
+    "dm-g1-D": {
+      "decisions": 1,
+      "pending": false
+    },
+    "dm-g1-E-r1": {
+      "decisions": 4,
+      "pending": false
+    },
+    "dm-g1-E": {
+      "decisions": 1,
+      "pending": false
+    },
+    "dm-g1-U-r1": {
+      "decisions": 2,
+      "pending": false
+    },
+    "dm-g1-U": {
+      "decisions": 1,
+      "pending": false
+    },
+    "dm-g1-V-r1": {
+      "decisions": 3,
+      "pending": false
+    },
+    "dm-g1-V": {
+      "decisions": 3,
+      "pending": false
+    },
+    "dm-g2-D-r1": {
+      "decisions": 3,
+      "pending": false
+    },
+    "dm-g2-E-r1": {
+      "decisions": 8,
+      "pending": false
+    },
+    "dm-g2-U-r1": {
+      "decisions": 2,
+      "pending": false
+    },
+    "dm-g2-V-r1": {
+      "decisions": 6,
+      "pending": false
+    },
+    "dm-g2-V-r2": {
+      "decisions": 4,
+      "pending": false
+    },
+    "dm-v2-g1-D": {
+      "decisions": 12,
+      "pending": false
+    },
+    "dm-v2-g1-E": {
+      "decisions": 12,
+      "pending": false
+    },
+    "dm-v2-g1-U": {
+      "decisions": 12,
+      "pending": false
+    },
+    "dm-v2-g1-V": {
+      "decisions": 12,
+      "pending": false
+    },
+    "dm-v2-g2-D": {
+      "decisions": 10,
+      "pending": false
+    },
+    "dm-v2-g2-E-cont": {
+      "decisions": 3,
+      "pending": false
+    },
+    "dm-v2-g2-E": {
+      "decisions": 16,
+      "pending": false
+    },
+    "dm-v2-g2-U": {
+      "decisions": 4,
+      "pending": false
+    },
+    "dm-v2-g2-V": {
+      "decisions": 15,
+      "pending": false
+    },
+    "dm-v2-g3-D-cont": {
+      "decisions": 1,
+      "pending": false
+    },
+    "dm-v2-g3-D": {
+      "decisions": 10,
+      "pending": false
+    },
+    "dm-v2-g3-E-cont-r1": {
+      "decisions": 3,
+      "pending": false
+    },
+    "dm-v2-g3-E-cont-r2": {
+      "decisions": 2,
+      "pending": false
+    },
+    "dm-v2-g3-E-cont": {
+      "decisions": 4,
+      "pending": false
+    },
+    "dm-v2-g3-E": {
+      "decisions": 6,
+      "pending": false
+    },
+    "dm-v2-g3-U-cont": {
+      "decisions": 1,
+      "pending": false
+    },
+    "dm-v2-g3-U": {
+      "decisions": 12,
+      "pending": false
+    },
+    "dm-v2-g3-V-cont": {
+      "decisions": 2,
+      "pending": false
+    },
+    "dm-v2-g3-V": {
+      "decisions": 7,
+      "pending": false
+    },
+    "dm-v2-learn-g1": {
+      "decisions": 3,
+      "pending": false
+    },
+    "dm-v2-plan-g2": {
+      "decisions": 2,
+      "pending": false
+    },
+    "dm-v2-plan-g3": {
+      "decisions": 2,
+      "pending": false
+    }
+  },
+  "data_programs": [
+    {
+      "id": 10,
+      "name": "t0_fixed_anchor_regression_decode_capture_v1.0.0_requires_review",
+      "description": "W003单张批准研究图像20260814601946ra00000979.jpg的共享特征、回归末层输入输出、实际解码调用及输出联合只读采集。宿主job p-742b1a3c744cbed1，program_sha256=a0d97cdeade51431034567315272a0737b58008b885c8abe577fff29b959f9c7，exit_code=0；融合前1092个参数/缓冲tensor与W003状态档案逐项一致，state_sha256=96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7。观测配置float/eval/fused、max_det=300、agnostic_nms=False；checkpoint max_det=100，不代表正式评价协议。实际head为Detect，reg_max=1，end2end=True、export=False；记录dfl为Identity且真实调用经过dfl.forward、decode_bboxes及_get_decode_boxes。固定level1/cell[45,19]/来源anchor9035的四通道输出为[5.2590417862,0.6454831958,2.4485495090,1.0812697411]，另保存不同来源GT1的level0/anchor4714对照，不能视为目标GT2的TP。尚未数值核验通道语义、完整解码、坐标变换、当前前向与存储预测的严格身份或正式GT匹配。保存regression_decode_capture_v1.json，sha256=8c5d4876293c33e8f9e25f8d5c313b03b04ad22e1447a355c3df8083a9127b3e；NPZ sha256=c2f1114ff79516aadf8c8ed05b7f4df8d35fe2a20ab54a7ee444fb8b4f4aec0e；actual_head_sources_v1.txt sha256=75edf40debc34392aa8f9fc678a05851c305bef2fb72e362af74a3146bbef0b2。另保存program5身份来源、目标cases/predictions和图像metadata。源码方法包装仅记录并原样返回结果，无数值干预。复现使用宿主保存代码、相同W003 model/state/manifest/input/evidence及program5只读挂载；分析可复用保存数组，无须新增前向。原GT未独立核验；当前requires_review，不将exit_code=0等同全部身份验证。无编辑、候选、评价或机制因果结论。",
+      "author": "Astra-U",
+      "status": "unverified",
+      "parent_id": 5,
+      "version": "1.0.0",
+      "files": [
+        "actual_head_sources_v1.txt",
+        "regression_decode_capture_v1.json",
+        "regression_decode_capture_v1.npz",
+        "source_identity_v1.json",
+        "source_images.json",
+        "target_cases.jsonl",
+        "target_predictions.jsonl"
+      ],
+      "validation": "unverified"
+    },
+    {
+      "id": 9,
+      "name": "t0_joint_capture_dependency_audit_v1.0.0_requires_review",
+      "description": "继承program 4的W003观测队列依赖，支持回答固定候选身份后的定位几何与分类/定位排序问题，但本程序仅完成联合采集前的依赖和参考源码诊断。宿主真实job p-1df9932fab352d77，program_sha256=62cb85c18b4799ad7b258eb1f8a0f9351dbb6228be631fdc115f5f5936d397ed，exit_code=0。明确挂载program 4/5；读取/research/evidence的manifest.json、images_manifest.json、images.json及program 4 metadata和program 5 identity，保留来源内容与哈希。输出/out/t0_joint_capture_dependencies_v1.json，sha256=6cbe758f999473898f1f437f86806a8afa96f760e37e579a372b62ec36f3b82b；另有可读README及八个Detect参考方法源码/哈希。使用宿主保存代码和相同W003证据、program 4/5挂载复现。报告status=requires_review；登记状态以宿主返回为准。八个参考方法读取成功不证明与W003实际运行实现绑定。对已提供单图20260814601822ra00000276.jpg的五组历史/当前分数进行算术检查，五组差均超过1e-5；类别11历史pred_index=3差为-0.00017680227756500244，完整身份仍未验证。另保留历史失败引用20260814601837ra00000151.jpg类别8 TP pred_index=4，不能绑定anchor9188。适用范围仅这些明确来源与已提供观测；未加载模型、未前向、未编辑或评价。未核验实际DFL/解码、坐标变换、原GT及正式匹配，不证明误差根因、任务收益或诊断效率改善。",
+      "author": "Astra-D",
+      "status": "unverified",
+      "parent_id": 4,
+      "version": "1.0.0",
+      "files": [
+        "README_t0_dependencies_v1.txt",
+        "reference_Detect___init__.py",
+        "reference_Detect__get_decode_boxes.py",
+        "reference_Detect__inference.py",
+        "reference_Detect_decode_bboxes.py",
+        "reference_Detect_forward.py",
+        "reference_Detect_forward_head.py",
+        "reference_Detect_get_topk_index.py",
+        "reference_Detect_postprocess.py",
+        "t0_joint_capture_dependencies_v1.json"
+      ],
+      "validation": "unverified"
+    },
+    {
+      "id": 8,
+      "name": "classification_dense_response_projection_edit_v1.0.0_requires_review",
+      "description": "继承program 6/7，在W003已存储level1分类特征上构造探索性row11解析编辑。真实job p-5e19510c41f59aff，program_sha256=869f6b721a240f8df7dfeaaacaeaab6ab02c7fb8c97d2bf8668317e389eb2eb9，exit_code=0。核验来源哈希及W003状态，保护另外20个身份核验TP位置、目标anchor9142类别11 logit降低0.5，以未中心化稠密二阶矩及固定正则化构造方向。47328位置RMS由0.2189133095降至0.0277055287，最大正向变化由3.9075469278降至0.2086112509；参数范数由0.1241968744升至0.2142708650。float32归档目标变化−0.5000000071、保护最大残差5.2325456e−8。归档classification_dense_response_row11_v1.npz，sha256=50632a7308eff2944c17b777837e55f538c3bc367a7bda82f01377f425ad939a，键param:model.23.one2one_cv3.1.2.weight，shape=[20,256]；与真实父模型tensor兼容性仍须submit_replacements验证。报告classification_dense_response_projection_edit_v1.json，sha256=179557807a426da7ee59d69b70c8979c29febf7ab7545e739b46c858840fc22f；方向归档sha256=f42ce1acf5d50cb99f7771d65ddb832da51baa850833d72132958cde61ac01f2。复现使用宿主保存代码和同一program 6/7只读挂载。排除目标图像的响应代价仍使用目标特征约束，不是独立验证，完整诊断尚待读取。来源注册unverified、GT和正式推理协议未独立核验。没有模型加载、编辑后前向或评价；数学与存储特征残差不等于任务安全性或P/R收益。",
+      "author": "Astra-E",
+      "status": "unverified",
+      "parent_id": 7,
+      "version": "1.0.0",
+      "files": [
+        "classification_dense_response_projection_edit_v1.json",
+        "classification_dense_response_row11_v1.npz",
+        "classification_response_directions_v1.npz"
+      ],
+      "validation": "unverified"
+    },
+    {
+      "id": 7,
+      "name": "classification_projection_feasibility_audit_v1.0.0_requires_review",
+      "description": "W003 program 6特征产物的只读审计与约束投影解析可行性分析。宿主作业exit_code=0，program_sha256=ae2146adebf09902664a2e8649d3bd64cedf09b1b639fe3f68bd539bdd493cec；输出classification_projection_feasibility_audit_v1.json，sha256=14be8de9fd658ff98b65f67edf1da4c2777c242cbe4032743441b95f4de0e750。程序核验program 6 JSON/NPZ来源哈希与W003状态身份，审计24图114/115预测匹配、39条level1身份；20260814601837ra00000151.jpg pred_index=4仍失败并隔离。来源level1 TP共21条，类别11为2条，类别16为1条且就是目标，无独立类别16 TP对照。解析研究仅改分类末层row11权重、保持偏置及其他行不变：排除目标自身的row11保护约束，保护另外20个不同TP anchor，计算C d=0、f_target d=-0.5的最小参数范数方向。保护矩阵rank=20，目标零空间相对范数0.540387，编辑范数0.124197、相对row11权重范数0.0646245，float64约束残差约1e-15。存储稠密特征上的预测扰动覆盖47328位置，28484位置绝对变化>0.1，最大正向变化3.907547；这是解析扩散风险，不是已执行干预或FP结果。来源TP/GT与正式协议未独立核验，program 6注册仍unverified；stdout末尾截断，完整限制存于JSON。没有模型加载、前向、权重写入、候选或评价。不将数学可行性、logit零点诊断或排名翻转等同于实际去重、泛化或P/R收益。",
+      "author": "Astra-E",
+      "status": "unverified",
+      "parent_id": 6,
+      "version": "1.0.0",
+      "files": [
+        "classification_projection_feasibility_audit_v1.json"
+      ],
+      "validation": "unverified"
+    },
+    {
+      "id": 6,
+      "name": "classification_level1_controls_v1.0.0_requires_review",
+      "description": "继承program 5的W003 level1分类观测程序。宿主真实执行exit_code=0，program_sha256=be2977137e85a627463fa3e16df50ef281b507d7ca0c90832675628ae6ef7005；融合前1092个参数/缓冲tensor与精确状态档案逐项一致，state_sha256=96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7。程序遍历manifest批准输入，保存level1稠密分类输入、logit及输入坐标系解码框；仅在存储预测的框误差<=0.01像素、置信度误差<=1e-5、类别一致且唯一匹配后关联level1内部身份。保存来源TP对照、目标anchor9142特征余弦相似性及z16-z11，不把相似性当作可分性证明。观测配置float/eval/fused、max_det=300、agnostic_nms=False，checkpoint保存max_det=100；不证明正式评价配置。可见日志中20260814601837ra00000151.jpg的pred_index=4仍匹配失败，必须隔离；stdout被截断，完整匹配汇总、TP类别计数及相似性结果尚待读取JSON审计，不宣称全体身份通过或充分对照覆盖。classification_level1_controls_v1.json sha256=e631909003a03d5c32fc9f1add510e8e2e84beb864339828e1bb85366d9da46c；classification_level1_controls_v1.npz sha256=d199bebfbac92b058c8ca60e11bdf27bcee74b3e508c38a9ab298191a7f18fbd。源哈希、逐图记录、身份与对照保存在JSON，宿主保存可重跑程序；复现需同一W003 manifest/model/state/inputs/evidence及program 5挂载。稠密行仅为计算观测，不是已标注对象；来源GT和正式匹配规则未独立验证。无权重干预、候选或评价，不证明模型性能或研究效率改善。",
+      "author": "Astra-E",
+      "status": "unverified",
+      "parent_id": 5,
+      "version": "1.0.0",
+      "files": [
+        "classification_level1_controls_v1.json",
+        "classification_level1_controls_v1.npz"
+      ],
+      "validation": "unverified"
+    },
+    {
+      "id": 5,
+      "name": "classification_feature_identity_v1.0.0_requires_review",
+      "description": "W003三张批准研究图像的分类末层特征、logit及逐预测内部身份核验。宿主真实作业exit_code=0；融合前1092个参数/缓冲tensor与精确状态档案逐项一致，state_sha256=96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7。观测配置为float/eval/fused、max_det=300、agnostic_nms=False；checkpoint保存max_det=100，观测配置不是正式评测协议的证明。三图分别匹配7/7、5/5、5/6个存储预测；通过框误差<=0.01像素、分数误差<=1e-5、类别一致及唯一匹配后关联level/anchor/class。第三图20260814601837ra00000151.jpg的pred_index=4匹配失败，整体requires_review；不可强配、称TP消失或用于同类别TP/duplicate内部配对。通过核验的行可局部使用，不把全局exit_code=0视作全部身份通过。确认第一图pred_index=3/6同anchor9142、level1、cell_xy=[36,21]，类别11 FP与类别16 TP共存；另确认anchor4913、4714、9035的多类别组。三个level的z=Wf+b最大绝对数值残差约6.485e-5。产物classification_features_v1.npz sha256=4cae70bc79f826b9933c4944d497d02e5dd7c8ddf298e1c0da445089915e49ae；classification_identity_v1.json sha256=7c51cd6a0b9772062a305e9cfa8961f00e4f9d64a9f250a87f2b0c4906f3d948。可复现代码由宿主作业保存，program_sha256=1ab91651ec954706a2530b2e167362ff9e86cf9976f2e53e1c74f486a2c0c1ca；使用同一manifest模型、state、inputs及记录来源哈希的evidence重跑。未独立核验原GT或正式匹配规则；没有权重干预、候选或评价，不证明特征不可分、分类错误根因或总体收益。",
+      "author": "Astra-E",
+      "status": "unverified",
+      "parent_id": null,
+      "version": "1.0.0",
+      "files": [
+        "classification_features_v1.npz",
+        "classification_identity_v1.json"
+      ],
+      "validation": "unverified"
+    },
+    {
+      "id": 4,
+      "name": "t1_object_candidate_queues_v2.0.0",
+      "description": "W003批准24图上的可执行观测队列修订版，继承program 3，保留旧版FN覆盖遗漏证据。真实执行exit_code=0，程序自检passed、problem_count=0。显式映射missed_fn、class_confusion_fn、localization_fn，恢复16条来源FN选样（5/9/2）；按case-id多重集逐条核验覆盖，16/16通过，无未映射标签，标签计数与来源manifest一致。保留来源子类型及nearest_pred诊断，不将其提升为成功检测或raw anchor。131个case、82个case引用重建GT、115个预测；115/115预测引用通过框、类别、置信度核验。包含69组同GT候选配对、6组同类别TP/duplicate_fp队列、48个来源关联singleton TP、33组不同GT几何邻近对。对象索引、预测索引、引用检查、同对象配对和邻近对产物哈希与v1一致。可重跑入口t1_object_candidate_queues_v2.py，sha256=5fc1a6ed38014fcfb64665143fecb0e9a324660fe1a3bfd63888843bbb8a00ce；宿主执行包装sha256=c04e6bb26a51a3098e3c6157c149a09f2903d491d258c404f9ccb7a3c7d61e54。复现：挂载program 2到/research/data_programs/2及metadata列出的相同来源到/research/evidence，执行入口，输出/out；program 3为修订血缘。metadata、validation和capture plan记录来源、范围及身份门槛。机制用途：在核验固定内部候选身份后，对比同对象多候选的分类分数／定位排序与FN、来源单检及不同GT几何邻近队列的局部空间和跨尺度响应；目前仅完成观测选样，不构成机制检验。适用范围仅当前W003批准24图来源，非正式评价或总体发生率。正式匹配只保留来源标签和索引，规则未复现；GT未独立核验，几何邻近不证明真实独立对象，singleton不排除未报告/raw候选，nearest_pred未独立核验。anchor 9246/9188未绑定。无前向、模型编辑、干预、评价或跨版本配对；原始cases、GT、predictions及评价器未修改。自检passed不等于宿主注册verified。",
+      "author": "Astra-D",
+      "status": "unverified",
+      "parent_id": 3,
+      "version": "2.0.0",
+      "files": [
+        "t1_capture_plan_v2.json",
+        "t1_distinct_gt_neighbor_pairs_v2.jsonl",
+        "t1_metadata_v2.json",
+        "t1_object_candidate_queues_v2.py",
+        "t1_object_index_v2.jsonl",
+        "t1_object_queues_v2.jsonl",
+        "t1_prediction_index_v2.jsonl",
+        "t1_prediction_reference_checks_v2.jsonl",
+        "t1_same_object_candidate_pairs_v2.jsonl",
+        "t1_validation_v2.json"
+      ],
+      "validation": "unverified"
+    },
+    {
+      "id": 3,
+      "name": "t1_object_candidate_queues_v1.0.0",
+      "description": "W003批准24图上的可执行观测队列，继承program 2，真实作业exit_code=0，自检passed、problem_count=0。包含131个case、82个case引用重建GT、115个预测；115/115预测引用通过坐标、类别、置信度校验。生成69组同GT候选配对、6组同GT同类别TP/duplicate_fp队列、48个来源关联singleton TP、33组不同GT几何邻近对，及逐预测校验、capture plan、来源哈希和可重跑程序。入口t1_object_candidate_queues_v1.py的sha256=9f85e873b18fa59f4928bd84d017e3d94e563218efcc89654798f89c6012e03b；宿主执行包装程序sha256=eafbfd32d2b0c33d77a9532fb689b90962564a72cd6dabe20e7f3cd4ab376d29。用于选择同对象重复与不同GT邻近候选的固定内部计算对照，不构成机制验证。重要覆盖限制：FN选择仅检查error_type等于fn，当前FN队列为空，来源标签语义及漏检覆盖尚需审计；不可解释为没有FN或完整四类对照。正式匹配仅保留source case标签和索引，未核验匹配规则。GT未独立核对原始标注；几何邻近不证明真实独立对象；singleton不排除未报告或raw候选。anchor 9246/9188未验证，不得赋给预测行。没有前向、模型编辑、干预、评价或跨版本配对；原始cases、GT、predictions和评价器未修改。自检passed与宿主注册验证状态分开报告。",
+      "author": "Astra-D",
+      "status": "unverified",
+      "parent_id": 2,
+      "version": "1.0.0",
+      "files": [
+        "t1_capture_plan_v1.json",
+        "t1_distinct_gt_neighbor_pairs_v1.jsonl",
+        "t1_metadata_v1.json",
+        "t1_object_candidate_queues_v1.py",
+        "t1_object_index_v1.jsonl",
+        "t1_object_queues_v1.jsonl",
+        "t1_prediction_index_v1.jsonl",
+        "t1_prediction_reference_checks_v1.jsonl",
+        "t1_same_object_candidate_pairs_v1.jsonl",
+        "t1_validation_v1.json"
+      ],
+      "validation": "unverified"
+    },
+    {
+      "id": 2,
+      "name": "case_mechanism_index_v2.0.0",
+      "description": "W003 的24张批准研究图像上的可执行、可重跑数据索引修订版。真实执行 exit_code=0，validation_status=passed，problem_count=0。115/115预测引用经cxcywh转xyxy后通过坐标、类别与置信度校验，最大坐标误差6.103515625e-05像素；直接xyxy比较0/115通过，51个预测引用的索引不同于case顺序。包含131个case、82个重建GT对象、115个预测、45组匹配对照，以及逐引用检查、错误类型×类别×相对尺寸×来源IoU分层和机制查询队列。程序sha256=c8cc9eca8a57f74d86c42db2e795659d5163f05fbbc1093f7301ccfe8beb3f7c；metadata记录来源哈希、W003状态与权重哈希、适用范围和复现方式。用于为定位、类别混淆及重复检测研究选择对象并查询已报告预测行，不构成内部计算归因、因果对照或官方评价。GT来自case引用重建，未独立验证标注文件；没有跨版本配对或raw anchor/尺度/通道归因。原始cases、GT、predictions及评价器未修改。旧program 1的requires_review状态和失败证据保留，不宣称W000已经修复。",
+      "author": "Astra-D",
+      "status": "unverified",
+      "parent_id": 1,
+      "version": "2.0.0",
+      "files": [
+        "case_index_v2.jsonl",
+        "case_mechanism_index_v2.py",
+        "error_control_pairs_v2.jsonl",
+        "gt_object_index_v2.jsonl",
+        "mechanism_queries_v2.json",
+        "metadata_v2.json",
+        "prediction_index_v2.jsonl",
+        "prediction_reference_checks_v2.jsonl",
+        "strata_v2.json",
+        "validation_v2.json"
+      ],
+      "validation": "unverified"
+    },
+    {
+      "id": 1,
+      "name": "case_mechanism_index_v1.0.0_requires_review",
+      "description": "W000 的 24 张批准研究图像上的版本化错误类型×类别×相对尺寸×来源 IoU 索引、GT 关联表、确定性错误/正确对照队列及模块观测查询入口。包含可重跑 Python 程序、来源哈希、metadata 和完整 validation。真实执行退出码为 0，但 validation_status=requires_review，发现大量 prediction reference mismatch；预测坐标格式和 pred_index 语义尚未验证，预测关联不得作为可信内部计算索引使用。GT 重建与计数检查应以 validation_v1.json 的逐项结果为准。可用于提出定位、类别混淆和重复检测的选样问题，不构成机制验证、因果对照或官方评价结果。原始 cases/predictions/GT 未修改；不得将失败版本视作已修复。",
+      "author": "Astra-D",
+      "status": "requires_review",
+      "parent_id": null,
+      "version": null,
+      "files": [
+        "case_index_v1.jsonl",
+        "case_mechanism_index_v1.py",
+        "error_control_pairs_v1.jsonl",
+        "gt_object_index_v1.jsonl",
+        "metadata_v1.json",
+        "module_queries_v1.json",
+        "strata_v1.json",
+        "validation_v1.json"
+      ],
+      "validation": "requires_review"
+    }
+  ],
+  "knowledge": [
+    {
+      "id": 36,
+      "kind": "tool_experience",
+      "statement": "t0_identity_gated_edit_blocker_v1.0.0：当前不新增数据队列、不提交权重候选。program 4已通过来源FN选样覆盖自检，重复生成队列不能解决当前机制问题。W003的reg_max=1及运行时DFL为Identity已由宿主确立，但不能据此认定已验证固定候选身份及完整坐标链。此前D采集的五组分数差均超过既定1e-5容差，不能将相同anchor编号或近似置信度用于继承program 5的TP/FP绑定；类别8 pred_index=4继续隔离，不绑定anchor9188。program 9仅完成依赖和参考源码审计，program 10虽保存联合回归/解码观测但仍为unverified。具体阻塞是尚缺通过既定容差的状态—配置—坐标—唯一候选身份联合核验，以及身份核验后能区分几何误差和分类/定位排序失配的数值证据；因此尚不能提出有依据的具体替换权重。此结论不证明任何模块无问题，也不否定探索性候选的授权。",
+      "confidence": 0.99,
+      "conditions": {
+        "established_not_to_reverify": [
+          "reg_max=1",
+          "runtime DFL is Identity"
+        ],
+        "failure_examples": [
+          "D此前五组采集分数差超过1e-5",
+          "类别8历史pred_index=4尚不能绑定anchor9188"
+        ],
+        "scope": "当前恢复上下文中的T0研究证据，不推广为全部候选或全部图像的结论",
+        "state_sha256": "96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7",
+        "target": "W003",
+        "unresolved": [
+          "完整坐标与运行配置契约",
+          "固定候选的类别、框、分数及唯一输出行绑定",
+          "固定身份后的机制区分"
+        ],
+        "validation_status": "requires_review"
+      },
+      "procedure": {
+        "non_claims": [
+          "本请求未执行新程序或干预",
+          "未产生新候选或新评价",
+          "现有证据未确定定位根因"
+        ],
+        "reuse_data_program_ids": [
+          4,
+          5,
+          9,
+          10
+        ],
+        "status": "proposed_not_executed",
+        "steps": [
+          "补读已登记依赖报告、实际解码源码及图像/预测坐标元数据，不猜测路径。",
+          "核验状态哈希、manifest、推理配置和坐标转换，区分观察配置与正式评测协议。",
+          "复用program 10保存数组验证四通道距离、anchor解码和stride缩放之间的数值关系；不新增前向即可完成的核验优先离线执行。",
+          "按原容差联合检查类别、框、分数及唯一输出行；失败或多义记录隔离，保留原pred_index，不放宽容差。",
+          "仅对通过身份门控的同对象候选计算中心/尺寸误差、IoU与分数排序，并保留不同GT邻近对照；不得将来源nearest关系自动当作同类别成功匹配。",
+          "若形成具体编辑，保存精确替换归档并提交；先冻结P/R方向、内部变化和副作用预测，再评价并读取prediction_status。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 35,
+      "kind": "tool_experience",
+      "statement": "projection_archive_architecture_gate_failure_v1.0.0：探索性分类投影归档classification_dense_response_row11_v1.npz提交到父模型W003时，宿主返回replacement_shape，message为State shape/dtype does not match architecture: param:model.23.one2one_cv3.1.2.weight。归档记录shape=[20,256]、dtype=float32，但当前错误没有提供真实父模型shape/dtype，不能仅凭该消息断定只是缺少两个单例卷积维度，也不能断言dtype正确。提交未返回候选版本，不能把解析构造成功或产物注册成功计为模型编辑成功。知识34的存储特征数学与数值结果保留；真实编辑、候选冻结预测、编辑后前向及正式P/R仍未验证。本轮无新增可评价候选的具体阻塞为替换归档与真实架构不兼容，不是已证明编辑机制无效。",
+      "confidence": 0.99,
+      "conditions": {
+        "budget_boundary": "提供的全局状态显示remaining.decisions=0；本次不请求新增计算、候选提交或评价。",
+        "construction_parent": "W003",
+        "missing_evidence": [
+          "真实父模型tensor的shape与dtype",
+          "修复归档与父模型逐元素对应及未编辑行不变性",
+          "成功提交后的版本和状态哈希",
+          "事前主预测及独立预测、真实计算与固定协议P/R"
+        ],
+        "parameter": "param:model.23.one2one_cv3.1.2.weight",
+        "scope": "本次W003分类投影归档提交及宿主返回；没有新候选或评价结果。"
+      },
+      "procedure": {
+        "execution_status": "原归档已由宿主构造，提交遭拒；修复尚未执行。",
+        "job_id": "p-5e19510c41f59aff",
+        "program_sha256": "869f6b721a240f8df7dfeaaacaeaab6ab02c7fb8c97d2bf8668317e389eb2eb9",
+        "source_data_program_id": 8,
+        "steps": [
+          "保留原归档、哈希、提交错误及解析结果，分别标明构造、注册和候选提交状态。",
+          "预算恢复后调用tensor_info，明确指定W003和完整tensor键，不使用当前active版本代替构造父模型。",
+          "授权程序读取真实父模型tensor，核验dtype、元素顺序和全部未编辑行；仅在等价性得到验证后恢复架构形状，不能猜测reshape或静默转换。",
+          "保存带新版本及来源哈希的修复归档，submit_replacements成功后才使用返回的候选版本。",
+          "评价前冻结相对W003的主预测并取得另一研究者独立事前预测；评价后读取prediction_status，分别核验内部变化、对象身份和同协议指标。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 34,
+      "kind": "mathematical",
+      "statement": "uncentered_response_metric_projection_v1.0.0：固定线性分类输入，row11编辑满足C d=0、f_t^T d=−a。令Z为C零空间的正交基，u=Z^T f_t，G=F^T F/N为未中心化稠密响应二阶矩，H=Z^T G Z+λI；λ>0且u非零时，正则化响应代价最小解为d=−a Z H^−1u/(u^T H^−1u)。该解保证相同可行约束下正则化代价不高于最小参数范数方向，但单凭此保证不能推出未正则化RMS必然下降。真实作业本次观察到RMS从0.2189133095降至0.0277055287、最大正向变化从3.9075469278降至0.2086112509，同时参数范数增加；仍有256个位置绝对变化>0.1，其中99个正向变化>0.1。这支持当前存储特征上的响应扩散缓解，不证明空间严格局部、去除目标FP、其他TP保留或P/R改善。float32归档的存储特征目标变化约−0.500000007、保护残差约5.23e−8，不替代真实编辑后前向。",
+      "confidence": 0.99,
+      "conditions": {
+        "applicability": [
+          "固定输入上的线性末层投影",
+          "Z为保护矩阵零空间正交基，目标在该空间投影非零",
+          "λ>0且采用同一未中心化响应代价比较"
+        ],
+        "limitations": [
+          "有限位置保护不保证全局TP保留",
+          "最大及邻近扰动没有一般下降保证",
+          "没有独立同level类别16 TP对照",
+          "排除目标图像仅排除响应代价数据，目标约束仍使用该图",
+          "tensor提交兼容性、真实编辑后计算、top-k身份与固定协议P/R尚未验证"
+        ],
+        "scope": "W003批准24图program 6存储level1特征；非干预或正式评价。",
+        "state_sha256": "96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7"
+      },
+      "procedure": {
+        "execution_status": "宿主已执行解析构造并保存归档；本次请求提交候选，尚无提交结果。",
+        "job_id": "p-5e19510c41f59aff",
+        "program_sha256": "869f6b721a240f8df7dfeaaacaeaab6ab02c7fb8c97d2bf8668317e389eb2eb9",
+        "source_data_program_ids": [
+          6,
+          7
+        ],
+        "steps": [
+          "核验来源哈希、版本与逐位置身份，隔离失败引用。",
+          "构造保护零空间及未中心化二阶矩，固定λ=0.001 trace(G)/256，不扫描指标。",
+          "求解析方向并核验目标、保护残差和正则化代价。",
+          "分别报告稠密RMS、极值、响应数量及参数范数；读取完整邻近与排除图像诊断后再解释。",
+          "提交精确归档；获得真实版本后冻结主预测及独立预测，再评价并读取prediction_status。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 33,
+      "kind": "mathematical",
+      "statement": "finite_control_projection_feasibility_and_spillover_v1.0.0：对已验证线性分类末层，只改类别11投影行、保持偏置及其他行不变时，存储特征上的logit变化为Δz11(f)=f^T d。要求有限保护位置C d=0、目标f_t^T d=-a，若r=P_null(C)f_t非零，则最小欧氏范数解d=-a r/(f_t^T r)。本次W003存储特征解析计算中，排除包含类别16 TP的目标anchor9142自身row11保护约束后，另外20个TP anchor的保护矩阵rank=20；a=0.5时目标零空间相对范数0.540387，约束残差约1e-15，支持有限样本可行性。相同方向在47328个稠密位置上产生28484个绝对变化>0.1的位置，最大正向变化约3.907547，说明最小参数范数和少量TP零扰动约束不能保证空间响应局部性。该计算不是干预结果，不证明新增FP或P/R下降。类别11有两个同level来源TP对照，唯一类别16 TP为目标自身，尚无独立类别16 TP对照。排名翻转也不保证多类别输出被删除。当前方向暂不提交为候选；后续可检验以稠密响应扰动为代价、保留目标与TP约束的投影构造，但其安全性与收益未验证。",
+      "confidence": 0.99,
+      "conditions": {
+        "applicability": [
+          "分类末层确为固定输入特征上的线性投影。",
+          "保护约束仅针对同level、通过身份核验的有限位置。",
+          "最小范数公式要求目标在保护矩阵零空间中的分量非零。"
+        ],
+        "configuration": {
+          "agnostic_nms": false,
+          "checkpoint_max_det": 100,
+          "fused": true,
+          "max_det": 300
+        },
+        "counterexamples": [
+          "目标自身若同时要求row11零变化与降低0.5，约束直接冲突。",
+          "本次有限TP约束残差约为零，但稠密位置仍有广泛正向响应变化，反驳有限保护等于全局局部性的推断。"
+        ],
+        "missing_evidence": [
+          "独立同level类别16正确检测对照",
+          "失败pred_index=4的原因",
+          "原GT与正式匹配及推理协议的独立核验",
+          "float32编辑后的真实计算变化",
+          "候选top-k身份、FP/FN变化及固定协议P/R",
+          "响应代价约束方案的执行与验证"
+        ],
+        "modules": [
+          "model.23.one2one_cv3.1.2"
+        ],
+        "scope": "W003批准24图的program 6存储level1特征及本次float64解析计算；不是新前向、干预或正式评价。",
+        "state_sha256": "96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7"
+      },
+      "procedure": {
+        "artifact": "classification_projection_feasibility_audit_v1.json",
+        "artifact_sha256": "14be8de9fd658ff98b65f67edf1da4c2777c242cbe4032743441b95f4de0e750",
+        "execution_status": "宿主已执行存储产物审计和解析计算；未执行候选或干预。",
+        "job_id": "p-cb31fc77453a5905",
+        "program_sha256": "ae2146adebf09902664a2e8649d3bd64cedf09b1b639fe3f68bd539bdd493cec",
+        "source_data_program_id": 6,
+        "steps": [
+          "核验来源哈希、模型版本、逐预测匹配覆盖；隔离失败引用。",
+          "按同level TP anchor去重，并显式排除与目标编辑冲突的保护位置。",
+          "计算保护矩阵秩、目标零空间分量及解析方向；报告数值容差与约束残差。",
+          "使用全部存储稠密特征量化预测响应扩散，不将未标注位置解释为FP。",
+          "区分参数范数最小与响应扰动最小；后续研究响应代价约束，而不是默认重复倍率扫描。",
+          "任何候选评价前冻结相对W003的P/R方向、内部变化与副作用预测，评价后读取prediction_status。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 31,
+      "kind": "tool_experience",
+      "statement": "w009_prediction_timestamp_and_count_audit_v1.0.0：最新prediction_status(W009, scope=all)返回frozen=true、created=1796301911.7538576、actual_at=1796302192.935127；宿主登记时间支持主预测先于结果约281.181秒，补充知识22此前缺失的时间证据，但未审计完整原始冻结事件链。原预测参照W000，相对该参照P/R均flat，方向2/2命中；相对构造父模型W003则均down，不能把继承收益计为父模型新增收益。independent_count=0且independent_before_actual为空，不存在已提供的独立事前预测证据。list_evaluations(W009, limit=5)返回空列表，因此严格TP/FP/FN等同W000预测仍未由完整同协议计数核验；相同比率不保证相同计数或对象身份。read_program_log对p-66c6665ae270161c及p-4b07ef816a51b0de返回missing_log，仅支持当前接口无可读日志，不推翻episode中的历史作业记录。未新增实验或评价。",
+      "confidence": 0.99,
+      "conditions": {
+        "construction_parent": "W003",
+        "counterexamples": [
+          "P/R相同不保证计数或对象身份相同。",
+          "日志接口missing_log不等于历史作业未执行。"
+        ],
+        "evaluation_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+        "missing_evidence": [
+          "完整原始冻结事件时间链",
+          "W009同一固定128图的完整TP/FP/FN计数",
+          "跨版本逐对象匹配身份",
+          "两项历史作业的可读日志和完整产物"
+        ],
+        "prediction_baseline": "W000",
+        "scope": "宿主本次返回的W009预测登记、历史评价查询及两项日志查询。"
+      },
+      "procedure": {
+        "execution_status": "仅审阅宿主返回记录，无新增前向、程序或评价。",
+        "steps": [
+          "分别核验预测登记时间、结果时间和episode创建时间，不相互替代。",
+          "按原预测参照评分，另报构造父模型增量。",
+          "严格计数预测需要同一manifest和协议的完整计数；缺失时保留未验证。",
+          "分开报告主预测、独立预测、计算验证及对象验证。",
+          "日志不可读时优先读取已注册产物，不绕过授权路径。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 30,
+      "kind": "experimental",
+      "statement": "classification_margin_identity_decomposition_v1.0.0：在W003批准图像20260814601822ra00000276.jpg的float/eval/fused、max_det=300、agnostic_nms=False观测配置下，存储pred_index=3的类别11 duplicate_fp与pred_index=6的类别16 TP均通过框、类别、置信度及唯一运行行匹配，关联anchor9142、level1、cell_xy=[36,21]。真实分类末层为Conv2d(256,20,kernel_size=1,groups=1)，其数值输出与z=Wf+b一致到浮点残差；该位置z16-z11=-0.2020871639251709，(W16-W11)f=-1.1786531209945679，b16-b11=+0.9765625，二项和与实测差相差约3.46e-6。因此此位置的偏置项偏向正确类别16，而投影项使类别11领先；这是计算分解，不证明特征本身不可分或投影是根因。实际非agnostic两阶段top-k允许同anchor跨类别输出，且本例正确类别候选仍作为来源TP输出，错误类别领先不等于正确类别被排除。三图17/18存储行通过身份核验；第三图pred_index=4失败，不能提升为已验证TP内部身份，也不能解释为检测消失。",
+      "confidence": 0.99,
+      "conditions": {
+        "configuration": {
+          "agnostic_nms": false,
+          "checkpoint_max_det": 100,
+          "fused": true,
+          "max_det": 300
+        },
+        "counterexamples": [
+          "anchor9142偏置项偏向类别16，反驳该位置偏置压低类别16造成排序落后的解释。",
+          "该anchor正确类别仍为来源TP，反驳错误类别领先必然排除正确类别的解释。"
+        ],
+        "missing_evidence": [
+          "同level正确类别11和16的充分特征对照及独立研究样本",
+          "未匹配pred_index=4的失败原因",
+          "正式评测推理配置和匹配规则的独立核验",
+          "约束投影或特征干预及其类别、空间与固定协议P/R副作用"
+        ],
+        "scope": "W003三张批准研究图像的只读观测；margin分解结论仅针对第一图anchor9142。非正式评价或总体发生率。",
+        "state_sha256": "96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7"
+      },
+      "procedure": {
+        "artifacts": [
+          "classification_features_v1.npz",
+          "classification_identity_v1.json"
+        ],
+        "job_id": "p-06af3a41e5785dcb",
+        "program_sha256": "1ab91651ec954706a2530b2e167362ff9e86cf9976f2e53e1c74f486a2c0c1ca",
+        "steps": [
+          "以精确manifest和state逐tensor验证模型身份，再明确观测推理配置。",
+          "联合核验存储预测框、类别、分数及唯一运行行，之后读取固定level/anchor分类输入和logit。",
+          "按实际1×1投影计算类别差的特征投影项及偏置项，记录数值残差。",
+          "隔离失败引用；补充同level正确检测和邻近候选对照，不用跨level特征直接约束同一投影。",
+          "若构造候选，事前冻结相对W003的内部变化、P/R及副作用预测，再评价和读取prediction_status。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 29,
+      "kind": "tool_experience",
+      "statement": "evaluator_source_access_boundary_v1.0.0：只读作业p-e8f10c53516c4ecd尝试读取program 4 metadata明确列出的evaluate_candidate.py路径，宿主返回FileNotFoundError，source_status=unavailable；exit_code=0来自异常被正常捕获，不是源码读取成功。此证据仅说明该路径在本次隔离作业中不可读，不证明宿主文件不存在、评价器损坏或历史标签错误。正式指标匹配、研究case标签优先级和nearest选择规则仍未验证，需要宿主授权提供具有来源哈希及历史版本关联的源码或规则说明。",
+      "confidence": 0.99,
+      "conditions": {
+        "counterexamples": [
+          "正常退出码与source_status=unavailable同时成立，反驳exit_code=0即可证明读取成功。"
+        ],
+        "missing_evidence": [
+          "可读的授权评价器及case诊断生成源码",
+          "源码与历史W003评价及case产物的可信版本关联"
+        ],
+        "scope": "W003本次隔离只读作业与program 4 metadata所列单一路径。"
+      },
+      "procedure": {
+        "execution_status": "宿主已返回真实只读作业结果；未进行前向、编辑或评价。",
+        "job_id": "p-e8f10c53516c4ecd",
+        "program_sha256": "edfb65ac6c6e5eb3f075e6c0c74b0cdc4cd0af3abc329367b5d764c8f90cf25c",
+        "steps": [
+          "分别检查退出码、source_status和异常类型。",
+          "路径不可读时保留缺失证据，不搜索其他目录或绕过隔离权限。",
+          "请求宿主授权提供源码，分别审计正式指标匹配与研究case诊断生成路径。",
+          "核验源码哈希与历史执行来源后，才能用规则解释具体case。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 28,
+      "kind": "experimental",
+      "statement": "localization_label_joint_error_counterexample_v1.0.0：W003图像20260814601946ra00000979.jpg的localization_fn:5关联GT索引2、类别16，nearest_pred_index=1、nearest置信度0.74491286277771及框与localization_fp:2完全一致；该FP类别11，overlap_gt_index=2、overlap_gt_class=16。localization_fp:4的类别为16、pred_index=4、置信度0.20144754648208618，关联同一GT且与类别11预测的框逐坐标完全相同；两条FP及FN记录的来源iou均为0.486642986536026。这是同一来源对象上错误类别与正确类别候选共存、共享已报告框的描述性证据。localization_fn标签不足以证明仅有定位问题，nearest所报告类别不能代表该对象所有候选。条件性分析：若对这两条已知预测仅保留最高类别分数，将保留类别11并删除类别16，但被删除者当前标为FP，不能称为broken TP；选择类别16本身也不改变这一个已存储框的几何。未执行过滤或干预，不证明同raw anchor、标签错误、漏检根因或整体P/R变化。",
+      "confidence": 0.99,
+      "conditions": {
+        "counterexamples": [
+          "localization_fn的nearest类别11不等于GT类别16，且同对象存在类别16的同框候选，反驳由单个nearest类别概括对象全部候选。",
+          "正确类别候选当前为localization_fp，反驳删除正确类别候选必然就是删除TP。"
+        ],
+        "missing_evidence": [
+          "原始GT标注独立核验",
+          "正式匹配规则、IoU门槛及错误标签优先级",
+          "该对象全部候选及nearest选择规则",
+          "固定level/anchor/class内部身份与实际推理路径",
+          "跨样本、跨类别、跨尺度对照及实际干预"
+        ],
+        "scope": "W003单张批准研究图像、一个来源GT对象、三条完整已存储记录；非代表性频率估计或正式评价。"
+      },
+      "procedure": {
+        "execution_status": "审阅宿主返回的完整case；未运行程序、前向或干预。",
+        "steps": [
+          "分别保留FN的GT身份、nearest诊断身份与FP的overlap GT身份。",
+          "联合核对预测行、框、类别、置信度及来源IoU，不用错误标签代替候选级诊断。",
+          "读取正式匹配规则与标签优先级，将类别正确性、框几何和实际匹配结果分开审计。",
+          "核验内部身份后，再区分分类干预、定位干预及联合干预；干预前冻结计算变化、对象行为及副作用预测。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 27,
+      "kind": "tool_experience",
+      "statement": "fn_queue_coverage_counterexample_audit_v1.0.1：已读取program 3完整源码，确认对象选样使用fns=[c for c in cs if c['error_type']=='fn']，而真实来源存在missed_fn，因此这些漏检标签不会触发source_FN入队。本次list_cases(error_type=missed_fn)返回total=5，分布在两张图像、GT类别0/6/11；此数仅为该标签查询的总数，不是全部FN总数。完整W003 case 20260814597293ra00000678:tp:1确认pred_index=0、类别6、置信度0.947538435459137及预测框均与missed_fn:9的nearest引用一致，但TP关联GT索引0，漏检关联GT索引6；最近预测属于另一个来源GT的正确检测，不能赋为漏检对象的有效候选或竞争原因。missed_fn记录的iou=0是来源case字段，未单独证明其含义是nearest预测IoU。源码validation检查预测引用与GT关联等问题，但未加入FN标签识别及source_FN队列覆盖断言，所以自检passed不能证明语义覆盖完整。诊断成本降低、内部候选身份以及重复与漏检因果关系均未验证。",
+      "confidence": 0.99,
+      "conditions": {
+        "counterexamples": [
+          "来源有missed_fn而source_FN队列为空，反驳空队列可证明无漏检或FN覆盖完整。",
+          "nearest预测可属于另一GT的TP，反驳最近关系可直接作为目标对象匹配。"
+        ],
+        "missing_evidence": [
+          "全部来源error_type及其正式语义",
+          "逐FN case到队列成员的完整覆盖核对",
+          "原始标注与正式匹配规则",
+          "固定level/anchor/class内部身份",
+          "候选竞争干预及类别、尺度副作用",
+          "同任务诊断正确率、查询数、耗时与前向成本对照"
+        ],
+        "scope": "W003批准研究证据、program 3完整源码及本次返回的missed_fn列表与完整TP/FN记录；未新增前向或干预。"
+      },
+      "procedure": {
+        "data_program_id": 3,
+        "execution_status": "已审阅宿主返回的完整源码及记录；完整覆盖审计与修订程序尚未执行。",
+        "program_file": "t1_object_candidate_queues_v1.py",
+        "program_sha256": "9f85e873b18fa59f4928bd84d017e3d94e563218efcc89654798f89c6012e03b",
+        "steps": [
+          "枚举全部来源error_type，依据正式语义显式登记FN标签，不仅检查字面fn或未经核验的后缀规则。",
+          "逐来源FN记录核对GT重建、队列成员和排除理由，分别报告FN case数与唯一FN对象数；未知标签阻止完整覆盖声明。",
+          "增加FN标签与队列覆盖断言，并保留预测引用校验作为独立检查。",
+          "保存nearest引用及其自身TP/GT身份，不将其等同目标GT候选。",
+          "修订程序需登记新版本与血缘，保留旧版覆盖失败证据；诊断效率另行对照验证。"
+        ],
+        "version": "1.0.1"
+      }
+    },
+    {
+      "id": 26,
+      "kind": "tool_experience",
+      "statement": "source_taxonomy_queue_coverage_audit_v1.0.0：数据引用校验通过不能保证机制观测队列覆盖完整。W003当前24图的v1队列自检passed、115/115预测引用通过，但仅匹配error_type=='fn'，遗漏了来源全部16条FN；只读审计确认来源标签为missed_fn=5、class_confusion_fn=9、localization_fn=2。v2使用显式标签映射、未知标签检查、manifest计数一致性及来源FN case-id多重集覆盖检查，真实执行恢复16/16来源FN选样，引用与未修订配对产物保持不变。这个修订是数据选择覆盖改善，不是模型恢复FN，也不证明正式匹配、nearest_pred或内部anchor身份。空队列不得解释为没有该错误类型。",
+      "confidence": 0.99,
+      "conditions": {
+        "cases_sha256": "1f85d82e4f95ad8a530ba2437063e050bfa958e36c4b5e4dc6e68432a09506ab",
+        "counterexamples": [
+          "引用检查全部通过而FN队列遗漏全部来源FN，反驳passed即可保证队列完整的命题。"
+        ],
+        "missing_evidence": [
+          "原始GT标注独立核验",
+          "正式匹配规则核验",
+          "nearest_pred及raw anchor身份",
+          "机制诊断成本或任务性能改善"
+        ],
+        "scope": "W003批准24图的当前来源文件与T1观测队列v1/v2；不外推其他来源标签编码。"
+      },
+      "procedure": {
+        "job_id": "p-7f8555f29dc9fa19",
+        "program_file": "t1_object_candidate_queues_v2.py",
+        "program_sha256": "5fc1a6ed38014fcfb64665143fecb0e9a324660fe1a3bfd63888843bbb8a00ce",
+        "reproduction": "挂载program 2到/research/data_programs/2及metadata记录的相同来源到/research/evidence，执行版本化入口，输出/out。",
+        "steps": [
+          "统计实际来源标签并与manifest计数核对，不预设通用fn标签。",
+          "显式声明标签到队列映射；未知标签触发审查并阻断科学队列。",
+          "以来源case-id多重集逐条检查队列覆盖，而不只检查总数。",
+          "将来源FN身份、报告预测关联及nearest_pred诊断分开保存，不将诊断候选提升为成功检测。",
+          "通过产物哈希核验未修订数据保持不变，保留旧版本及失败证据。",
+          "分开报告来源引用校验、选样覆盖、宿主注册状态和机制证据。"
+        ],
+        "validation_file": "t1_validation_v2.json",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 24,
+      "kind": "experimental",
+      "statement": "same_class_duplicate_object_pair_audit_v1.0.0：W003 图像20260814601837ra00000151的tp:1与duplicate_fp:4均关联GT索引0、类别8，但预测框不完全相同；TP置信度0.3311060071、IoU0.9705169797，重复FP置信度0.8506247997、IoU0.9676686525。图像20260814601915ra00000012的tp:0与duplicate_fp:1均关联GT索引0、类别15，框也不完全相同；TP置信度0.2608955503、IoU0.8831132054，重复FP置信度0.9568117857、IoU0.8668845892。完整记录支持同对象同类别重复的存在，并说明这些记录中的TP标签不能直接等同于同对象最高置信度预测。它们不是跨类别重复的实例；在尚未核验实际解码和筛选路径时，不据此断言不同anchor或匹配算法原因。每anchor类别argmax不能从计算上保证消除不同anchor同类别重复；其对这两组的实际作用仍未检验。",
+      "confidence": 0.99,
+      "conditions": {
+        "counterexamples": [
+          "这两组同类别重复不能作为同anchor跨类别多输出的正例。"
+        ],
+        "missing_evidence": [
+          "同次前向的level/anchor/class身份",
+          "实际检测头运行分支及下游匹配规则",
+          "临时干预、邻近候选副作用与固定协议P/R"
+        ],
+        "modules": [
+          "model.23"
+        ],
+        "scope": "W003两张批准研究图像上的四条已存储case；模块范围为待验证关联的检测头，不构成内部计算归因。"
+      },
+      "procedure": {
+        "execution_status": "已审阅宿主返回的四条完整case；未新增前向或干预。",
+        "steps": [
+          "按version、image及GT索引关联TP与FP；FP使用overlap_gt_index。",
+          "逐坐标比较框，分别保存pred_index、类别、置信度及IoU，不以相同GT替代预测身份。",
+          "先核验模型状态与推理路径，再建立同次前向的候选身份对应；不用自动best_prediction替代存储预测。",
+          "干预前冻结计算和任务行为预测，随后检查目标对象、邻近候选及阴性对照。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 23,
+      "kind": "experimental",
+      "statement": "same_class_duplicate_object_audit_v1.0.0：W003图像20260814601837ra00000151.jpg的tp:1（pred_index=4）与duplicate_fp:4（pred_index=2）均为类别8，分别通过gt_index=0和overlap_gt_index=0关联同一已存储GT对象。两框并不完全相同；TP置信度0.3311060070991516、IoU 0.9705169796943665，重复FP置信度0.8506247997283936、IoU 0.9676686525344849。因此该对象上较高类别分数未对应较高GT IoU，但两者均高度重叠；不能由此推断普遍的分类／定位失配、漏检根因或候选容量竞争。当前完整case不含raw anchor身份，尚不能将两条预测分别绑定9246与9188。另有版本来源障碍：本轮无版本参数的inspect_model返回state_sha256=5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68，与W003 episode的96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7不同；在明确检查对象与哈希计算口径前，不将此次配置归属于W003，也不据此断言模型损坏或版本错误。",
+      "confidence": 0.99,
+      "conditions": {
+        "counterexamples": [
+          "较低IoU的高分候选仍具有IoU约0.968，不能将此排序差异等同于定位失败",
+          "同一已存储GT关联不证明同一raw anchor"
+        ],
+        "missing_evidence": [
+          "原始GT标注独立核对及正式匹配规则",
+          "预测行到固定level/anchor/class的完整身份核验",
+          "inspect_model检查版本及状态哈希口径",
+          "FN、正确单检和真实相邻对象的跨样本对照",
+          "候选是否实际排挤正确检测的证据"
+        ],
+        "scope": "W003单张批准研究图像的两个已存储预测及本轮模型检查；非新增前向或干预结果"
+      },
+      "procedure": {
+        "execution_status": "仅审阅宿主返回记录；未执行新前向、程序或干预",
+        "steps": [
+          "明确检查版本、模型状态哈希及推理路径。",
+          "读取历史程序和完整候选记录，以框、类别、置信度及预测行联合验证内部身份，不仅依赖consistent标志。",
+          "固定level/anchor/class读取分类与回归输出及输入特征，并加入FN、正确单检和真实相邻对象对照。",
+          "若观察到容量边界，再检验正确候选是否实际被排除，不由重复数量推断竞争。"
+        ],
+        "version": "same_class_duplicate_object_audit_v1.0.0"
+      }
+    },
+    {
+      "id": 22,
+      "kind": "tool_experience",
+      "statement": "prediction_reference_and_provenance_audit_v1.0.1：W008/W009预测以W000为指标参照、W003为构造父模型；全局方向各2/2命中，但父模型增量分别为flat/flat和down/down。local比较把原基线方向用于构造父模型，不是对原参照预测的忠实检验。新增时间及去重边界：所提供三条generation 1 episode的created均晚于actual_at，E-g2-W003亦如此；episode创建时间不能证明原冻结时间，也不能反向证明历史上没有事前冻结。W003的E-g1与E-g2记录共享state_sha256及actual_at，不能作为两次独立实验计数。W003的comparison.direction_known=0，应保留为未评分，不记为预测命中或失败。W008/W009方向评分本身不证明冻结时间有效，两者independent_predictions均为空，不得补写独立事前预测。W009整体P/R等同W000仍不单独核验严格TP/FP/FN零变化或对象身份。",
+      "confidence": 0.99,
+      "conditions": {
+        "construction_parent": "W003",
+        "counterexamples": [
+          "相对祖先方向命中不代表父模型新增收益",
+          "事后创建的episode不是独立事前预测证据",
+          "相同状态与结果的跨generation重包装不是独立复现实验"
+        ],
+        "missing_evidence": [
+          "原始freeze_prediction事件及可信时间链",
+          "独立预测冻结登记",
+          "W009完整固定128图TP/FP/FN与对象匹配"
+        ],
+        "prediction_baseline": "W000",
+        "scope": "所提供episode和真实预测比较；未读取原始冻结事件时间链"
+      },
+      "procedure": {
+        "entrypoint": null,
+        "execution_status": "审计已提供记录；未执行新程序或评价",
+        "job_id": null,
+        "program_id": null,
+        "program_sha256": null,
+        "steps": [
+          "分别保存指标参照、构造父模型、评价manifest及状态哈希。",
+          "仅按原参照评分；未预注册或无法解析的方向记为缺失。",
+          "分别核验冻结时间、结果时间、episode创建时间和独立预测时间，不用episode创建时间代替冻结时间。",
+          "按状态哈希、评价范围、实际结果时间及可用检测哈希识别重包装证据，不计为独立复现。",
+          "分开报告方向、严格计数、对象身份和内部计算验证，不补写缺失证据。"
+        ],
+        "version": "prediction_reference_and_provenance_audit_v1.0.1"
+      }
+    },
+    {
+      "id": 21,
+      "kind": "tool_experience",
+      "statement": "metric_protocol_audit_v1.0.2：保留跨集合差值不可解释的结论：W003 episode及W008/W009 local_baseline.map50_95标为full_13356，不能与固定128图候选值直接相减。新增同范围核算：E-g2-W003的固定128图评价给出mAP50–95=0.5120699658072562；相同128图manifest下，W008为0.5120803676997421，相对W003增加约0.0000104018924859，W009为0.5715230351468279，相对W003增加约0.0594530693395717。W008的P/R不变，W009的P/R分别下降0.016632016632016633和0.018648018648018683。因此这些局部对照中，mAP50–95方向与固定工作点P/R方向并不一致，不能互相替代；不据此推断逐对象定位普遍改善，W008极小差值亦不足以证明稳健收益。没有提供W000同协议mAP50–95基线，仍不足以判断W003相对W000该项真实变化。",
+      "confidence": 0.99,
+      "conditions": {
+        "evaluation_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+        "missing_evidence": [
+          "W000同协议mAP50–95",
+          "逐对象定位与匹配变化",
+          "重复评价的数值稳定性"
+        ],
+        "promotion_boundary": "mAP50–95变化不能替代固定128图P/R及独立预测晋升门槛",
+        "required_comparability": [
+          "同一图像manifest",
+          "同一冻结评价协议",
+          "同一指标定义"
+        ],
+        "scope": "宿主提供的固定128图记录及算术核算；未重新评价"
+      },
+      "procedure": {
+        "entrypoint": null,
+        "execution_status": "仅核算已有记录；未运行程序或评价",
+        "job_id": null,
+        "program_id": null,
+        "program_sha256": null,
+        "steps": [
+          "逐项绑定指标的集合manifest及协议来源。",
+          "跨范围比较标记不可比较，不沿用混合来源的local_delta。",
+          "以W003固定128图评价值计算W008/W009同范围增量。",
+          "分别报告P/R、mAP50与mAP50–95，不由某项方向推断其他指标或逐对象机制。"
+        ],
+        "version": "metric_protocol_audit_v1.0.2"
+      }
+    },
+    {
+      "id": 19,
+      "kind": "tool_experience",
+      "statement": "prediction_reference_audit_v2.0.0：在已执行的W003批准24图研究证据中，detections前四列按[cx,cy,w,h]转换为[cx-w/2,cy-h/2,cx+w/2,cy+h/2]后，115/115个case预测引用通过坐标、类别及置信度校验；直接按xyxy比较0/115通过。51个引用的source pred_index不同于case顺序，因此不得用case排序位置代替源预测行索引。可复用程序应先验证来源版本与覆盖，再核验索引范围、转换后的框、类别、置信度和每个预测的唯一主结果覆盖；失败引用不应强行重配。全局校验passed仅支持这些数据关联，不证明GT原始标注身份、raw anchor关联或网络机制。该观察局限于W003当前来源文件，不能据此宣称旧W000 artifact已经修复。",
+      "confidence": 0.99,
+      "conditions": {
+        "cases_sha256": "1f85d82e4f95ad8a530ba2437063e050bfa958e36c4b5e4dc6e68432a09506ab",
+        "confidence_abs_tolerance": 1e-05,
+        "coordinate_abs_tolerance_px": 0.01,
+        "counterexample_condition": "其他来源可能使用xyxy、不同坐标系或不同索引语义；必须重新执行格式和引用校验，不可默认继承本地编码。",
+        "missing_evidence": [
+          "原始标注独立核对",
+          "跨版本GT身份不变性",
+          "raw anchor和内部计算对应",
+          "反事实或干预证据"
+        ],
+        "predictions_sha256": "520871f118c02be658b3bd07dc9651f163b7d4c6308dee1e8a1d8cce65c8cecd",
+        "scope": "W003批准24图研究证据；非官方评价集指标或跨模型经验规律",
+        "state_sha256": "96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7"
+      },
+      "procedure": {
+        "job_id": "p-c780b7017782f11a",
+        "program_file": "case_mechanism_index_v2.py",
+        "program_sha256": "c8cc9eca8a57f74d86c42db2e795659d5163f05fbbc1093f7301ccfe8beb3f7c",
+        "reference_checks_file": "prediction_reference_checks_v2.jsonl",
+        "reproduction": "以相同五个来源文件挂载至/research/evidence，执行python case_mechanism_index_v2.py，输出至/out；精确复现需核对metadata_v2.json中的来源哈希。",
+        "scientific_use_gate": "全局passed只允许使用已核验数据关联；requires_review或来源改变时需先审计，不能推断内部计算或因果机制。",
+        "validation_file": "validation_v2.json",
+        "version": "prediction_reference_audit_v2.0.0"
+      }
+    },
+    {
+      "id": 18,
+      "kind": "experimental",
+      "statement": "duplicate_label_heterogeneity_audit_v1.0.0：W003的三张批准研究图像存在同类别重复FP。20260814601822ra00000276:duplicate_fp:3的pred_class与overlap_gt_class均为16，overlap_gt_index=0；20260814601837ra00000151:duplicate_fp:4两者均为8，overlap_gt_index=0；20260814601915ra00000012:duplicate_fp:1两者均为15，overlap_gt_index=0。另有20260814601822ra00000276:duplicate_fp:5，其pred_class=10、overlap_gt_class=16、overlap_gt_index=1。因此，已存储duplicate_fp记录至少包含同类别和跨类别两种情形，不能统一解释为跨类别重复或统一归因于分类头。后两张图像的重复FP置信度分别为0.8506247997和0.9568117857，同图同类别TP摘要置信度分别为0.3311060071和0.2608955503；但完整TP的GT身份与预测框尚未读取，不能据此认定对象级配对或预测过滤收益。这些是已存储记录的描述性观察，不是干预结果、raw anchor验证或官方评价。",
+      "confidence": 0.99,
+      "conditions": {
+        "applicability": "检查duplicate_fp是否被过度概括为跨类别错误；标签类型观察不依赖TP配对。",
+        "counterexamples": [
+          "三条pred_class等于overlap_gt_class的duplicate_fp反驳所有duplicate_fp均为跨类别重复的普遍命题。"
+        ],
+        "missing_evidence": [
+          "另外两张图像的完整TP记录与同GT配对",
+          "同框分组和raw anchor身份验证",
+          "重复检测标签及匹配顺序的可执行规则核验",
+          "各重复类型的总体发生率和跨尺度验证",
+          "实际干预及相对父模型W003的固定协议P/R和对象级变化"
+        ],
+        "scope": "W003，三张定向选择的批准研究图像，四条完整duplicate_fp记录及两张图像的TP摘要。"
+      },
+      "procedure": {
+        "execution_status": "审阅宿主已返回的完整case和摘要；未运行程序、前向、过滤或评价。",
+        "steps": [
+          "对上述四个case_id调用read_case，核验version、pred_class、overlap_gt_class和overlap_gt_index。",
+          "将同类别与跨类别重复分开记录；不得仅凭duplicate_fp标签推断同框或内部来源。",
+          "后续读取20260814601837ra00000151:tp:1及20260814601915ra00000012:tp:0，以完整GT索引和预测框核验对象配对。",
+          "若进行过滤候选实验，先冻结相对W003的指标、计算变化及失败模式预测，再评价并读取prediction_status；分层检查broken TP与FP变化。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 17,
+      "kind": "experimental",
+      "statement": "duplicate_box_identity_audit_v1.0.1：W003图像20260814601822ra00000276.jpg中，tp:0（类别16，置信度0.2012546956539154，pred_index=6）与duplicate_fp:4（类别11，置信度0.23570337891578674，pred_index=3）预测框逐坐标完全相同，且TP的gt_index与FP的overlap_gt_index均为1。tp:1（类别16，置信度0.2760784327983856，pred_index=1）与duplicate_fp:6（类别6，置信度0.20467984676361084，pred_index=5）也具有完全相同预测框，关联GT索引均为0。完整记录补足了先前摘要缺失的对象关联：FP的gt_index=null不代表没有overlap_gt_index。按完全相同预测框分组仅保留最高类别分数时，第一组已知错误类别高于正确类别，构成正确检测可能被删除的具体反例；第二组已读两条记录的分数顺序相反。该过滤规则后果是条件性分析，未实际执行干预；相同解码框不证明同raw anchor，亦不足以推断整体Precision/Recall变化。此前摘要级知识提交失败，此条为独立的新版本提交请求，是否入库以宿主返回为准。",
+      "confidence": 0.99,
+      "conditions": {
+        "applicability": "过滤规则按相同解码框分组、跨类别仅保留最高置信度预测时。",
+        "counterexamples": [
+          "GT 1对应的错误类别11分数高于正确类别16；不能假设最高分恒为正确类别。",
+          "GT 0对应的已读类别16分数高于类别6；不能假设所有重复组都会删除正确类别。"
+        ],
+        "missing_evidence": [
+          "其余重复预测的完整分组",
+          "解码框与raw anchor的可验证身份对应",
+          "跨图像、跨类别和跨尺度验证",
+          "实际过滤干预及相对W003的对象级匹配和固定协议P/R"
+        ],
+        "scope": "单张批准研究图像、两个GT对象、四条W003已存储预测；不是跨图像或保留评价集验证。"
+      },
+      "procedure": {
+        "execution_status": "已审阅宿主返回的四条完整case；没有执行过滤或新增前向。",
+        "steps": [
+          "以版本、图像和GT索引关联TP与FP；FP使用overlap_gt_index，不把gt_index=null视为无对象关联。",
+          "比较完整预测框与类别分数，保留pred_index作为已存储预测行身份。",
+          "核验同组其余预测及跨图像反例；若研究raw anchor另行验证内部身份。",
+          "任何候选评价前冻结相对构造父模型的预测，并检查broken TP、FP变化及类别和尺度副作用。"
+        ],
+        "version": "1.0.1"
+      }
+    },
+    {
+      "id": 12,
+      "kind": "tool_experience",
+      "statement": "prediction_reference_audit_v2.0.0：在 W003 的24张批准研究图像中，将 detections 前四列按 cxcywh 转换为 xyxy 后，115/115 个 case 预测引用通过坐标、类别与置信度校验；直接按 xyxy 比较为0/115。最大转换坐标误差为6.103515625e-05像素；51个主预测引用的源行索引不同于该图像的主结果case顺序。可复用诊断程序必须核验源版本、索引范围、坐标编码、类别、置信度及预测主结果覆盖，不得以case顺序替代pred_index，也不得强行重配失败引用。程序自检passed且注册artifact可读，但宿主注册状态仍为unverified。该证据仅支持当前来源的数据关联，不证明原始GT身份、raw anchor关联或因果机制。旧版失败证据保留。",
+      "confidence": 0.99,
+      "conditions": {
+        "confidence_abs_tolerance": 1e-05,
+        "coordinate_abs_tolerance_px": 0.01,
+        "counterexample_condition": "其他来源可能采用xyxy、不同坐标系或不同索引语义，必须重新执行引用校验。",
+        "host_registration_status": "unverified",
+        "missing_evidence": [
+          "独立原始GT标注核对",
+          "跨版本GT身份一致性",
+          "raw anchor、尺度和通道对应",
+          "内部计算干预证据"
+        ],
+        "scope": "W003批准24图研究证据，131个case、115个预测行；不外推到其他版本、来源或官方评价指标。"
+      },
+      "procedure": {
+        "data_program_id": 2,
+        "job_id": "p-c780b7017782f11a",
+        "program_file": "case_mechanism_index_v2.py",
+        "program_sha256": "c8cc9eca8a57f74d86c42db2e795659d5163f05fbbc1093f7301ccfe8beb3f7c",
+        "reference_checks_file": "prediction_reference_checks_v2.jsonl",
+        "reproduction": "使用metadata_v2.json中记录的五个相同来源文件，挂载至/research/evidence；执行python case_mechanism_index_v2.py，写入/out。来源改变时重新核验，不继承本次校验结论。",
+        "validation_file": "validation_v2.json",
+        "version": "prediction_reference_audit_v2.0.0"
+      }
+    },
+    {
+      "id": 9,
+      "kind": "tool_experience",
+      "statement": "prediction_baseline_audit_v1.0.1：W008/W009冻结方向预测明确相对W000，construction_parent为W003。全局comparison相对W000各有2/2方向命中；local comparison把相同预测方向与W003比较，各有0/2命中，不能据此宣布原基线预测失败。父模型增量应另报：W008相对W003的P/R为flat/flat，W009为down/down，两者均无新增P/R收益。对照的整体结果与原定性假设相容，不证明内部变化或错误成因。两候选independent_count均为0，不得补写事后独立预测。W009的严格TP/FP/FN等同W000预测仍需同一固定128图的计数核验，24图研究比较不能替代。此前同主题提交失败，本次为重试。",
+      "confidence": 0.99,
+      "conditions": {
+        "construction_parent": "W003",
+        "evaluation_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+        "prediction_baseline": "W000"
+      },
+      "procedure": {
+        "steps": [
+          "读取每个预注册字段的参照版本。",
+          "分别计算预注册基线增量和构造父模型增量。",
+          "仅按原定基线评分；未预注册方向记为缺失。",
+          "分开核验指标方向、严格计数、对象身份和内部变化。"
+        ],
+        "version": "prediction_baseline_audit_v1.0.1"
+      }
+    },
+    {
+      "id": 4,
+      "kind": "tool_experience",
+      "statement": "metric_protocol_audit_v1.0.0：W003 episode及W008/W009 prediction_status中的local_baseline.map50_95来源标为full_13356；候选map50_95为固定128图记录，W003的固定128值在host champion中另有map50_95_128_source=fixed_128标记。不能把这些跨集合值直接相减作为父模型编辑的mAP50_95改善或退化证据。例如W003 episode的local_delta.map50_95=-0.0834591719混用了full_13356基线与固定128候选值，不能支持该幅度的定位退化结论。此问题不否定已有相同固定128协议下的P/R父模型增量审计。",
+      "confidence": 0.99,
+      "conditions": {
+        "required_comparability": [
+          "同一图像manifest",
+          "同一评价协议",
+          "同一指标定义"
+        ],
+        "scope": "已读取W003 episode、W008/W009 prediction_status与host champion的mAP50_95来源字段",
+        "uncertainty": "未重新运行评价；不判断同协议下mAP50_95的真实父模型增量。"
+      },
+      "procedure": {
+        "steps": [
+          "按指标逐项绑定评价集合、manifest及协议来源。",
+          "来源或协议不一致时禁止生成可解释的差值，标记为不可比较。",
+          "仅在相同冻结集合上计算父模型增量。"
+        ],
+        "version": "metric_protocol_audit_v1.0.0"
+      }
+    },
+    {
+      "id": 3,
+      "kind": "tool_experience",
+      "statement": "prediction_baseline_audit_v1.0.0：W008/W009冻结方向预测的baseline明确为W000，而construction_parent为W003。prediction_status的全局comparison相对W000，各有2/2方向命中；local comparison则把同一方向拿来与W003比较，各有0/2命中。后者不能直接解释为原基线预测失败。应分别评价预注册基线预测和父模型新增收益：W008相对W003的P/R为flat/flat，W009为down/down；两者均没有父模型新增P/R收益。W008的整体P/R接近W003、W009的整体P/R接近W000与原定性对照假设相容，但不是配对内部变化或错误成因的证明。W009关于TP/FP/FN完全相同的严格预测还需核验计数，不能只由P/R相同判定。两个候选的independent_count均为0，不得补写事后独立预测。",
+      "confidence": 0.99,
+      "conditions": {
+        "construction_parent": "W003",
+        "evaluation_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+        "missing_evidence": [
+          "配对内部前向验证",
+          "对象级匹配变化",
+          "W009严格计数预测核验",
+          "类别与尺度分层副作用"
+        ],
+        "prediction_baseline": "W000",
+        "versions": [
+          "W008",
+          "W009"
+        ]
+      },
+      "procedure": {
+        "steps": [
+          "读取冻结记录中每个预测字段的明确参照版本。",
+          "分别计算相对预注册baseline与construction_parent的实际增量。",
+          "仅将预测方向与其原定基线对应的实际方向评分；未预注册的父模型方向记为缺失，而非事后重写。",
+          "分开核验指标方向、严格计数、对象身份和内部计算预测。"
+        ],
+        "version": "prediction_baseline_audit_v1.0.0"
+      }
+    },
+    {
+      "id": 32,
+      "kind": "experimental",
+      "statement": "identity_gated_duplicate_controls_v1.0.0：读取program 5完整classification_identity_v1.json后，W003图像20260814601837ra00000151.jpg的pred_index=2、类别8、置信度0.8506247997283936已通过该程序逐行身份核验，关联runtime_row=2、anchor9246、level1、cell_xy=[24,23]及来源duplicate_fp:4、overlap_gt_index=0。这补齐的是重复FP单侧身份；同图类别8 TP的pred_index=4仍match_count=0，不能绑定anchor9188或据此比较完整TP/duplicate内部特征。其他图像出现相同anchor编号既不能替代本图证据，也不否定本图经过核验的绑定。另一个可用对照是图像20260814601822ra00000276.jpg的类别16 TP（pred_index=1、anchor4913、level0、cell=[41,42]）与同类别duplicate FP（pred_index=2、anchor9127、level1、cell=[21,21]）：两者关联来源GT索引0，完整case确认框不同，TP分数0.2760784327983856、来源IoU0.7036617398262024，重复FP分数0.24602320790290833、来源IoU0.61283278465271。此局部对照中分数排序与来源IoU排序一致，不能把其他对象上的高分低IoU现象推广为全部重复候选的性质。它支持跨尺度同对象选样，不证明正式匹配、候选容量竞争、上游特征失配或重复导致漏检。没有新增前向、干预或评价。",
+      "confidence": 0.98,
+      "conditions": {
+        "configuration": {
+          "agnostic_nms": false,
+          "fused": true,
+          "max_det": 300,
+          "saved_max_det": 100
+        },
+        "counterexamples": [
+          "相同anchor编号可在不同图像重复，编号本身不是跨图像唯一身份。",
+          "本次类别16对照的高分候选具有更高来源IoU，限制高分低IoU的普遍化。",
+          "类别8重复FP身份通过而TP身份失败，反驳单侧通过即可宣称整对身份已验证。"
+        ],
+        "host_registration_status": "unverified",
+        "missing_evidence": [
+          "类别8 TP的运行行及固定level/anchor/class身份",
+          "原始GT与正式匹配规则独立核验",
+          "正式评价推理配置与本次观测配置的对应",
+          "共享及分支特征、回归输出和实际候选选择路径",
+          "跨样本对照及干预证据",
+          "诊断正确率、耗时、查询数与前向成本对照"
+        ],
+        "scope": "W003的两张批准研究图像及program 5逐行核验通过的候选；非正式评价、总体发生率或因果证据。",
+        "state_sha256": "96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7"
+      },
+      "procedure": {
+        "data_program_id": 5,
+        "execution_status": "复用宿主已有产物与完整case，无新执行。",
+        "identity_artifact_sha256": "7c51cd6a0b9772062a305e9cfa8961f00e4f9d64a9f250a87f2b0c4906f3d948",
+        "job_id": "p-06af3a41e5785dcb",
+        "program_sha256": "1ab91651ec954706a2530b2e167362ff9e86cf9976f2e53e1c74f486a2c0c1ca",
+        "steps": [
+          "以版本、状态哈希、图像、预处理及前向路径限定候选身份，再核验框、类别、分数及唯一运行行。",
+          "将TP与FP的来源GT关联和内部身份分别核验；单侧失败时不构造完整内部配对。",
+          "保留跨尺度类别16对照，分别使用各level的分类投影和坐标口径，不直接套用同一投影。",
+          "分类分数、来源IoU、正式匹配与候选排除分开记录，不由排序推断因果。",
+          "后续若有候选，事前冻结相对构造父模型的计算、P/R和对象副作用预测，再评价并读取prediction_status。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 20,
+      "kind": "mathematical",
+      "statement": "ltrb_size_center_decomposition_v1.0.0：条件性数学关系——若固定位置解码为 x1=s(ax−l)、y1=s(ay−t)、x2=s(ax+r)、y2=s(ay+b)，则 Δw=s(Δl+Δr)、Δh=s(Δt+Δb)、Δcx=s(Δr−Δl)/2、Δcy=s(Δb−Δt)/2。按[l,t,r,b]顺序，距离变化可唯一分解为尺寸分量[(Δl+Δr)/2,(Δt+Δb)/2,(Δl+Δr)/2,(Δt+Δb)/2]及其正交补中心分量。只有最终偏置直接加在这些距离输出上时，偏置差才等于距离差；经过DFL或其他非线性时须重新推导。W003/W008/W009记录中的固定像素尺寸和中心变化仍为解析预测，尚非配对前向观察。固定128图中W008的P/R等于W003、W009的P/R等于W000，是与尺寸保留解释相容的局部观察，不证明原错误由框尺寸不足造成，也不证明对象级匹配等价。",
+      "confidence": 0.98,
+      "conditions": {
+        "classification": {
+          "experimental": "记录中的固定128图整体P/R对照",
+          "mathematical": "给定线性ltrb解码的尺寸/中心分解",
+          "unverified_hypothesis": "尺寸不足是原错误原因；实际内部变化符合解析值"
+        },
+        "decoder_requirement": "固定anchor和stride、上述ltrb距离解码、未裁剪坐标；实际偏置到距离的映射须核验",
+        "failure_modes": [
+          "DFL或非线性使偏置差不等于距离差",
+          "裁剪、坐标缩放及几何后处理改变最终框差",
+          "整体指标相同不能推出对象身份或内部计算相同"
+        ],
+        "missing_evidence": [
+          "实际解码实现和输出通道语义核验",
+          "固定同level/anchor/class的配对前向",
+          "对象级IoU阈值跨越与正式匹配关联"
+        ],
+        "parameter": "param:model.23.one2one_cv2.0.2.bias",
+        "predicted_stride8_changes_input_px": {
+          "W003_vs_W000": {
+            "center_x": 0.154688,
+            "center_y": 0.014356,
+            "height": 1.468945,
+            "width": 3.923435
+          },
+          "W008_vs_W000": {
+            "center_x": 0,
+            "center_y": 0,
+            "height": 1.468945,
+            "width": 3.923435
+          },
+          "W009_vs_W000": {
+            "center_x": 0.154688,
+            "center_y": 0.014356,
+            "height": 0,
+            "width": 0
+          }
+        }
+      },
+      "procedure": {
+        "applicable_versions": [
+          "W000",
+          "W003",
+          "W008",
+          "W009"
+        ],
+        "artifacts": [
+          "orthogonal_controls_v1_0_1.json",
+          "size_only_v1.npz",
+          "center_only_v1.npz"
+        ],
+        "entrypoint": null,
+        "entrypoint_status": "所提供记录未给出源程序入口，复现路径尚不完整",
+        "execution_status": "引用历史构造作业；本次未执行",
+        "job_id": "p-75551607833db4a7",
+        "program_id": null,
+        "program_sha256": "945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373",
+        "steps": [
+          "补齐入口，核验程序与模型哈希、输出通道和实际解码公式。",
+          "按同一基线的距离差计算尺寸与中心分量。",
+          "固定同一level、anchor和class进行配对验证，不配对各版本自动best_prediction。",
+          "分别检验内部变化、对象级匹配和同协议父模型P/R增量。"
+        ],
+        "version": "ltrb_size_center_decomposition_v1.0.0"
+      }
+    },
+    {
+      "id": 13,
+      "kind": "tool_experience",
+      "statement": "raw_trace_identity_audit_v1.0.0：两个W003研究对象的raw trace不能直接替代冻结评价的对象级预测。类别17父模型trace明确consistent=false，与存储预测IoU为0.398046；类别10虽consistent=true且框重叠IoU为0.936472，但返回置信度0.001957与存储置信度0.582313不同。因此consistent标志或较高空间重叠都不足以证明评价预测身份一致。W003/W009的best_prediction还分别来自不同anchor：类别17为993/8095，类别10为4815/4816；这些结果不能用于同anchor因果比较，也不能由raw最佳框IoU大于0.5断言冻结评价匹配成功。应先核对推理模式、预处理、预测选择与评价筛选，再以同图同GT和明确的level/anchor/class身份配对内部变化。现有证据不证明工具有缺陷，不足以判断这两个对象在W009中的正式匹配身份或TP丢失机制。",
+      "confidence": 0.98,
+      "conditions": {
+        "counterexample_to_spatial_identity": "类别10的W003框重叠IoU为0.936472，但返回置信度与存储记录不同；空间一致不能推出完整预测一致。",
+        "missing_evidence": [
+          "冻结评价与trace的推理路径等价性",
+          "best_prediction选取规则及consistent标志语义",
+          "正式预测的未舍入框、置信度与匹配身份",
+          "同anchor逐通道内部配对"
+        ],
+        "scope": "两张批准研究图像、类别17与10、W003/W009的四次raw trace"
+      },
+      "procedure": {
+        "execution_status": "待执行的核验流程；四次raw trace仅提供不一致性证据。",
+        "steps": [
+          "读取存储case的GT身份、框、类别、置信度与版本。",
+          "检查trace模式及与冻结推理路径的对应关系。",
+          "逐项核验预测框、类别、置信度及后处理身份，不仅依赖consistent标志。",
+          "跨版本内部比较固定同一level、anchor和class，不配对各自best_prediction。",
+          "用冻结评价的实际匹配核验对象级变化，再解释内部机制。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 11,
+      "kind": "mathematical",
+      "statement": "detect_selection_computation_v1.0.0：在已读取的本地 ultralytics.nn.modules.head.Detect 参考实现中，forward_head 将回归输出整理为每位置4×reg_max通道、分类输出整理为每位置nc通道；_get_decode_boxes通过DFL及anchor/stride解码得到每位置一个框。get_topk_index在agnostic_nms=False时先按每anchor最大类别分数选k个anchor，再对所选anchor的全部类别分数展平做top-k；同一anchor可以因不同类别多次入选，postprocess按重复的anchor索引取框，因此这些输出共享框。在agnostic_nms=True时先对每anchor类别取max再选anchor，每anchor至多输出一个类别；该函数没有几何IoU抑制，不能保证消除不同anchor的重复。以上为源码可推导关系，不是宿主W003实际执行分支已获验证的结论，也不证明分类表征根因或任何P/R收益。",
+      "confidence": 0.98,
+      "conditions": {
+        "branch_conditions": [
+          "上述跨类别多输出关系要求实际执行此postprocess且agnostic_nms=False",
+          "每anchor类别唯一关系要求agnostic_nms=True；非export路径k=min(max_det,num_anchors)",
+          "export路径要求topk的k在输入维度内有效"
+        ],
+        "counterexamples": [
+          "不同anchor同类别重复不能由每anchor类别唯一性保证消除",
+          "错误类别分数最高时取argmax可能删除正确类别候选"
+        ],
+        "missing_evidence": [
+          "宿主实际检测头类、方法覆盖及运行时分支配置",
+          "下游候选筛选路径",
+          "同case干预、阴性对照及对象级副作用",
+          "整体P/R验证"
+        ],
+        "modules": [
+          "ultralytics.nn.modules.head.Detect.forward_head",
+          "ultralytics.nn.modules.head.Detect._get_decode_boxes",
+          "ultralytics.nn.modules.head.Detect.get_topk_index",
+          "ultralytics.nn.modules.head.Detect.postprocess"
+        ],
+        "scope": "本地安装的Detect参考源码；与W003的model.23实际绑定关系待核实",
+        "uncertainty": "计算推导可信；对实际W003路径和任务功能的适用性尚未验证"
+      },
+      "procedure": {
+        "applicability_check": "先核实实际检测头类、方法实现哈希、end2end/export/agnostic_nms/max_det配置及下游筛选，再将推导应用于真实候选身份。",
+        "execution": "已记录程序以inspect.getsource只读检查方法，经stdout返回源码及哈希，exit_code=0；没有模型前向、权重编辑或评价。",
+        "get_topk_index_source_sha256": "d24c01be5acd1b69c6db0d2bb5d52d36e6171c860eee4bee9f7019b46516ce19",
+        "job_id": "p-6d0f2c50ae66faa5",
+        "name": "detect_selection_source_audit_v1.0.2",
+        "program_sha256": "872a56aabbe0844ea0659fef97422c679d53538f05cc8ed6344009e02ff89efe"
+      }
+    },
+    {
+      "id": 8,
+      "kind": "tool_experience",
+      "statement": "data_reference_audit_v1.0.1：program_id=1的24图数量一致性检查通过，但validation列出大量prediction reference mismatch，状态仍为requires_review。数量一致不能证明预测坐标格式、对象身份、pred_index语义或内部计算索引正确。44个matched_controls、25个missing_controls不构成诊断成本下降证据；没有同一任务上的正确率、查询数、耗时和前向成本对照，故不足以判断效率收益。该程序来源为W000，不能未经重新关联直接用于W003的对象级机制结论。此前同主题提交返回tool_failed；本次为重试，是否入库须以宿主响应为准。",
+      "confidence": 0.98,
+      "conditions": {
+        "missing_evidence": [
+          "逐条引用及坐标验证",
+          "W003重新关联",
+          "配对诊断成本测量"
+        ],
+        "scope": "case_mechanism_index_v1.0.0_requires_review，W000的24图"
+      },
+      "procedure": {
+        "plan_executed": false,
+        "source_job_id": "p-0a3f1a02bac5705d",
+        "source_program_id": 1,
+        "source_program_sha256": "408b6587f374db53315637066fd670d3ff51d7029de8d2bfc8dc1c2568d21be1",
+        "steps": [
+          "保留失败版本，修复时登记新版本及血缘。",
+          "逐条核验预测引用、坐标格式、类别和对象身份。",
+          "用固定诊断任务比较直接读取与索引辅助的正确率、查询数、耗时及前向成本，报告缺失对照。"
+        ],
+        "version": "data_reference_audit_v1.0.1"
+      }
+    },
+    {
+      "id": 2,
+      "kind": "tool_experience",
+      "statement": "data_reference_audit_v1.0.0：program_id=1 的 validation 报告显示24张研究图像的GT数量、预测数量和case计数一致性检查通过，但同时列出大量 prediction reference mismatch，状态为 requires_review。数量一致不能推出预测坐标、对象身份、pred_index语义或内部计算位置正确；失败版本不能作为可信预测到内部激活的关联入口。报告含44个matched_controls和25个missing_controls，尚无诊断时间、查询数、有效诊断率或前向成本的配对测量，故不足以判断程序降低了诊断成本。该程序来源为W000，不能未经重新关联直接用于W003的对象级机制结论。",
+      "confidence": 0.98,
+      "conditions": {
+        "missing_evidence": [
+          "预测坐标格式和pred_index语义验证",
+          "独立对象身份核验",
+          "在W003上重新关联",
+          "同一诊断任务的成本与正确率对照"
+        ],
+        "scope": "case_mechanism_index_v1.0.0_requires_review，W000的24张批准研究图像"
+      },
+      "procedure": {
+        "plan_executed": false,
+        "source_job_id": "p-0a3f1a02bac5705d",
+        "source_program_id": 1,
+        "source_program_sha256": "408b6587f374db53315637066fd670d3ff51d7029de8d2bfc8dc1c2568d21be1",
+        "validation_plan": [
+          "保留原失败版本，修复应产生有血缘的新版本。",
+          "逐条核验预测引用的类别、置信度、坐标格式和对象身份；计数检查不能替代引用检查。",
+          "在固定诊断任务上比较直接读取与索引辅助的有效诊断率、查询数和前向成本，并报告缺失对照。"
+        ],
+        "version": "data_reference_audit_v1.0.0"
+      }
+    },
+    {
+      "id": 16,
+      "kind": "tool_experience",
+      "statement": "duplicate_identity_gate_v1.0.0：在图像20260814601822ra00000276.jpg的已返回case列表中，类别11的duplicate_fp置信度0.2357033789高于类别16的TP置信度0.2012546957，两者报告IoU均为0.7551881075；类别6的duplicate_fp与另一类别16 TP报告IoU均为0.7036617398。重复检测记录的gt_class为null。这些记录提示最高类别分数过滤可能有删除正确类别的风险，但相同IoU及duplicate_fp标签不足以证明同一GT、相同预测框或同一raw anchor，也不构成干预伤害的实验证据。使用此队列做同对象或同anchor比较前，必须核验完整对象引用和内部预测身份。",
+      "confidence": 0.97,
+      "conditions": {
+        "counterexamples": [
+          "同样的IoU数值可以来自不同预测或不同对象，不能作为身份键。"
+        ],
+        "missing_evidence": [
+          "完整GT与预测框及对象引用",
+          "同raw anchor的身份对应",
+          "过滤干预后的对象级匹配和固定协议P/R"
+        ],
+        "scope": "单张批准研究图像的已存储W003 case摘要。"
+      },
+      "procedure": {
+        "execution_status": "只审阅已返回case摘要；完整记录核验尚待执行。",
+        "steps": [
+          "读取TP与duplicate_fp完整case，核验GT引用及坐标。",
+          "区分来源IoU、对象身份和预测身份，不以数值相等代替身份核验。",
+          "若后续提出候选，事前冻结相对构造父模型的预测，并检查正确类别被删除的反例。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 7,
+      "kind": "experimental",
+      "statement": "research_object_comparison_audit_v1.0.0：宿主对24张批准研究图像的比较显示，W008相对W003 recovered_fn=0、broken_tp=0、class_fixed=0、class_broken=0，错误类型计数相同。new_fp=31和removed_fp=31采用舍入框作身份键，示例包含同图同类别框的小幅坐标变化，不能将其直接解释为31个真实新增误检和31个真实消除误检。W009相对W003 broken_tp=2、recovered_fn=0，TP从66降至64，同时工具报告localization_improved=24、localization_degraded=7。定位改善对象数多于退化对象数不保证IoU阈值下的P/R改善。结果支持这24图上撤销尺寸增量具有混合副作用，不足以证明原错误由尺寸不足造成，也不支持跨类别、跨尺度无损。",
+      "confidence": 0.97,
+      "conditions": {
+        "missing_evidence": [
+          "舍入框变化与真实FP身份变化的区分",
+          "完整对象IoU及匹配关联核验",
+          "配对内部前向验证",
+          "类别与尺度分层"
+        ],
+        "scope": "宿主返回的24张批准研究图像，不是固定128图官方指标",
+        "versions": [
+          "W003",
+          "W008",
+          "W009"
+        ]
+      },
+      "procedure": {
+        "plan_executed": false,
+        "steps": [
+          "按图像和GT身份核验两个破坏TP的反例。",
+          "对FP建立经过验证的预测身份或明确容差的几何关联，分开报告坐标变化和检测状态变化。",
+          "同时报告逐对象IoU变化、阈值跨越和恢复/破坏匹配，不以定位改善数量替代P/R。",
+          "在相同评价协议下核验父模型增量，再分层检查副作用。"
+        ],
+        "version": "research_object_comparison_audit_v1.0.0"
+      }
+    },
+    {
+      "id": 1,
+      "kind": "experimental",
+      "statement": "parent_increment_audit_v1.0.1：固定128图记录中，W003的Precision/Recall为0.7650727651/0.8578088578。父模型为W003的W008两项相同，新增整体P/R收益为零；W009两项为0.7484407484/0.8391608392，相对父模型分别下降0.0166320166/0.0186480186。不能将相对W000的旧收益计为子候选增量。结果与尺寸保留对照的解析假设相容，但不足以证明原错误由尺寸不足造成，也不能证明对象级结果等价或各类别、尺度均无损。此前提交失败，本次为重试，不宣称已经入库。",
+      "confidence": 0.97,
+      "conditions": {
+        "evaluation_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+        "missing_evidence": [
+          "配对内部前向验证",
+          "新增与丢失匹配的对象身份",
+          "按图像、类别和尺度分层的副作用"
+        ],
+        "scope": "已记录固定128图的整体P/R"
+      },
+      "procedure": null
+    }
+  ],
+  "observations": [],
+  "predictions": [
+    {
+      "version": "W011",
+      "parent": "W003",
+      "prediction_sha256": "5b111cdab05102ceda5cc37a2f5b53a88f44c6a8a8434a25446c00b35b3607de",
+      "created": 1796384933.1501486,
+      "actual_at": null
+    },
+    {
+      "version": "W010",
+      "parent": "W003",
+      "prediction_sha256": "693a96a5801ebc325416431944c730c19b0feb1c242b37e702596f13a69aaa06",
+      "created": 1796367780.9532592,
+      "actual_at": 1796367832.9731958
+    },
+    {
+      "version": "W009",
+      "parent": "W003",
+      "prediction_sha256": "0bbeb4ea6479b278f43e3a6c417e7a1da241471653c29cd7913f1320c97e2e4d",
+      "created": 1796301911.7538576,
+      "actual_at": 1796302192.935127
+    },
+    {
+      "version": "W008",
+      "parent": "W003",
+      "prediction_sha256": "e1f7e752313c8afb2333226d3644a862da020e33f8d3d8d43d0a9195673dcc8e",
+      "created": 1796301908.5752635,
+      "actual_at": 1796302129.1941793
+    },
+    {
+      "version": "W003",
+      "parent": "W000",
+      "prediction_sha256": "3bea3a970d9949c98fd8b1310cbc18973767ed097eaf22f22d50237d1aae7ff1",
+      "created": 1796301863.5915802,
+      "actual_at": 1796301957.149586
+    }
+  ],
+  "independent_predictions": [],
+  "candidates": [
+    {
+      "version": "W011",
+      "parent": "W003",
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "autonomous": false,
+        "control": "w010_scale_0.9",
+        "dm_generation": "control",
+        "expert": "host-control",
+        "operation": "scaled_row_projection",
+        "replacement_keys": [
+          "param:model.23.one2one_cv3.1.2.weight"
+        ],
+        "scale": 0.9,
+        "source_version": "W010",
+        "target": "W003",
+        "track": "T0"
+      },
+      "metrics": {
+        "full_precision": 0.7549339798433148,
+        "full_recall": 0.8686770876561996,
+        "full_f1": 0.8078213608052914,
+        "full_map50": 0.8284189950996014,
+        "full_map50_95": 0.5413101942894337,
+        "full_images": null,
+        "per_class_ap50": {
+          "0": 0.22127981066482116,
+          "1": 0.8062718740725099,
+          "2": 0.8032101437469987,
+          "3": 0.9537285659078899,
+          "4": 0.8073388479754738,
+          "5": 0.9193219351013131,
+          "6": 0.9499589615723294,
+          "7": 0.8997059615949288,
+          "8": 0.9611069129200234,
+          "9": 0.8824285714285713,
+          "10": 0.9452599527701652,
+          "11": 0.9677403757379516,
+          "12": 0.9494242110668071,
+          "13": 0.7644117647058823,
+          "15": 0.941078384835936,
+          "16": 0.6225428857441575,
+          "17": 0.9325544763927099,
+          "18": 0.5841782755543541
+        },
+        "per_class_ap50_95": {
+          "0": 0.09245321480899424,
+          "1": 0.5632340938002207,
+          "2": 0.44811485751954666,
+          "3": 0.6457419410825842,
+          "4": 0.4430793625745898,
+          "5": 0.625049742166576,
+          "6": 0.6401845346823356,
+          "7": 0.6462587917114413,
+          "8": 0.6948014725311162,
+          "9": 0.558945238095238,
+          "10": 0.6181961399927471,
+          "11": 0.6933108495646849,
+          "12": 0.6933575282871806,
+          "13": 0.6655411764705882,
+          "15": 0.6781854489389592,
+          "16": 0.2799428629519744,
+          "17": 0.5078054654703248,
+          "18": 0.24938077656070404
+        },
+        "per_class_names": {
+          "0": "other",
+          "1": "windshield_occlusion",
+          "2": "forward_right_arrow",
+          "3": "right_turn",
+          "4": "forward_left_arrow",
+          "5": "left_u_turn",
+          "6": "left_turn",
+          "7": "left_or_right_turn",
+          "8": "left_turn_or_u_turn",
+          "9": "u_turn_or_right_turn",
+          "10": "straight",
+          "11": "straight_or_right_turn",
+          "12": "straight_or_left_turn",
+          "13": "straight_or_left_or_right_turn",
+          "14": "straight_or_left_turn_or_u_turn",
+          "15": "straight_or_u_turn",
+          "16": "vehicle_occlusion",
+          "17": "biaopai",
+          "18": "solo_biaopai",
+          "19": "u_turn"
+        },
+        "map50_95": 0.5413101942894337,
+        "map50_95_source": "full_13356"
+      },
+      "parent_metrics": {
+        "precision": 0.7650727650727651,
+        "recall": 0.8578088578088578,
+        "f1": 0.8087912087912088,
+        "map50": 0.7959683501492673,
+        "map50_95": 0.5413281208977685,
+        "map50_95_source": "full_13356",
+        "map50_95_128": 0.5120699658072562,
+        "map50_95_128_source": "fixed_128"
+      },
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "map50_95": -0.05421894344224998
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "unevaluated"
+    },
+    {
+      "version": "W010",
+      "parent": "W003",
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "dm_generation": 2,
+        "expert": "E",
+        "job_id": "p-5e19510c41f59aff",
+        "operation": "research_program",
+        "program_sha256": "869f6b721a240f8df7dfeaaacaeaab6ab02c7fb8c97d2bf8668317e389eb2eb9",
+        "replacement_keys": [
+          "param:model.23.one2one_cv3.1.2.weight"
+        ],
+        "target": "W003",
+        "technical_repair": "reshape_archive",
+        "track": "T0"
+      },
+      "metrics": {
+        "precision": 0.7650727650727651,
+        "recall": 0.8578088578088578,
+        "f1": 0.8087912087912088,
+        "map50": 0.7960532922342093,
+        "map50_95_128": 0.5121111595823942,
+        "map50_95_128_source": "fixed_128",
+        "full_precision": 0.7549544133854323,
+        "full_recall": 0.8686309770830452,
+        "full_f1": 0.8078131197804436,
+        "full_map50": 0.828419965995839,
+        "full_map50_95": 0.5413069668268228,
+        "full_images": null,
+        "per_class_ap50": {
+          "0": 0.22127981066482116,
+          "1": 0.8062718740725099,
+          "2": 0.8032101437469987,
+          "3": 0.9537285659078899,
+          "4": 0.8073388479754738,
+          "5": 0.9193219351013131,
+          "6": 0.9499589615723294,
+          "7": 0.8997059615949288,
+          "8": 0.9611069129200234,
+          "9": 0.8824285714285713,
+          "10": 0.9452599527701652,
+          "11": 0.96775785187023,
+          "12": 0.9494242110668071,
+          "13": 0.7644117647058823,
+          "15": 0.941078384835936,
+          "16": 0.6225428857441575,
+          "17": 0.9325544763927099,
+          "18": 0.5841782755543541
+        },
+        "per_class_ap50_95": {
+          "0": 0.09245321064448983,
+          "1": 0.5632340938002207,
+          "2": 0.44811485751954666,
+          "3": 0.6457419410825842,
+          "4": 0.4430793625745898,
+          "5": 0.625049742166576,
+          "6": 0.6401845346823356,
+          "7": 0.6462587917114413,
+          "8": 0.6948014725311162,
+          "9": 0.558945238095238,
+          "10": 0.6181961224778345,
+          "11": 0.6932527787697207,
+          "12": 0.6933575282871806,
+          "13": 0.6655411764705882,
+          "15": 0.6781854489389592,
+          "16": 0.2799428610993585,
+          "17": 0.5078054654703248,
+          "18": 0.24938077656070404
+        },
+        "per_class_names": {
+          "0": "other",
+          "1": "windshield_occlusion",
+          "2": "forward_right_arrow",
+          "3": "right_turn",
+          "4": "forward_left_arrow",
+          "5": "left_u_turn",
+          "6": "left_turn",
+          "7": "left_or_right_turn",
+          "8": "left_turn_or_u_turn",
+          "9": "u_turn_or_right_turn",
+          "10": "straight",
+          "11": "straight_or_right_turn",
+          "12": "straight_or_left_turn",
+          "13": "straight_or_left_or_right_turn",
+          "14": "straight_or_left_turn_or_u_turn",
+          "15": "straight_or_u_turn",
+          "16": "vehicle_occlusion",
+          "17": "biaopai",
+          "18": "solo_biaopai",
+          "19": "u_turn"
+        },
+        "dev_precision": 0.7581125617949043,
+        "dev_recall": 0.873516631978676,
+        "dev_f1": 0.8117333695264917,
+        "dev_map50": 0.8366514454592378,
+        "dev_map50_95": 0.5505051944642757,
+        "dev_images": 8381,
+        "map50_95": 0.5413069668268228,
+        "map50_95_source": "full_13356"
+      },
+      "parent_metrics": {
+        "precision": 0.7650727650727651,
+        "recall": 0.8578088578088578,
+        "f1": 0.8087912087912088,
+        "map50": 0.7959683501492673,
+        "map50_95": 0.5413281208977685,
+        "map50_95_source": "full_13356",
+        "map50_95_128": 0.5120699658072562,
+        "map50_95_128_source": "fixed_128"
+      },
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "precision": 0.016632016632016633,
+        "recall": 0.018648018648018683,
+        "f1": 0.01758241758241763,
+        "map50": 0.025977616190859476,
+        "map50_95": -0.05422217090486092
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "evaluated"
+    },
+    {
+      "version": "W009",
+      "parent": "W003",
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "job_id": "p-75551607833db4a7",
+        "operation": "research_program",
+        "program_sha256": "945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373",
+        "replacement_keys": [
+          "param:model.23.one2one_cv2.0.2.bias"
+        ]
+      },
+      "metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95_128": 0.5715230351468279,
+        "map50_95_128_source": "fixed_128",
+        "full_precision": 0.7497095934308031,
+        "full_recall": 0.8630285424447826,
+        "full_f1": 0.8023878933379062,
+        "full_map50": 0.8223906818648818,
+        "full_map50_95": 0.5953422365199316,
+        "full_images": null,
+        "per_class_ap50": {
+          "0": 0.22496505465958658,
+          "1": 0.8042576126950491,
+          "2": 0.7900343120439564,
+          "3": 0.9503479133251214,
+          "4": 0.7835436251017771,
+          "5": 0.9046918740897693,
+          "6": 0.9432317094619478,
+          "7": 0.8992725956776918,
+          "8": 0.9548966885271722,
+          "9": 0.8824285714285713,
+          "10": 0.9483653405379997,
+          "11": 0.9623999714600644,
+          "12": 0.941752370588711,
+          "13": 0.7644117647058823,
+          "15": 0.9150941549245357,
+          "16": 0.6203267092380671,
+          "17": 0.928891036379344,
+          "18": 0.5841209687226248
+        },
+        "per_class_ap50_95": {
+          "0": 0.09681955185271071,
+          "1": 0.5609541891099099,
+          "2": 0.5147326872601068,
+          "3": 0.7635470420244456,
+          "4": 0.47931651977717565,
+          "5": 0.6799512030847568,
+          "6": 0.7516481374770951,
+          "7": 0.6803849546082524,
+          "8": 0.7836582732527956,
+          "9": 0.553895238095238,
+          "10": 0.7756295241784952,
+          "11": 0.7999013795042065,
+          "12": 0.7744894040199365,
+          "13": 0.6818411764705884,
+          "15": 0.7338321281284405,
+          "16": 0.29898776188324006,
+          "17": 0.5257543039462105,
+          "18": 0.2608167826851647
+        },
+        "per_class_names": {
+          "0": "other",
+          "1": "windshield_occlusion",
+          "2": "forward_right_arrow",
+          "3": "right_turn",
+          "4": "forward_left_arrow",
+          "5": "left_u_turn",
+          "6": "left_turn",
+          "7": "left_or_right_turn",
+          "8": "left_turn_or_u_turn",
+          "9": "u_turn_or_right_turn",
+          "10": "straight",
+          "11": "straight_or_right_turn",
+          "12": "straight_or_left_turn",
+          "13": "straight_or_left_or_right_turn",
+          "14": "straight_or_left_turn_or_u_turn",
+          "15": "straight_or_u_turn",
+          "16": "vehicle_occlusion",
+          "17": "biaopai",
+          "18": "solo_biaopai",
+          "19": "u_turn"
+        },
+        "map50_95": 0.5953422365199316,
+        "map50_95_source": "full_13356"
+      },
+      "parent_metrics": {
+        "precision": 0.7650727650727651,
+        "recall": 0.8578088578088578,
+        "f1": 0.8087912087912088,
+        "map50": 0.7959683501492673,
+        "map50_95": 0.5413281208977685,
+        "map50_95_source": "full_13356",
+        "map50_95_128": 0.5120699658072562,
+        "map50_95_128_source": "fixed_128"
+      },
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "map50": 0.0,
+        "map50_95": -0.00018690121175213292
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "evaluated"
+    },
+    {
+      "version": "W008",
+      "parent": "W003",
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "job_id": "p-75551607833db4a7",
+        "operation": "research_program",
+        "program_sha256": "945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373",
+        "replacement_keys": [
+          "param:model.23.one2one_cv2.0.2.bias"
+        ]
+      },
+      "metrics": {
+        "precision": 0.7650727650727651,
+        "recall": 0.8578088578088578,
+        "f1": 0.8087912087912088,
+        "map50": 0.7959683501492673,
+        "map50_95_128": 0.5120803676997421,
+        "map50_95_128_source": "fixed_128",
+        "full_precision": 0.7545563789305028,
+        "full_recall": 0.868607921796468,
+        "full_f1": 0.8075752379319214,
+        "full_map50": 0.8284887651835152,
+        "full_map50_95": 0.5412356541996516,
+        "full_images": null,
+        "per_class_ap50": {
+          "0": 0.22135932978940262,
+          "1": 0.8062718740725099,
+          "2": 0.8032101437469987,
+          "3": 0.9534961263560571,
+          "4": 0.807308302679984,
+          "5": 0.9193219351013131,
+          "6": 0.9499589615723294,
+          "7": 0.8997059615949288,
+          "8": 0.9611069129200234,
+          "9": 0.8824285714285713,
+          "10": 0.9451709361212425,
+          "11": 0.9675099581978366,
+          "12": 0.9494242110668071,
+          "13": 0.7644117647058823,
+          "15": 0.941078384835936,
+          "16": 0.6236059732733226,
+          "17": 0.9332501502857748,
+          "18": 0.5841782755543541
+        },
+        "per_class_ap50_95": {
+          "0": 0.09241248641821556,
+          "1": 0.5631393771275599,
+          "2": 0.4473687637374333,
+          "3": 0.6456896896492129,
+          "4": 0.44304549404706295,
+          "5": 0.6251447762733477,
+          "6": 0.640140750604489,
+          "7": 0.6458497358541428,
+          "8": 0.6950535426321183,
+          "9": 0.558945238095238,
+          "10": 0.618045733822908,
+          "11": 0.6934735315577597,
+          "12": 0.6935080308372259,
+          "13": 0.6655411764705882,
+          "15": 0.6779570783079624,
+          "16": 0.2799097211687045,
+          "17": 0.507525277405613,
+          "18": 0.24949137158414553
+        },
+        "per_class_names": {
+          "0": "other",
+          "1": "windshield_occlusion",
+          "2": "forward_right_arrow",
+          "3": "right_turn",
+          "4": "forward_left_arrow",
+          "5": "left_u_turn",
+          "6": "left_turn",
+          "7": "left_or_right_turn",
+          "8": "left_turn_or_u_turn",
+          "9": "u_turn_or_right_turn",
+          "10": "straight",
+          "11": "straight_or_right_turn",
+          "12": "straight_or_left_turn",
+          "13": "straight_or_left_or_right_turn",
+          "14": "straight_or_left_turn_or_u_turn",
+          "15": "straight_or_u_turn",
+          "16": "vehicle_occlusion",
+          "17": "biaopai",
+          "18": "solo_biaopai",
+          "19": "u_turn"
+        },
+        "map50_95": 0.5412356541996516,
+        "map50_95_source": "full_13356"
+      },
+      "parent_metrics": {
+        "precision": 0.7650727650727651,
+        "recall": 0.8578088578088578,
+        "f1": 0.8087912087912088,
+        "map50": 0.7959683501492673,
+        "map50_95": 0.5413281208977685,
+        "map50_95_source": "full_13356",
+        "map50_95_128": 0.5120699658072562,
+        "map50_95_128_source": "fixed_128"
+      },
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "precision": 0.016632016632016633,
+        "recall": 0.018648018648018683,
+        "f1": 0.01758241758241763,
+        "map50": 0.025892674105917446,
+        "map50_95": -0.054293483532032116
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "evaluated"
+    },
+    {
+      "version": "W007",
+      "parent": "W000",
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "job_id": "p-83313df105aee064",
+        "operation": "research_program",
+        "program_sha256": "b41eabb16d9f902b208fdd1e965c273c9745bdfe5bf8b5cbe129930c57e17c72",
+        "replacement_keys": [
+          "param:model.23.one2one_cv2.0.2.bias"
+        ]
+      },
+      "metrics": {
+        "precision": 0.7650727650727651,
+        "recall": 0.8578088578088578,
+        "f1": 0.8087912087912088,
+        "map50": 0.7959683501492673,
+        "map50_95": 0.5412356541996516,
+        "map50_95_source": "full_13356"
+      },
+      "parent_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "precision": 0.016632016632016633,
+        "recall": 0.018648018648018683,
+        "f1": 0.01758241758241763,
+        "map50": 0.025892674105917446,
+        "map50_95": -0.054293483532032116
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "evaluated"
+    },
+    {
+      "version": "W006",
+      "parent": "W000",
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "factor": 1.175,
+        "operation": "scale_tensor",
+        "tensor": "param:model.23.one2one_cv2.0.2.bias"
+      },
+      "metrics": {
+        "precision": 0.762993762993763,
+        "recall": 0.8554778554778555,
+        "f1": 0.8065934065934066,
+        "map50": 0.7956643606242084
+      },
+      "parent_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "precision": 0.014553014553014498,
+        "recall": 0.01631701631701632,
+        "f1": 0.015384615384615441,
+        "map50": 0.02558868458085861
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "evaluated"
+    },
+    {
+      "version": "W005",
+      "parent": "W000",
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "factor": 1.125,
+        "operation": "scale_tensor",
+        "tensor": "param:model.23.one2one_cv2.0.2.bias"
+      },
+      "metrics": {
+        "precision": 0.762993762993763,
+        "recall": 0.8554778554778555,
+        "f1": 0.8065934065934066,
+        "map50": 0.7928984757339373
+      },
+      "parent_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "precision": 0.014553014553014498,
+        "recall": 0.01631701631701632,
+        "f1": 0.015384615384615441,
+        "map50": 0.022822799690587536
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "evaluated"
+    },
+    {
+      "version": "W004",
+      "parent": "W000",
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "factor": 1.2,
+        "operation": "scale_tensor",
+        "tensor": "param:model.23.one2one_cv2.0.2.bias"
+      },
+      "metrics": {
+        "precision": 0.7505197505197505,
+        "recall": 0.8414918414918415,
+        "f1": 0.7934065934065934,
+        "map50": 0.7882438337956267
+      },
+      "parent_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "precision": 0.0020790020790020236,
+        "recall": 0.002331002331002363,
+        "f1": 0.00219780219780219,
+        "map50": 0.01816815775227687
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "evaluated"
+    },
+    {
+      "version": "W003",
+      "parent": "W000",
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "factor": 1.15,
+        "operation": "scale_tensor",
+        "tensor": "param:model.23.one2one_cv2.0.2.bias"
+      },
+      "metrics": {
+        "precision": 0.7650727650727651,
+        "recall": 0.8578088578088578,
+        "f1": 0.8087912087912088,
+        "map50": 0.7959683501492673,
+        "map50_95": 0.5413281208977685,
+        "map50_95_source": "full_13356",
+        "map50_95_128": 0.5120699658072562,
+        "map50_95_128_source": "fixed_128"
+      },
+      "parent_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "precision": 0.016632016632016633,
+        "recall": 0.018648018648018683,
+        "f1": 0.01758241758241763,
+        "map50": 0.025892674105917446,
+        "map50_95": -0.054201016833915205
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "evaluated"
+    },
+    {
+      "version": "W002",
+      "parent": "W000",
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "factor": 1.1,
+        "operation": "scale_tensor",
+        "tensor": "param:model.23.one2one_cv2.0.2.bias"
+      },
+      "metrics": {
+        "precision": 0.760914760914761,
+        "recall": 0.8531468531468531,
+        "f1": 0.8043956043956044,
+        "map50": 0.7931885069760887
+      },
+      "parent_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "precision": 0.012474012474012475,
+        "recall": 0.013986013986013957,
+        "f1": 0.013186813186813251,
+        "map50": 0.02311283093273886
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "evaluated"
+    },
+    {
+      "version": "W001",
+      "parent": "W000",
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "factor": 1.05,
+        "operation": "scale_tensor",
+        "tensor": "param:model.23.one2one_cv2.0.2.bias"
+      },
+      "metrics": {
+        "precision": 0.7525987525987526,
+        "recall": 0.8438228438228438,
+        "f1": 0.7956043956043956,
+        "map50": 0.7719802620844035
+      },
+      "parent_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "precision": 0.004158004158004158,
+        "recall": 0.004662004662004615,
+        "f1": 0.00439560439560438,
+        "map50": 0.0019045860410537019
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "evaluated"
+    },
+    {
+      "version": "W000",
+      "parent": null,
+      "noop": false,
+      "metadata": {
+        "adapter": "yolo26",
+        "source_sha256": "7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2",
+        "source_weights": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/checkpoint/last.pt"
+      },
+      "metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "parent_metrics": {},
+      "w000_metrics": {
+        "precision": 0.7484407484407485,
+        "recall": 0.8391608391608392,
+        "f1": 0.7912087912087912,
+        "map50": 0.7700756760433498,
+        "map50_95": 0.5955291377316837,
+        "map50_95_source": "full_13356"
+      },
+      "vs_w000": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "map50": 0.0,
+        "map50_95": 0.0
+      },
+      "duplicate_of": null,
+      "duplicate_distance": null,
+      "independent_before_actual": [],
+      "independent_verified": false,
+      "status": "evaluated"
+    }
+  ],
+  "report": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/dm-rsi/INTERMEDIATE.md"
+}

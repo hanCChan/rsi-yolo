@@ -1,0 +1,63 @@
+{
+ "best_new": null,
+ "best_new_for_diagnostics": null,
+ "candidates": [],
+ "fingerprint": "{\"best_new\":null,\"global_best\":\"W003\",\"promoted\":null}",
+ "generation": 4,
+ "global_best": "W003",
+ "global_best_metrics": {
+  "f1": 0.8087912087912088,
+  "map50": 0.7959683501492673,
+  "map50_95": 0.5413281208977685,
+  "map50_95_128": 0.5120699658072562,
+  "map50_95_128_source": "fixed_128",
+  "map50_95_source": "full_13356",
+  "precision": 0.7650727650727651,
+  "recall": 0.8578088578088578
+ },
+ "input_fingerprint": "fa3b8efd4f943f5b86cc44fa2ca6bfdaf792b85295a5315a0f1b1536b50e227a",
+ "plan": {
+  "assignments": {
+   "D": "T0",
+   "E": "T1",
+   "U": "T0",
+   "V": "T1"
+  },
+  "created": 1796440271.846179,
+  "generation": 4,
+  "mode": "pairs",
+  "rationale": "采用两条双人研究线，避免四人重复采集同一证据或继续围绕输出 bias 扫描。D/U 集中回答多尺度内部特征—回归几何—候选排序的关系，E/V 将已有分类数学推进到选择性检验与真实编辑验证；所有成员拥有完整权限，分工不是工具权限限制。共享来源/协议契约、隔离记录和评价接口，但各线保留独立假设与产物血缘。已有三代记录均为 no_candidate，因此本代以具体可区分的机制实验推进，而非仅新增审计工具；仅补齐影响当前实验的缺口，能离线复用的观测不重复前向，不能通过的身份不放宽容差。mAP50–95：展示值 W003=0.5413281209、W000=0.5955291377 的约 -0.0542 差距作为待解决的高 IoU 风险信号，T0 专门研究可能改变定位质量的内部计算；比较前核验 W000 与 W003 的集合、manifest 和协议，不把全量值与固定128值相减，也不把总体差距当作已证实的根因。knowledge 21 的同范围记录显示 W009 高 IoU 指标改善可伴随 P/R 下降，故两者分别报告。评价采用条件性分层路线：E0 为授权研究样本上的目标、TP 与计算检验；E1 为按来源标签和身份门控的区分队列，覆盖同/跨类别重复、FN、类别尺度与邻近对象；E2 为冻结128图回归与正式晋升依据；E3 先核查是否存在真实、授权的预冻结开发面板，当前 data views 为空，不假定其存在，若不存在则提出授权需求，不能把重复使用的研究样本称为独立面板；E4 在获授权后做同协议全量确认。E1/E3 的选择与假设在候选结果前固定，报告图像、对象及类别尺度覆盖和样本复用；E2 无变化不等于局部无效，局部改善也不能替代正式晋升。每个候选评价或错误比较前冻结相对真实父模型的 P/R 方向、内部变化、副作用、置信度和未知项，取得独立事前预测，评价后读取 prediction_status；若父模型并非 champion，再另报相对 champion 的真实增量。晋升仍由宿主执行固定128图父模型与全局最佳 Pareto、去重和独立预测规则。知识产物记录适用条件、反例、失败身份、program/job/sha256，区分数学关系、存储特征观察、真实干预与未验证假设；不以新增程序数宣称研究效率改善，允许没有新 champion。",
+  "schema_version": 1,
+  "tracks": [
+   {
+    "control": false,
+    "data_view": null,
+    "focus": "检验高 IoU 定位误差是否随多尺度共享特征、回归分支响应及候选排序而变化，而不是仅由全局框尺寸偏移解释。复用 program 4 的 FN、同对象多候选、来源单检及不同 GT 邻近队列，先离线核验 program 10 保存的四通道输出、anchor/stride 解码和坐标转换。通过状态、配置、框、类别、分数与唯一输出行门控后，对固定候选分解中心/尺寸误差，联合分析分类分数、GT IoU、回归末层输入及共享特征；跨 level 分别使用实际分支与坐标口径。对照两个可区分假设：几何回归误差主导，或高质量候选已经存在但分类/定位排序及实际选择失配主导。根据证据选择特征条件化的回归方向、上游特征或跨分支干预，不预设责任层；固定候选计算变化与最终匹配变化分别检验。",
+    "id": "T0",
+    "mode": "A",
+    "rationale": "W003 保留当前最佳 P/R，但报告的高 IoU 端风险尚未解决，单独分类校准不能直接修复框几何。knowledge 20 提供条件性中心/尺寸分解；knowledge 28、32 提供联合错误与排序反例；knowledge 36 及 program 9/10 明确指出完整坐标链和部分候选身份仍未通过。reg_max=1、运行时 DFL 为 Identity 已建立，不重复核验。优先读取保存数组与实际源码，不重复创建已恢复 16/16 来源 FN 覆盖的队列；分数容差保持 1e-5、坐标容差保持 0.01 像素，类别8 pred_index=4 继续隔离，不绑定 anchor9188。身份失败的记录仅用于诊断失败原因，不用于固定候选因果结论；局部通过的记录允许继续研究，无需等待所有记录通过。W000/W008/W009 只复用真实历史对照，不重复做已有 bias 消融；若跨版本观察则重新核验状态、输入及固定候选。具体干预揭示结果前冻结内部变化、P/R 方向和副作用预测；可识别计算关系成立后才解释任务机制。",
+    "target": "W003"
+   },
+   {
+    "control": false,
+    "data_view": null,
+    "focus": "检验固定分类末层上的响应代价约束是否能选择性降低错误类别响应，同时保护独立正确检测，而非只减小总体扰动。继承 E 的现有 claim 及 program 5–8：先核验 W003 真实 tensor 的全部维度、dtype、融合状态和逐元素对应，修复归档必须保留未编辑行和偏置，成功提交后才登记候选。复用已有方向，不直接沿用其幅值；在授权研究数据上分别检验方向的 TP/FP 响应重叠、同 level 类别11/16独立对照、邻近位置及其他图像的响应扩散。若特征对照表明当前方向缺乏选择性，允许改研究类别、保护约束或上游表征，不做围绕同一方向的指标扫幅。只有固定输入线性假设成立时才应用 Δz=fᵀd 的预测；真实编辑后核验 logit、最终候选保留、目标 FP 与 broken TP，不能以错误类别排名下降推断多类别输出删除。",
+    "id": "T1",
+    "mode": "B",
+    "rationale": "knowledge 30 已验证局部线性投影与同 anchor 跨类别共存；knowledge 33/34 表明最小参数范数存在广泛响应扩散，响应代价方法仅在存储特征上缓解扩散，并未证明 TP/FP 选择性或任务收益。knowledge 35 记录的是 replacement_shape 提交失败，不是方向机制失败；真实父 tensor shape/dtype 未提供，不能猜测补两个单例维度。先读取完整已有产物及实际架构，修复归档须新版本、新哈希和真实提交结果。现有唯一同 level 类别16 TP 就是目标自身，不算独立保护对照；不足时请求授权补充研究样本，不使用保留评价集构造方向。任务摘要提及 W010 host-repaired/W011 host-control、方向与幅值独立及低置信度尾部盲区，但当前 population 中 W011 的 P/R 为 null；先读取其完整 episode、干预归档和评价协议，才将这些描述用于定量结论。任何重要候选均在结果前取得主预测与另一研究者独立预测，参照明确为构造父模型 W003；评价后读取 prediction_status，并区分数学预测、真实计算和任务结果。",
+    "target": "W003"
+   }
+  ],
+  "workers": 4
+ },
+ "promoted": null,
+ "rejected": [],
+ "revision": 1,
+ "rule": "promotion requires Pareto improvement over the real parent and global best via either: (a) the fixed 128-image P/R protocol, or (b) dev_8381 P/R while 128-image metrics do not regress.  No duplicate.  Independent prediction frozen before evaluation.  Formal activation confirmed by promotion_gate on dev_8381.",
+ "schema_version": 1,
+ "status": "no_candidate",
+ "supersedes": null,
+ "unevaluated": [],
+ "written_at": 1796443410.631052,
+ "written_reason": "generation"
+}

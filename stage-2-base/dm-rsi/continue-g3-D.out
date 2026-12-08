@@ -1,0 +1,93 @@
+{"worker": "D", "decision": 1, "request_id": "dm-v2-g3-D-cont-d0000", "content": "本轮不提交权重候选，也不重复生成对象队列；将剩余决策用于提交具体阻塞原因。\n\n已确立 W003 的 reg_max=1、运行时 DFL 为 Identity，无需重复核验。但这并未解决候选身份与坐标绑定：此前采集的五组分数差均超过既定 1e-5 容差，不能继承 program 5 的 TP/FP 内部身份；program 10 的联合采集也仍为 unverified。\n\n现有证据不足以区分框几何误差、特征不足与分类分数—定位质量排序失配，因此尚无有依据的具体替换权重。下一步应复用已保存数组完成解码数值和唯一候选身份核验，而不是放宽容差或继续偏置扫描。以下仅请求登记知识，不表示登记已成功。", "tools": ["submit_knowledge"], "usage": {"completion_tokens": 1390, "prompt_tokens": 50327, "total_tokens": 51717}, "context": {"mode": "compact", "full_messages": 2, "sent_messages": 3, "full_bytes": 41748, "sent_bytes": 70007, "estimated_input_tokens": 50327, "context_bytes": 70007, "declaration_bytes": 11791, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.35, "context_window": 200000, "max_output_tokens": 24000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 61078, "actual_input_tokens": 50327}}
+{
+  "decisions": 1,
+  "tokens": 51717,
+  "cost_usd": 0.286385,
+  "budget": {
+    "limits": {
+      "candidates": 100,
+      "decisions": 48,
+      "evaluations": 80,
+      "forwards": 240,
+      "programs": 100
+    },
+    "used": {
+      "candidates": 0,
+      "decisions": 47,
+      "evaluations": 0,
+      "forwards": 7,
+      "programs": 5
+    },
+    "remaining": {
+      "candidates": 100,
+      "decisions": 1,
+      "evaluations": 80,
+      "forwards": 233,
+      "programs": 95
+    }
+  },
+  "episodes": 0,
+  "selection": {
+    "best_new": null,
+    "best_new_for_diagnostics": null,
+    "candidates": [],
+    "fingerprint": "{\"best_new\":null,\"global_best\":\"W003\",\"promoted\":null}",
+    "generation": 3,
+    "global_best": "W003",
+    "global_best_metrics": {
+      "f1": 0.8087912087912088,
+      "map50": 0.7959683501492673,
+      "map50_95": 0.5413281208977685,
+      "map50_95_128": 0.5120699658072562,
+      "map50_95_128_source": "fixed_128",
+      "map50_95_source": "full_13356",
+      "precision": 0.7650727650727651,
+      "recall": 0.8578088578088578
+    },
+    "input_fingerprint": "84b1667fdb68715f4a8868cf0b14875c87fed63bdcf6347a1f4f350ceb311521",
+    "plan": {
+      "assignments": {
+        "D": "T0",
+        "E": "T1",
+        "U": "T0",
+        "V": "T1"
+      },
+      "created": 1796401052.5149117,
+      "generation": 3,
+      "mode": "pairs",
+      "rationale": "本代采用pairs，避免四人重复共享目标的只读审计，同时保留发现—求解—独立验证的协作链路。两线都以已评测champion W003为真实父模型，新增P/R收益必须相对父模型及当前global best核验，不能继承W000旧收益或用mAP替代P/R。D/U与E/V交换诊断程序、反例和独立预测；候选创建者之外的研究者须在结果揭示前提交独立预测，重要机制干预也须先公开冻结可检验预测。每个候选先freeze_prediction，再evaluate_candidate或compare_candidate_errors，随后读取prediction_status，分别比较内部变化、对象身份、P/R方向与副作用，不改写原预测。共同最低验收契约由V牵头、U复核：绑定状态哈希、manifest、推理配置、坐标编码、原pred_index及唯一内部身份；program 4恢复16/16来源FN只是覆盖改善，不等于原GT或正式匹配已验证。评价器规则不可读时请求宿主授权提供可信规则，不搜索隔离外路径。处理固定128图盲区：E0核验目标及阴性对照；E1使用完整FN子类型、类别、尺度、置信度尾部与真实邻近对象的区分队列；E2保持固定128协议作回归和晋升门槛；先查询E3预冻结开发面板是否真实存在，不存在则在宿主授权下结果揭示前登记独立面板的选样规则与manifest；E4仅在获准预算与权限后进行同协议全量确认。E1/E3局部收益不能替代E2晋升条件，也不能把研究集误称保留评估集。当前没有data views，所有track均使用null；需要新view时先propose_data_view，不虚构已有面板。禁止借盲区反复扫描阈值或幅值；依据真实计算证据选择最小可区分实验。每条线交付版本化诊断/预测程序、真实job/program/hash与失败或空结果，并将数学关系、观察、机制假设、反例和工具经验分开记录；允许本代无新champion，但不能以数据量或工具数量宣称研究能力提升。",
+      "schema_version": 1,
+      "tracks": [
+        {
+          "control": false,
+          "data_view": null,
+          "focus": "检验高IoU定位误差究竟来自回归距离分布的尺寸/中心误差、neck/backbone特征不足，还是分类分数与候选定位质量排序失配。先核验真实回归通道、DFL/解码及运行分支，再在固定image/level/anchor/class上联合读取共享特征、回归分支特征、距离分布和解码框；比较正确单检、定位FN、同对象重复候选及不同GT邻近对照。依据观测选择可证伪的分支或跨层反事实，检验能否提高目标对象高IoU匹配且保留W003工作点TP；不默认回归偏置或某个层是根因。",
+          "id": "T0",
+          "mode": "A",
+          "rationale": "W003保留当前最佳已记录P/R，适合研究如何修复尚未解决的定位问题而不撤销已有收益。所报W003与W000 mAP50–95为0.5413281209与0.5955291377，提示约0.0542的差距，但知识21要求先核对集合与协议，尤其缺少W000同协议固定128图mAP50–95；不能把该差距直接解释为普遍定位退化。继承知识20的条件性尺寸/中心分解，仅作待验证数学工具；知识7说明定位改善对象数不保证P/R改善，因此必须跟踪IoU阈值跨越和实际匹配。复用program 4完整FN队列及program 5/6通过身份核验的候选，隔离类别8 TP pred_index=4失败引用，不沿用知识5/6中未经后续核验的anchor9188绑定。W000仅作为历史机制控制，使用时显式记录control=true、版本和来源，不作为新增收益参照；若需要独立W000研究track，另行修订计划。优先形成内部误差的预测与干预证据，而非重复W003/W007/W008式bias消融。",
+          "target": "W003"
+        },
+        {
+          "control": false,
+          "data_view": null,
+          "focus": "检验固定线性分类投影上的低响应扰动编辑能否选择性降低错误类别输出，同时保留正确类别TP及邻近真实对象。继承E的开放claim及program 5–8，补充独立同level类别16 TP、类别11 TP/FP和不同图像对照；分别测量目标logit、稠密响应扩散、TP/FP扰动分布、两阶段top-k身份与最终匹配。先核验父tensor真实shape/dtype并修复归档兼容性，再按证据决定采用约束投影、不同层或跨层方法；方向选择与幅值选择分开，不以存储特征约束残差或排名翻转替代去除FP的证据。",
+          "id": "T1",
+          "mode": "B",
+          "rationale": "知识30已验证anchor9142上的类别11 FP与类别16 TP共存，偏置项反而偏向正确类别；知识33/34表明有限TP约束不保证响应局部性，响应代价方向只在存储特征上缓解扩散。知识35记录program 8归档因架构不兼容未产生候选，故本线首先区分构造、提交、真实前向和任务验证四个状态，不能将修复提交算作机制成功。用户给出的W010 host-repaired/W011 host-control及TP/FP选择性结论作为待读取的历史线索：先读取真实registry、episode和评价协议；当前population中W011仅有mAP50–95，不能编造其P/R或独立预测。E负责继承开放claim，V独立检验归档、身份、选择性及评价可见性，双方均可提出编辑。分类线不承担修复mAP50–95差距的承诺；定位问题由T0独立研究。",
+          "target": "W003"
+        }
+      ],
+      "workers": 4
+    },
+    "promoted": null,
+    "rejected": [],
+    "revision": 1,
+    "rule": "promotion requires Pareto improvement over the real parent and global best via either: (a) the fixed 128-image P/R protocol, or (b) dev_8381 P/R while 128-image metrics do not regress.  No duplicate.  Independent prediction frozen before evaluation.  Formal activation confirmed by promotion_gate on dev_8381.",
+    "schema_version": 1,
+    "status": "no_candidate",
+    "supersedes": null,
+    "unevaluated": [],
+    "written_at": 1796401735.7200487,
+    "written_reason": "generation"
+  }
+}

@@ -1,0 +1,46 @@
+Input audit OK: 8381 images, 27387 boxes
+Run directory: /root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-1/runs/20261204_150437_460702
+{
+  "map50": 0.8366514454592378,
+  "map50_95": 0.5505051944642757,
+  "precision_macro_best_f1": 0.7734467803389614,
+  "recall_macro_best_f1": 0.7829775950731946,
+  "f1_macro_best_f1": 0.7562425631509536,
+  "evaluated_class_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18
+  ],
+  "fixed_confidence": {
+    "confidence": 0.2,
+    "matching_iou": 0.5,
+    "tp": 23923,
+    "fp": 7633,
+    "fn": 3464,
+    "precision_micro": 0.7581125617949043,
+    "recall_micro": 0.873516631978676,
+    "f1_micro": 0.8117333695264917
+  },
+  "images": 8381,
+  "weights_sha256": "b493d6a3d7de3b271a9f3f91d8a842178d46f38d7143ddff1abf5839a2210785",
+  "dataset_manifest_sha256": "fae727ab0fc4d59c15d3a35014dffd2f10692917fe3d8219e56b23a26b66461e",
+  "completed_at": "2026-12-04T15:06:50+08:00",
+  "wall_seconds": 133.22870681481436,
+  "wall_images_per_second": 62.906862945457
+}
+Final report: /root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-1/README.md

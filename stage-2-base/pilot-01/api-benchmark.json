@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6.2-astra",
+  "max_concurrency": 4,
+  "runs": {
+    "1": {
+      "requests": 1,
+      "wall_seconds": 9.273261406924576,
+      "requests_per_second": 0.10783692555601582,
+      "latencies": [
+        9.272952785016969
+      ],
+      "tokens": 385,
+      "cost_usd": 0.002065,
+      "texts": [
+        "BENCH_OK"
+      ],
+      "models": [
+        "gpt-6.2-astra"
+      ]
+    },
+    "2": {
+      "requests": 2,
+      "wall_seconds": 10.289689276134595,
+      "requests_per_second": 0.19436932897854386,
+      "latencies": [
+        10.20656003500335,
+        10.289016688941047
+      ],
+      "tokens": 798,
+      "cost_usd": 0.00483,
+      "texts": [
+        "BENCH_OK",
+        "BENCH_OK"
+      ],
+      "models": [
+        "gpt-6.2-astra"
+      ]
+    },
+    "4": {
+      "requests": 4,
+      "wall_seconds": 8.924799568019807,
+      "requests_per_second": 0.4481893368600883,
+      "latencies": [
+        3.4689419369678944,
+        6.935018943855539,
+        8.182915199780837,
+        8.923758777789772
+      ],
+      "tokens": 1552,
+      "cost_usd": 0.00856,
+      "texts": [
+        "BENCH_OK",
+        "BENCH_OK",
+        "BENCH_OK",
+        "BENCH_OK"
+      ],
+      "models": [
+        "gpt-6.2-astra"
+      ]
+    }
+  }
+}

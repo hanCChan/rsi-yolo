@@ -1,0 +1,100 @@
+{
+  "method": "paired filename-prefix-before-ra cluster bootstrap; fixed conf .2 F1 only",
+  "replicates": 10000,
+  "device": "cuda:0",
+  "limitations": "CI is conditional on this checkpoint/configuration and historical grouping; not a bootstrap CI for AP, not independent reseeding/training, not proof of semantic independence.",
+  "scopes": {
+    "development": {
+      "images": 8381,
+      "groups": 236,
+      "candidates": {
+        "IR_conservative": {
+          "delta_f1_percentage_points": -0.004415438387128656,
+          "paired_group_bootstrap_95pct_ci_pp": [
+            -0.08559406876588321,
+            0.08007166433657671
+          ],
+          "fraction_bootstrap_delta_positive": 0.4672
+        },
+        "IR_conservative_paper_gate": {
+          "delta_f1_percentage_points": 0.03528496397497971,
+          "paired_group_bootstrap_95pct_ci_pp": [
+            -0.04820608639023699,
+            0.12277989292392509
+          ],
+          "fraction_bootstrap_delta_positive": 0.7958000000000001
+        },
+        "native_control": {
+          "delta_f1_percentage_points": 0.008321957118162526,
+          "paired_group_bootstrap_95pct_ci_pp": [
+            -0.029024062184455912,
+            0.046078843950480834
+          ],
+          "fraction_bootstrap_delta_positive": 0.6619
+        },
+        "shipped_gate_only": {
+          "delta_f1_percentage_points": 0.025311304232134013,
+          "paired_group_bootstrap_95pct_ci_pp": [
+            -0.010750603677303072,
+            0.0616985381581922
+          ],
+          "fraction_bootstrap_delta_positive": 0.9178000000000001
+        },
+        "paper_gate_only": {
+          "delta_f1_percentage_points": 0.04835277022032791,
+          "paired_group_bootstrap_95pct_ci_pp": [
+            -0.008144460915898426,
+            0.10502395984231054
+          ],
+          "fraction_bootstrap_delta_positive": 0.9534
+        }
+      }
+    },
+    "holdout": {
+      "images": 2725,
+      "groups": 79,
+      "candidates": {
+        "IR_conservative": {
+          "delta_f1_percentage_points": -0.054050457130716545,
+          "paired_group_bootstrap_95pct_ci_pp": [
+            -0.16776466264067758,
+            0.07628255378347229
+          ],
+          "fraction_bootstrap_delta_positive": 0.1913
+        },
+        "IR_conservative_paper_gate": {
+          "delta_f1_percentage_points": 0.003467802438283929,
+          "paired_group_bootstrap_95pct_ci_pp": [
+            -0.13370518575034906,
+            0.14545055373838287
+          ],
+          "fraction_bootstrap_delta_positive": 0.5236000000000001
+        },
+        "native_control": {
+          "delta_f1_percentage_points": -0.05508211894322823,
+          "paired_group_bootstrap_95pct_ci_pp": [
+            -0.11910801619644473,
+            -0.0008332302044864226
+          ],
+          "fraction_bootstrap_delta_positive": 0.023700000000000002
+        },
+        "shipped_gate_only": {
+          "delta_f1_percentage_points": 0.08453209168785003,
+          "paired_group_bootstrap_95pct_ci_pp": [
+            0.010621879973468085,
+            0.1620710355263516
+          ],
+          "fraction_bootstrap_delta_positive": 0.9870000000000001
+        },
+        "paper_gate_only": {
+          "delta_f1_percentage_points": 0.08157875297901684,
+          "paired_group_bootstrap_95pct_ci_pp": [
+            -0.004360139293329568,
+            0.17537227561611246
+          ],
+          "fraction_bootstrap_delta_positive": 0.9689000000000001
+        }
+      }
+    }
+  }
+}

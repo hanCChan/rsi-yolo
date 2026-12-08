@@ -1,0 +1,216 @@
+{"worker": "E", "decision": 1, "request_id": "dm-v2-g6-E-cont-d0000", "content": "本轮选择一个可执行编辑：以 W003 为父模型，仅修改 `model.23.one2one_cv3.1.2.weight` 的 row11，采用 program8 已保存的最小参数范数投影方向，实现目标位置 Δlogit≈−0.5，并保留原20个保护位置约束。\n\n这不是 W010 的重复提交，也不是幅值扫描：目标幅值和约束不变，改变的是方向的优化代价。已有存储特征证据显示，该方向的稠密响应 RMS 更大，存在明显正向溢出；本轮检验这些副作用是否在真实候选选择及固定128图 P/R 中出现，不将保护约束解释为独立选择性。\n\n下面只读取归档字段和执行接口，用于构造精确替换文件；不启动新的身份审计。随后提交时声明 `restore_1x1`，冻结预测后再评价。目前尚未构造或执行新候选。", "tools": ["read_data_artifact", "read_data_artifact"], "usage": {"completion_tokens": 714, "prompt_tokens": 60189, "total_tokens": 60903}, "context": {"mode": "compact", "full_messages": 2, "sent_messages": 3, "full_bytes": 49678, "sent_bytes": 87008, "estimated_input_tokens": 60189, "context_bytes": 87008, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.35, "context_window": 200000, "max_output_tokens": 24000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 71883, "actual_input_tokens": 60189}}
+{"worker": "E", "decision": 2, "request_id": "dm-v2-g6-E-cont-d0001", "content": "继续构造已选定的最小参数范数方向，不更换目标、约束或幅值。先读取 program8 报告末段中的方向字段及归档说明，以便精确选取保存的方向；本步不执行前向或观察新候选指标。", "tools": ["read_data_artifact"], "usage": {"completion_tokens": 306, "prompt_tokens": 66771, "total_tokens": 67077}, "context": {"mode": "compact", "full_messages": 5, "sent_messages": 6, "full_bytes": 60948, "sent_bytes": 99012, "estimated_input_tokens": 66771, "context_bytes": 99012, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.6007365857553497, "context_window": 200000, "max_output_tokens": 32000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 67400, "actual_input_tokens": 66771}}
+{"worker": "E", "decision": 3, "request_id": "dm-v2-g6-E-cont-d0002", "content": "现在构造精确替换归档：从 program8 保存的方向中选取已报告的最小参数范数方向，以范数及其与原响应最小化编辑的内积关系防止选错字段。仅修改 W003 分类末层 row11，输出二维归档供提交时恢复 1×1 布局。本程序不运行前向或评价；若保存方向不满足既有数值关系，将保留具体错误并只修复该问题。", "tools": ["run_research_program"], "usage": {"completion_tokens": 1793, "prompt_tokens": 73950, "total_tokens": 75743}, "context": {"mode": "compact", "full_messages": 7, "sent_messages": 8, "full_bytes": 69508, "sent_bytes": 108044, "estimated_input_tokens": 73950, "context_bytes": 108044, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.5951281685621591, "context_window": 200000, "max_output_tokens": 32000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 72146, "actual_input_tokens": 73950}}
+{"worker": "E", "decision": 4, "request_id": "dm-v2-g6-E-cont-d0003", "content": "作业 `p-4dc13d159d4bc146` 在导入 `lab_api` 时失败，尚未生成替换归档，也未执行候选前向或评价。现在仅修复模块搜索路径：在导入前加入 `/research`，重试同一 row11 最小参数范数方向构造；父模型、目标、约束和幅值均不改变。", "tools": ["run_research_program"], "usage": {"completion_tokens": 1411, "prompt_tokens": 76964, "total_tokens": 78375}, "context": {"mode": "compact", "full_messages": 9, "sent_messages": 10, "full_bytes": 75441, "sent_bytes": 114100, "estimated_input_tokens": 76964, "context_bytes": 114100, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.6100075890058403, "context_window": 200000, "max_output_tokens": 32000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 77644, "actual_input_tokens": 76964}}
+{"worker": "E", "decision": 5, "request_id": "dm-v2-g6-E-cont-d0004", "content": "作业 `p-388ff14807dcf095` 已通过模块导入，但读取 program8 原归档时失败：`state.load_archive` 要求宿主元数据，不能直接读取该原始 NPZ。现在仅将原归档读取改为 `np.load(..., allow_pickle=False)`；父状态仍使用宿主解码器，输出仍使用 `save_replacements`。继续同一方向、目标和幅值，不新增审计。目前没有新候选或评价结果。", "tools": ["run_research_program"], "usage": {"completion_tokens": 1520, "prompt_tokens": 80843, "total_tokens": 82363}, "context": {"mode": "compact", "full_messages": 11, "sent_messages": 12, "full_bytes": 82078, "sent_bytes": 120910, "estimated_input_tokens": 80843, "context_bytes": 120910, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.6046635869394426, "context_window": 200000, "max_output_tokens": 32000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 81081, "actual_input_tokens": 80843}}
+{"worker": "E", "decision": 6, "request_id": "dm-v2-g6-E-cont-d0005", "content": "作业 `p-b2bcef005e2844b5` 已成功生成精确归档，选中保存字段 `minimum_parameter`，仅改变 W003 分类末层 row11 的256个元素，其他行不变。现在提交同一方向、约束与 −0.5 目标响应的候选，并声明恢复 `[20,256,1,1]` 布局；同时登记可复用构造产物。尚未执行候选评价，提交成功后再冻结预测。", "tools": ["submit_replacements", "register_data_program"], "usage": {"completion_tokens": 801, "prompt_tokens": 79024, "total_tokens": 79825}, "context": {"mode": "compact", "full_messages": 13, "sent_messages": 11, "full_bytes": 91274, "sent_bytes": 118839, "estimated_input_tokens": 79024, "context_bytes": 118839, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.6028830521872716, "context_window": 200000, "max_output_tokens": 32000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 79594, "actual_input_tokens": 79024}}
+{"worker": "E", "decision": 7, "request_id": "dm-v2-g6-E-cont-d0006", "content": "W012 已由宿主提交成功，父模型为 W003，仅替换分类末层 row11。现在冻结评价前预测：相对 W003，预计 Precision、Recall 均下降，置信度较低。理由是该最小参数范数方向虽然满足相同目标与保护约束，但历史存储特征上的稠密响应 RMS 和正向溢出明显大于 W010；这不等于已观察到任务退化。固定128图也可能呈现不变结果。本步只申请冻结，待宿主确认后再评价。", "tools": ["freeze_prediction"], "usage": {"completion_tokens": 1163, "prompt_tokens": 76468, "total_tokens": 77631}, "context": {"mode": "compact", "full_messages": 16, "sent_messages": 12, "full_bytes": 95471, "sent_bytes": 113858, "estimated_input_tokens": 76468, "context_bytes": 113858, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.59856237170796, "context_window": 200000, "max_output_tokens": 32000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 76042, "actual_input_tokens": 76468}}
+{"worker": "E", "decision": 8, "request_id": "dm-v2-g6-E-cont-d0007", "content": "宿主已确认 W012 的预测冻结成功。现在申请在固定128图清单上评价 W012；结果返回后再读取 prediction_status，按冻结参照 W003 比较 P/R，并将评价器给出的 W000 相对增量单独报告。内部 Δlogit 和类别重排仍未验证，不能仅凭指标确认机制。", "tools": ["evaluate_candidate"], "usage": {"completion_tokens": 171, "prompt_tokens": 75682, "total_tokens": 75853}, "context": {"mode": "compact", "full_messages": 18, "sent_messages": 12, "full_bytes": 102725, "sent_bytes": 115167, "estimated_input_tokens": 75682, "context_bytes": 115167, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.6019111789801798, "context_window": 200000, "max_output_tokens": 32000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 77255, "actual_input_tokens": 75682}}
+{"worker": "E", "decision": 9, "request_id": "dm-v2-g6-E-cont-d0008", "content": "宿主评价显示，W012 在固定128图上相对父模型 W003 的 P/R 均不变：Precision=0.7650727651，Recall=0.8578088578；TP=368、FP=113、FN=61。冻结的 down/down 主预测未实现；原先列出的“固定128图可能不变”情形发生，但不能据此把主预测记为命中。\n\n现在读取 prediction_status，并比较逐对象错误，检查相同指标是否掩盖检测条目更替。内部 Δlogit、同框类别重排及影响停在哪个选择阶段仍未验证，不能用指标不变证明计算未变。\n\n另需纠正评价输出的跨集合差值：map50_95 的 local_delta 混用了全量父基线，不可采信；同固定128图基线下，实际增量约为 +0.00004431。本轮不申请晋升。", "tools": ["prediction_status", "compare_candidate_errors"], "usage": {"completion_tokens": 539, "prompt_tokens": 74242, "total_tokens": 74781}, "context": {"mode": "compact", "full_messages": 20, "sent_messages": 12, "full_bytes": 105262, "sent_bytes": 111319, "estimated_input_tokens": 74242, "context_bytes": 111319, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.5896486977117436, "context_window": 200000, "max_output_tokens": 32000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 73413, "actual_input_tokens": 74242}}
+{"worker": "E", "decision": 10, "request_id": "dm-v2-g6-E-cont-d0009", "content": "W012 探针已完成，结果是局部诊断改善，但正式 P/R 无增益。\n\n- 固定128图：Precision=0.7650727651，Recall=0.8578088578；TP=368、FP=113、FN=61。相对父模型 W003，P/R 均不变，冻结的 down/down 主预测两项均未实现。\n- 24张研究图：移除1条类别11重复 FP，新增 FP、破坏 TP、恢复 FN 均为0。这不是正式128图的错误变化统计。\n- 同固定128图基线下，ΔmAP50–95=+0.0000443119；评价输出中混用全量父基线的负差值不可采信。\n- 尚未验证实际 Δlogit、同框类别重排或选择阶段，不能从指标不变推断内部计算不变，也不能据此认定方向具有独立选择性。\n\n下面申请保存实验结论与评价接口教训；不申请晋升，不继续幅值扫描。", "tools": ["submit_knowledge", "submit_knowledge"], "usage": {"completion_tokens": 2459, "prompt_tokens": 74588, "total_tokens": 77047}, "context": {"mode": "compact", "full_messages": 23, "sent_messages": 13, "full_bytes": 112260, "sent_bytes": 109122, "estimated_input_tokens": 74588, "context_bytes": 109122, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.5963069162992056, "context_window": 200000, "max_output_tokens": 32000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 72931, "actual_input_tokens": 74588}}
+{"worker": "E", "decision": 11, "request_id": "dm-v2-g6-E-cont-d0010", "content": "W012 的实验结论首次登记被拒，原因是包含 counterexamples 却缺少 predicts；评价接口教训已保存为知识48。现仅补齐实验知识的 predicts 字段并申请重提，不改写原冻结预测。\n\n固定128图上，W012 相对 W003 的 Precision、Recall 均不变（0.7650727651 / 0.8578088578），原 down/down 主预测两项均未实现。24张研究图移除1条重复 FP，但不能算作正式128图收益。实际 Δlogit、类别重排和独立选择性仍未验证；不申请晋升。", "tools": ["submit_knowledge"], "usage": {"completion_tokens": 1634, "prompt_tokens": 73383, "total_tokens": 75017}, "context": {"mode": "compact", "full_messages": 26, "sent_messages": 11, "full_bytes": 123481, "sent_bytes": 108860, "estimated_input_tokens": 73383, "context_bytes": 108860, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.6098474318512583, "context_window": 200000, "max_output_tokens": 32000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 74428, "actual_input_tokens": 73383}}
+{"worker": "E", "decision": 12, "request_id": "dm-v2-g6-E-cont-d0011", "content": "宿主已确认实验结论保存为**知识49**；评价接口教训已保存为**知识48**。本轮收束。\n\n### W012 结果\n- 父模型：W003；仅修改分类末层 `model.23.one2one_cv3.1.2.weight` 的 row11，共256个元素。\n- 固定128图：Precision **0.7650727651**、Recall **0.8578088578**；TP=368、FP=113、FN=61。相对父模型，**P/R 均无增益**。\n- 原冻结的 **down/down 主预测两项均未实现**；知识中新增的局部复现预期不替换原预测。\n- 24张研究图诊断：移除1条类别11重复 FP，新增 FP、破坏 TP、恢复 FN 均为0。不能据此报告正式128图的逐对象收益。\n- 同固定128图基线下，ΔmAP50–95＝**+0.0000443119**；跨集合差值不采信。\n\n### 机制边界与交接\n较大的存储特征响应 RMS 和正向溢出，本次未产生预测的净 P/R 退化；它们单独不足以预测任务方向。实际 Δlogit、保护响应、同框类别重排及影响发生在哪个选择阶段仍未验证，独立选择性也未确立。\n\n可复现入口：**program15 v1.0.2**，作业 `p-b2bcef005e2844b5`；相关程序、归档、预测和实际结果哈希已保存于知识49。\n\n**不申请晋升，不继续幅值扫描。Champion 仍为 W003。**", "tools": [], "usage": {"completion_tokens": 663, "prompt_tokens": 76114, "total_tokens": 76777}, "context": {"mode": "compact", "full_messages": 28, "sent_messages": 11, "full_bytes": 132841, "sent_bytes": 115565, "estimated_input_tokens": 76114, "context_bytes": 115565, "declaration_bytes": 12797, "soft_limit_tokens": 168000, "hard_limit_tokens": 176000, "calibrated": true, "tokens_per_byte": 0.601283143784209, "context_window": 200000, "max_output_tokens": 32000, "recent_messages": 8, "max_tool_message_bytes": 12000, "max_assistant_message_bytes": 12000, "compacted": false, "pre_call_estimated_input_tokens": 77414, "actual_input_tokens": 76114}}
+{
+  "decisions": 12,
+  "tokens": 901392,
+  "cost_usd": 4.77044,
+  "budget": {
+    "limits": {
+      "decisions": 12,
+      "forwards": 240,
+      "evaluations": 80,
+      "candidates": 100,
+      "programs": 100,
+      "loop_reserve": 12
+    },
+    "used": {
+      "decisions": 12,
+      "forwards": 3,
+      "evaluations": 3,
+      "candidates": 1,
+      "programs": 3,
+      "loop_reserve": 0
+    },
+    "remaining": {
+      "decisions": 0,
+      "forwards": 237,
+      "evaluations": 77,
+      "candidates": 99,
+      "programs": 97,
+      "loop_reserve": 12
+    }
+  },
+  "episodes": 1,
+  "selection": {
+    "schema_version": 1,
+    "status": "no_improvement",
+    "global_best": "W003",
+    "global_best_metrics": {
+      "precision": 0.7650727650727651,
+      "recall": 0.8578088578088578,
+      "f1": 0.8087912087912088,
+      "map50": 0.7959683501492673,
+      "map50_95": 0.5413281208977685,
+      "map50_95_source": "full_13356",
+      "map50_95_128": 0.5120699658072562,
+      "map50_95_128_source": "fixed_128"
+    },
+    "promoted": null,
+    "best_new": null,
+    "best_new_for_diagnostics": null,
+    "candidates": [
+      {
+        "version": "W012",
+        "parent": "W003",
+        "noop": false,
+        "metadata": {
+          "adapter": "yolo26",
+          "continuation": true,
+          "dm_generation": 6,
+          "expert": "E",
+          "job_id": "p-b2bcef005e2844b5",
+          "layout_conversions": {
+            "param:model.23.one2one_cv3.1.2.weight": {
+              "from": [
+                20,
+                256
+              ],
+              "mode": "restore_1x1",
+              "to": [
+                20,
+                256,
+                1,
+                1
+              ]
+            }
+          },
+          "operation": "research_program",
+          "program_sha256": "2856dbf6aca8ce85b7fb454e380166c5247bea7ac07fa7a26c28263a2f337fb0",
+          "replacement_keys": [
+            "param:model.23.one2one_cv3.1.2.weight"
+          ],
+          "target": "W010",
+          "track": "T1"
+        },
+        "metrics": {
+          "precision": 0.7650727650727651,
+          "recall": 0.8578088578088578,
+          "f1": 0.8087912087912088,
+          "map50": 0.7960369452807395,
+          "map50_95_128": 0.5121142776897517,
+          "map50_95_128_source": "fixed_128"
+        },
+        "parent_metrics": {
+          "precision": 0.7650727650727651,
+          "recall": 0.8578088578088578,
+          "f1": 0.8087912087912088,
+          "map50": 0.7959683501492673,
+          "map50_95": 0.5413281208977685,
+          "map50_95_source": "full_13356",
+          "map50_95_128": 0.5120699658072562,
+          "map50_95_128_source": "fixed_128"
+        },
+        "w000_metrics": {
+          "precision": 0.7484407484407485,
+          "recall": 0.8391608391608392,
+          "f1": 0.7912087912087912,
+          "map50": 0.7700756760433498,
+          "map50_95": 0.5955291377316837,
+          "map50_95_source": "full_13356"
+        },
+        "vs_w000": {
+          "precision": 0.016632016632016633,
+          "recall": 0.018648018648018683,
+          "f1": 0.01758241758241763,
+          "map50": 0.025961269237389728
+        },
+        "duplicate_of": null,
+        "duplicate_distance": null,
+        "independent_before_actual": [],
+        "independent_verified": false,
+        "status": "evaluated",
+        "vs_parent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "map50": 6.859513147228213e-05
+        },
+        "vs_global": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "map50": 6.859513147228213e-05
+        },
+        "vs_parent_dev": {},
+        "vs_global_dev": {},
+        "parent_improved": false,
+        "global_improved": false,
+        "parent_not_regressing": true,
+        "global_not_regressing": true,
+        "parent_improved_dev": false,
+        "global_improved_dev": false,
+        "eligible_via": null,
+        "eligible": false,
+        "rejection_reasons": [
+          "does_not_dominate_parent",
+          "does_not_dominate_global_best",
+          "no_independent_prediction_before_actual"
+        ],
+        "score": 0.0
+      }
+    ],
+    "rejected": [
+      {
+        "version": "W012",
+        "reasons": [
+          "does_not_dominate_parent",
+          "does_not_dominate_global_best",
+          "no_independent_prediction_before_actual"
+        ]
+      }
+    ],
+    "rule": "promotion requires Pareto improvement over the real parent and global best via either: (a) the fixed 128-image P/R protocol, or (b) dev_8381 P/R while 128-image metrics do not regress.  No duplicate.  Independent prediction frozen before evaluation.  Formal activation confirmed by promotion_gate on dev_8381.",
+    "fingerprint": "{\"best_new\":null,\"global_best\":\"W003\",\"promoted\":null}",
+    "generation": 6,
+    "plan": {
+      "assignments": {
+        "D": "T0",
+        "E": "T1",
+        "U": "T0",
+        "V": "T1"
+      },
+      "created": 1796444045.9622505,
+      "generation": 6,
+      "mode": "pairs",
+      "rationale": "Focused single-E candidate probe. Reuses the G5 T1 W010 track for a 12-decision intervention test; it is not a new full generation and does not re-plan D/U/V.",
+      "schema_version": 1,
+      "tracks": [
+        {
+          "control": false,
+          "data_view": null,
+          "focus": "检验同一 GT 的高质量低分候选与低质量高分候选，是否具有可由内部计算干预改变的跨尺度分类—定位响应关系。以知识41和program10/11中GT2的level0高IoU低类别16响应、level1候选几何不足为起点，复用program4覆盖完整的FN、单检、重复及不同GT邻近队列，但不把该单图当作总体规律。先核验状态、预处理、坐标、固定level/anchor/class身份及正式筛选规则；随后沿实际计算图比较共享neck/backbone表示、分类和回归分支输入输出，定位高IoU候选响应在哪里发生变化。根据实测关系选择局部特征反事实或解析参数编辑，区分边界误差、分类响应不足与最终选择效应；检验能否改善高IoU几何或高质量候选的保留，同时避免破坏邻近真实对象及W003已有P/R收益。不预设责任层，不重复回归bias倍率扫描。",
+          "id": "T0",
+          "mode": "A",
+          "rationale": "W003是当前已评测champion，P/R为0.7650727651/0.8578088578；其高IoU端问题尚未解决。登记mAP50–95为0.5413281209，W000为0.5955291377，表面差约−0.0542；先核验W000指标集合和协议来源，再解释同协议差距，不能用W003全量值减固定128图候选值。知识41提供高几何质量与低分类响应并存的局部观察，不证明上游或末层根因；知识40表明中心/尺寸偏差可由同一边界误差耦合产生。D与U共同完成机制发现、反事实预测与真实干预核验，允许跨层修改但须遵守授权和无梯度训练边界。W000仅作必要的历史只读对照，不是本track起点；若后续新增以W000为target的研究分支，须单独登记control。所有失败身份继续隔离，尤其类别8历史pred_index4不得绑定anchor9188。",
+          "target": "W003"
+        },
+        {
+          "control": false,
+          "data_view": null,
+          "focus": "检验W010分类末层编辑从参数到logit、候选选择再到对象匹配的作用链，解释为什么解析目标响应不等于固定工作点收益。首先对W010与真实父模型W003核验修复后归档、实际tensor形状、被编辑元素及其他行/偏置不变性；在相同配置和固定候选身份下做配对前向，比较实际Δlogit与存储特征内积预测，随后检查目标FP、保护TP、邻域及最终选出行和匹配。复用program5–8及知识39/42，但不重复已完成的存储数组算术。继承V的开放claim，申请未参与方向、保护约束和响应代价构造的新授权研究样本，先冻结不相交manifest与同level类别11 TP/FP、类别16 TP及邻近对象对照规则，再观察响应；独立样本不能按响应大小筛选。检验当前方向是否具备独立选择性，以及任务无变化发生在内部响应、置信度筛选、截断还是匹配阶段；选择性不足时允许否定该方向并转向其他类别或内部表示，不默认继续幅值扫描。",
+          "id": "T1",
+          "mode": "A",
+          "rationale": "W010是已登记并评测的W003子版本，固定128图P/R与父模型相同，原precision up预测未实现；这是有研究价值的零增量起点，而非新champion。知识42明确区分技术修复、真实计算核验和任务效果；知识39显示原24图全部参与构造，保护位置近零变化不能证明独立TP/FP选择性。E负责作用链诊断与必要的解析构造，V负责独立对照、反例检验和评价覆盖，两人均有完整研究权限并可互换职责。W010相对W000的旧收益不得计为该编辑收益；约0.0000412的固定128图mAP50–95差异不宣称稳健改善。本track同时核查E3开发面板是否真实存在及授权接口；不存在时只提交建设/授权请求，不把evaluate_on_dev当特征采集接口。W011目前提供的population记录缺少P/R，置信度0.20–0.254尾部盲区及TP/FP响应重叠的更强结论须补读原始Episode、manifest、计数与作用链证据；核验前保留为待检验问题。",
+          "target": "W010"
+        }
+      ],
+      "workers": 4
+    },
+    "unevaluated": [],
+    "revision": 1,
+    "supersedes": null,
+    "input_fingerprint": "0a1bd4bd100bcfd4fc08efaa539bd7ac73a435e93f0ae64ff2f21e93f692c633",
+    "written_at": 1796450460.549057,
+    "written_reason": "continuation"
+  }
+}

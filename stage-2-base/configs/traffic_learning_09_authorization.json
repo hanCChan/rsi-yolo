@@ -1,0 +1,20 @@
+{
+  "session_id": "traffic-learning-09",
+  "user_request": "跑一次完整的实验吧，两小时内的",
+  "start_attempts": 593,
+  "start_reserved_usd": 803,
+  "max_new_attempts": 120,
+  "attempt_ceiling": 713,
+  "max_call_usd": 2,
+  "additional_worst_case_reserved_usd": 240,
+  "global_max_reserved_usd": 1043,
+  "max_rounds": 1,
+  "wall_seconds": 7200,
+  "closing_reserve_seconds": 900,
+  "asset_session": "traffic-w000-01",
+  "inherit_from": "traffic-learning-08",
+  "open_layer_exploration": true,
+  "validation_exposed": false,
+  "activate_candidate": false,
+  "reset_ledger": false
+}

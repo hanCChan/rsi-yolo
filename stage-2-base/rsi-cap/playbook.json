@@ -1,0 +1,193 @@
+{
+ "created_at": 1796439375.0984075,
+ "entries": [
+  {
+   "action": [
+    "Read the exact parent architecture with tensor_info before changing anything.",
+    "If and only if the parent target shape ends in [1, 1] and the archive stored [out, in], declare layout_conversions=[{tensor, mode='restore_1x1'}].",
+    "Run validate_replacement_archive first; submit only after it reports valid.",
+    "Freeze a prediction before evaluation and compare on the same manifest."
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "A tensor that is not a 1x1 convolution cannot use restore_1x1.",
+    "A dtype mismatch is not repaired by a layout conversion."
+   ],
+   "evidence": [
+    "knowledge:35"
+   ],
+   "id": "PB-001",
+   "predicts": [
+    {
+     "direction": "fails",
+     "note": "The host returns replacement_shape; no candidate is committed.",
+     "quantity": "submit_without_conversion"
+    },
+    {
+     "direction": "succeeds",
+     "note": "Provided dtype matches and the parent shape ends [1, 1].",
+     "quantity": "submit_with_restore_1x1"
+    }
+   ],
+   "title": "1x1 convolution archive layout gate",
+   "trigger": {
+    "signal": "replacement_shape on a 1x1 convolution tensor",
+    "task_kind": "pipeline",
+    "tensor_pattern": "model.23.one2one_cv3.1.2.weight"
+   }
+  },
+  {
+   "action": [
+    "Read the baseline field that was registered when the prediction was frozen.",
+    "Score direction hits against that baseline, not against a convenient parent.",
+    "Report the parent-relative delta separately; it is a different question.",
+    "Never rewrite the registered baseline after the actual result is known."
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "A prediction explicitly registered against the construction parent."
+   ],
+   "evidence": [
+    "knowledge:31",
+    "knowledge:22",
+    "knowledge:9"
+   ],
+   "id": "PB-002",
+   "predicts": [
+    {
+     "direction": "up",
+     "note": "W008/W009 had 2/2 direction hits against their registered W000 baseline.",
+     "quantity": "registered_baseline_direction_hits"
+    },
+    {
+     "direction": "down",
+     "note": "The same predictions had 0/2 hits against construction parent W003.",
+     "quantity": "parent_comparison_direction_hits"
+    }
+   ],
+   "title": "Score predictions against their registered baseline",
+   "trigger": {
+    "signal": "a frozen prediction is compared after seeing actual metrics",
+    "task_kind": "decision"
+   }
+  },
+  {
+   "action": [
+    "Bind every metric to its image manifest, evaluation protocol and metric definition.",
+    "If any of those differ, mark the difference not comparable and do not report a delta.",
+    "Recompute the baseline on the candidate's manifest when a same-protocol delta is needed."
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "Both values come from the same frozen manifest and protocol."
+   ],
+   "evidence": [
+    "knowledge:21",
+    "knowledge:4"
+   ],
+   "id": "PB-003",
+   "predicts": [
+    {
+     "direction": "not_comparable",
+     "note": "W003 local_baseline.map50_95 was full_13356 while the candidate value was fixed-128; the subtraction has no evidential value.",
+     "quantity": "cross_set_map50_95_delta"
+    }
+   ],
+   "title": "Never subtract metrics from different evaluation sets",
+   "trigger": {
+    "signal": "a candidate metric and a stored baseline come from different manifests",
+    "task_kind": "decision"
+   }
+  },
+  {
+   "action": [
+    "Enumerate the source label taxonomy instead of assuming one generic fn label.",
+    "Map every source label explicitly and reject unknown labels.",
+    "Check source case-id coverage, not only the total count."
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "A source whose entire FN taxonomy is the single label 'fn'."
+   ],
+   "evidence": [
+    "knowledge:26"
+   ],
+   "id": "PB-004",
+   "predicts": [
+    {
+     "direction": "fails",
+     "note": "On W003 24 images the source had missed_fn=5, class_confusion_fn=9 and localization_fn=2 while an error_type=='fn' queue returned zero.",
+     "quantity": "fn_queue_complete"
+    }
+   ],
+   "title": "An empty error queue does not prove error-free coverage",
+   "trigger": {
+    "signal": "a queue filters error_type == 'fn' and returns zero",
+    "task_kind": "decision"
+   }
+  },
+  {
+   "action": [
+    "Verify class, IoU, gt_index and the exact stored prediction row.",
+    "Treat anchor identity and box identity as candidate sources, not proof of matching.",
+    "Do not transfer TP/FP labels between rows on anchor equality alone."
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "Same class, same gt_index and verified IoU above threshold."
+   ],
+   "evidence": [
+    "knowledge:30",
+    "knowledge:17",
+    "knowledge:32"
+   ],
+   "id": "PB-005",
+   "predicts": [
+    {
+     "direction": "fails",
+     "note": "W003 duplicate_fp class 11 and TP class 16 shared anchor 9142 and the same box but were different matched objects.",
+     "quantity": "anchor_identity_is_match_identity"
+    }
+   ],
+   "title": "Shared anchor or box is not matched-object identity",
+   "trigger": {
+    "signal": "a duplicate FP and a TP share an anchor or a stored box",
+    "task_kind": "decision"
+   }
+  },
+  {
+   "action": [
+    "Count direction hits against the originally registered baseline.",
+    "Report parent-relative hits separately and never merge the two denominators."
+   ],
+   "confidence": 0.95,
+   "counterexamples": [
+    "A prediction that explicitly names the parent as its baseline."
+   ],
+   "evidence": [
+    "episode:E-g1-W008",
+    "episode:E-g1-W009"
+   ],
+   "id": "PB-CAL-001",
+   "predicts": [
+    {
+     "direction": "down",
+     "note": "Across 2 episodes the parent-relative record was 0/4 hits; this is calibration, not a universal law.",
+     "quantity": "parent_relative_direction_hits"
+    }
+   ],
+   "title": "Empirical calibration of parent-relative predictions",
+   "trigger": {
+    "signal": "episode records contain parent-relative prediction comparisons",
+    "task_kind": "decision"
+   }
+  }
+ ],
+ "hash": "3b81f3420a7c883a43dbb82d956a3fbca1050f98d75327f25ab77195d76ac0e3",
+ "schema_version": 1,
+ "source": {
+  "active_entries": 33,
+  "knowledge_max_id": 36,
+  "knowledge_path": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/dm-rsi/state/knowledge.sqlite3"
+ }
+}

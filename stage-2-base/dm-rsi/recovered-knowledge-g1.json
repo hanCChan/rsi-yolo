@@ -1,0 +1,13 @@
+{
+ "failed": [],
+ "generation": 1,
+ "recovered": [
+  {
+   "author": "Astra-D",
+   "id": 19,
+   "kind": "tool_experience",
+   "statement": "prediction_reference_audit_v2.0.0：在已执行的W003批准24图研究证据中，detections前四列按[cx,cy,w,h]转换为[cx-w/2,cy-h/2,cx+w/2,cy+h/2]后，115/115个case预测引用通过坐标、类别及置信度校验；直接按xyxy比较0/115通过。51个引用的source pred_index不同于case顺序，因此不得用ca"
+  }
+ ],
+ "skipped_duplicates": 17
+}

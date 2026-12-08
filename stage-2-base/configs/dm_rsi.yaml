@@ -1,0 +1,35 @@
+schema_version: 3
+generation: 3
+experts: [D, U, E, V]
+steps_per_expert: 12
+waves: 2
+recent_messages: 8
+research_size: 24
+eval_manifest: pilot-01/eval_128.json
+baseline: pilot-01/w000_eval_128.json
+registry_root: .runtime/model/pilot-01/registry
+require_independent_prediction: true  # gates formal promotion only; ordinary candidates still evaluate
+full_evaluate_best: false
+full_eval_gpus: "0,1,2,3"
+auto_promote: false
+bootstrap_target: W003
+bootstrap_focus: >-
+  从历史改进模型 W003 开始，继承此前真实有效的计算修改及成功、失败经验。
+  自主研究当前模型尚未解决的任务错误，利用 GT、真实参数、中间计算和实验反馈，
+  探索新的内部计算机制、数据表达方式以及权重或结构改进方法。
+  此前关于回归 Bias、边界扩张及其副作用的研究已经形成历史证据，可根据需要读取，
+  但不要默认将其作为本代主要研究问题。
+  鼓励研究尚未充分理解的网络内部计算和多层参数关系，不预设具体研究层、数学算法
+  或编辑粒度。在寻找 P/R 联合提升的同时，从真实成功和失败实验中学习计算规律，
+  使这些知识和研究程序能够帮助下一代 Astra 更准确地理解和改进神经网络。
+budget:
+  decisions: 48        # full generation budget; Planner + run share this
+  forwards: 240
+  evaluations: 80
+  candidates: 100
+  programs: 100
+  loop_reserve: 12  # 12 of 48 reserved for eval/feedback after open exploration
+resources:
+  evaluation_slots: 1
+  program_slots: 2
+  gpu_slots: 1

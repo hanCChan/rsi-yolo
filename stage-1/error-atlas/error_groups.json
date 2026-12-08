@@ -1,0 +1,2423 @@
+[
+ {
+  "group_id": "fn:E01:c10",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 10,
+  "class_name": "直行",
+  "count": 1527,
+  "images": 1167,
+  "gap": {
+   "count": 1527,
+   "min": 4.182338714597833e-05,
+   "p10": 0.022976975440978986,
+   "p50": 0.18464617013931273,
+   "p90": 0.6151816803216934,
+   "max": 0.7289369551185518
+  },
+  "example_case_ids": [
+   "20260814599917ra00000403.jpg:low_confidence_fn:g4:pNone",
+   "20260814602151ra00000814.jpg:low_confidence_fn:g2:pNone",
+   "20260814600486ra00000478.jpg:low_confidence_fn:g7:pNone",
+   "20260814601691ra00000023.jpg:low_confidence_fn:g2:pNone",
+   "20260814600626ra00000214.jpg:low_confidence_fn:g6:pNone",
+   "20260814600416ra00000230.jpg:low_confidence_fn:g6:pNone",
+   "20260814596719ra00000135.jpg:low_confidence_fn:g2:pNone",
+   "20260814600053ra00000251.jpg:low_confidence_fn:g1:pNone",
+   "20260814601830ra00000176.jpg:low_confidence_fn:g1:pNone",
+   "20260814602162ra00000220.jpg:low_confidence_fn:g3:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c0",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 0,
+  "class_name": "其他",
+  "count": 1138,
+  "images": 869,
+  "gap": {
+   "count": 1138,
+   "min": 0.0035969316959381104,
+   "p10": 0.22226539254188538,
+   "p50": 0.43063024431467056,
+   "p90": 0.4918258870020509,
+   "max": 0.4989046930568293
+  },
+  "example_case_ids": [
+   "20260814597430ra00000389.jpg:low_confidence_fn:g1:pNone",
+   "20260814601306ra00000075.jpg:low_confidence_fn:g0:pNone",
+   "20260814597097ra00000060.jpg:low_confidence_fn:g3:pNone",
+   "20260814600915ra00000239.jpg:low_confidence_fn:g1:pNone",
+   "20260814597430ra00000160.jpg:low_confidence_fn:g0:pNone",
+   "20260814600053ra00000281.jpg:low_confidence_fn:g5:pNone",
+   "20260814600266ra00000063.jpg:low_confidence_fn:g4:pNone",
+   "20260814600970ra00000051.jpg:low_confidence_fn:g0:pNone",
+   "20260814596748ra00000010.jpg:low_confidence_fn:g2:pNone",
+   "20260814600212ra00000055.jpg:low_confidence_fn:g4:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c16",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 16,
+  "class_name": "车辆遮挡",
+  "count": 1105,
+  "images": 975,
+  "gap": {
+   "count": 1105,
+   "min": 0.0004984021186828502,
+   "p10": 0.03406684398651122,
+   "p50": 0.1840508684515953,
+   "p90": 0.2904688000679016,
+   "max": 0.29893451516982167
+  },
+  "example_case_ids": [
+   "20260814600378ra00000191.jpg:low_confidence_fn:g0:pNone",
+   "20260814596748ra00000188.jpg:low_confidence_fn:g2:pNone",
+   "20260814600316ra00000274.jpg:low_confidence_fn:g2:pNone",
+   "20260814599857ra00000019.jpg:low_confidence_fn:g4:pNone",
+   "20260814602286ra00000177.jpg:low_confidence_fn:g5:pNone",
+   "20260814600416ra00000287.jpg:low_confidence_fn:g4:pNone",
+   "20260814601366ra00000032.jpg:low_confidence_fn:g1:pNone",
+   "20260814602197ra00000527.jpg:low_confidence_fn:g2:pNone",
+   "20260814599917ra00000529.jpg:low_confidence_fn:g2:pNone",
+   "20260814600378ra00000115.jpg:low_confidence_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c1",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 1,
+  "class_name": "前挡玻璃遮挡",
+  "count": 741,
+  "images": 521,
+  "gap": {
+   "count": 741,
+   "min": 2.9242038726784436e-05,
+   "p10": 0.032810276746749856,
+   "p50": 0.17461534440517423,
+   "p90": 0.312895181030035,
+   "max": 0.34862291349563745
+  },
+  "example_case_ids": [
+   "20260814597396ra00000512.jpg:low_confidence_fn:g1:pNone",
+   "20260814599958ra00000265.jpg:low_confidence_fn:g1:pNone",
+   "20260814602015ra00000626.jpg:low_confidence_fn:g1:pNone",
+   "20260814601519ra00000692.jpg:low_confidence_fn:g0:pNone",
+   "20260814602022ra00000495.jpg:low_confidence_fn:g2:pNone",
+   "20260814600443ra00000023.jpg:low_confidence_fn:g0:pNone",
+   "20260814601371ra00000154.jpg:low_confidence_fn:g1:pNone",
+   "20260814602036ra00000972.jpg:low_confidence_fn:g0:pNone",
+   "20260814600330ra00000242.jpg:low_confidence_fn:g1:pNone",
+   "20260814597457ra00000248.jpg:low_confidence_fn:g2:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c11",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 11,
+  "class_name": "直行或右转",
+  "count": 408,
+  "images": 399,
+  "gap": {
+   "count": 408,
+   "min": 0.0002183198928833452,
+   "p10": 0.02471803426742558,
+   "p50": 0.15257631540298466,
+   "p90": 0.7376855790615082,
+   "max": 0.7988059122115374
+  },
+  "example_case_ids": [
+   "20260814599857ra00000121.jpg:low_confidence_fn:g2:pNone",
+   "20260814600283ra00000020.jpg:low_confidence_fn:g0:pNone",
+   "20260814600967ra00000170.jpg:low_confidence_fn:g1:pNone",
+   "20260814601756ra00000084.jpg:low_confidence_fn:g1:pNone",
+   "20260814600298ra00000166.jpg:low_confidence_fn:g1:pNone",
+   "20260814601572ra00000041.jpg:low_confidence_fn:g2:pNone",
+   "20260814600864ra00000020.jpg:low_confidence_fn:g1:pNone",
+   "20260814600298ra00000386.jpg:low_confidence_fn:g4:pNone",
+   "20260814600950ra00000001.jpg:low_confidence_fn:g0:pNone",
+   "20260814601096ra00000003.jpg:low_confidence_fn:g2:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c10",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 10,
+  "class_name": "直行",
+  "count": 285,
+  "images": 262,
+  "gap": null,
+  "example_case_ids": [
+   "20260814591843ra00000088.jpg:class_confusion_fp:gNone:p0",
+   "20260814591843ra00000105.jpg:class_confusion_fp:gNone:p2",
+   "20260814591843ra00000206.jpg:class_confusion_fp:gNone:p1",
+   "20260814596576ra00000137.jpg:class_confusion_fp:gNone:p2",
+   "20260814596576ra00000150.jpg:class_confusion_fp:gNone:p4",
+   "20260814596576ra00000152.jpg:class_confusion_fp:gNone:p0",
+   "20260814596576ra00000247.jpg:class_confusion_fp:gNone:p1",
+   "20260814596576ra00000284.jpg:class_confusion_fp:gNone:p0",
+   "20260814596660ra00000613.jpg:class_confusion_fp:gNone:p5",
+   "20260814596694ra00000153.jpg:class_confusion_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c6",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 6,
+  "class_name": "左转",
+  "count": 275,
+  "images": 254,
+  "gap": {
+   "count": 275,
+   "min": 0.0010438680648803267,
+   "p10": 0.015917968749999956,
+   "p50": 0.1932722449302673,
+   "p90": 0.6595369212329387,
+   "max": 0.6986733108526095
+  },
+  "example_case_ids": [
+   "20260814601366ra00000258.jpg:low_confidence_fn:g2:pNone",
+   "20260814591843ra00000246.jpg:low_confidence_fn:g1:pNone",
+   "20260814601625ra00000182.jpg:low_confidence_fn:g9:pNone",
+   "20260814600845ra00000023.jpg:low_confidence_fn:g4:pNone",
+   "20260814600192ra00000518.jpg:low_confidence_fn:g3:pNone",
+   "20260814600316ra00000218.jpg:low_confidence_fn:g4:pNone",
+   "20260814601924ra00000390.jpg:low_confidence_fn:g4:pNone",
+   "20260814602275ra00000088.jpg:low_confidence_fn:g1:pNone",
+   "20260814601809ra00000237.jpg:low_confidence_fn:g0:pNone",
+   "20260814601273ra00000314.jpg:low_confidence_fn:g3:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c3",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 3,
+  "class_name": "右转",
+  "count": 224,
+  "images": 208,
+  "gap": {
+   "count": 224,
+   "min": 0.0008967638015746626,
+   "p10": 0.03425277471542354,
+   "p50": 0.1763691425323486,
+   "p90": 0.6529854878783226,
+   "max": 0.6989948384463787
+  },
+  "example_case_ids": [
+   "20260814600025ra00000090.jpg:low_confidence_fn:g0:pNone",
+   "20260814599896ra00000169.jpg:low_confidence_fn:g4:pNone",
+   "20260814601117ra00000074.jpg:low_confidence_fn:g1:pNone",
+   "20260814600298ra00000149.jpg:low_confidence_fn:g0:pNone",
+   "20260814601816ra00000358.jpg:low_confidence_fn:g2:pNone",
+   "20260814602270ra00000100.jpg:low_confidence_fn:g3:pNone",
+   "20260814601924ra00000274.jpg:low_confidence_fn:g4:pNone",
+   "20260814601785ra00000041.jpg:low_confidence_fn:g3:pNone",
+   "20260814591843ra00000094.jpg:low_confidence_fn:g4:pNone",
+   "20260814601723ra00000118.jpg:low_confidence_fn:g4:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c16",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 16,
+  "class_name": "车辆遮挡",
+  "count": 158,
+  "images": 150,
+  "gap": null,
+  "example_case_ids": [
+   "20260814591843ra00000130.jpg:background_fp:gNone:p1",
+   "20260814596748ra00000093.jpg:background_fp:gNone:p2",
+   "20260814596748ra00000093.jpg:background_fp:gNone:p3",
+   "20260814597097ra00000095.jpg:background_fp:gNone:p1",
+   "20260814597396ra00000176.jpg:background_fp:gNone:p3",
+   "20260814597396ra00000548.jpg:background_fp:gNone:p2",
+   "20260814597457ra00000146.jpg:background_fp:gNone:p2",
+   "20260814599402ra00000041.jpg:background_fp:gNone:p0",
+   "20260814599402ra00000041.jpg:background_fp:gNone:p1",
+   "20260814599403ra00000129.jpg:background_fp:gNone:p2"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c16",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 16,
+  "class_name": "车辆遮挡",
+  "count": 121,
+  "images": 119,
+  "gap": null,
+  "example_case_ids": [
+   "20260814591818ra00000580.jpg:duplicate_fp:gNone:p3",
+   "20260814596576ra00000365.jpg:duplicate_fp:gNone:p4",
+   "20260814596694ra00000020.jpg:duplicate_fp:gNone:p2",
+   "20260814596694ra00000159.jpg:duplicate_fp:gNone:p5",
+   "20260814596719ra00000060.jpg:duplicate_fp:gNone:p7",
+   "20260814596748ra00000188.jpg:duplicate_fp:gNone:p2",
+   "20260814597097ra00000142.jpg:duplicate_fp:gNone:p5",
+   "20260814597097ra00000159.jpg:overlap_fp:gNone:p5",
+   "20260814597383ra00000643.jpg:duplicate_fp:gNone:p4",
+   "20260814597396ra00000990.jpg:duplicate_fp:gNone:p5"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c12",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 12,
+  "class_name": "直行或左转",
+  "count": 113,
+  "images": 111,
+  "gap": {
+   "count": 113,
+   "min": 0.0014599752426147639,
+   "p10": 0.03940238475799562,
+   "p50": 0.24666007280349733,
+   "p90": 0.7365808230638504,
+   "max": 0.7688938892493025
+  },
+  "example_case_ids": [
+   "20260814597457ra00000094.jpg:low_confidence_fn:g3:pNone",
+   "20260814602355ra00000007.jpg:low_confidence_fn:g1:pNone",
+   "20260814600970ra00000088.jpg:low_confidence_fn:g1:pNone",
+   "20260814599860ra00000287.jpg:low_confidence_fn:g0:pNone",
+   "20260814601550ra00000026.jpg:low_confidence_fn:g1:pNone",
+   "20260814600298ra00000093.jpg:low_confidence_fn:g2:pNone",
+   "20260814597457ra00000293.jpg:low_confidence_fn:g1:pNone",
+   "20260814600707ra00000998.jpg:low_confidence_fn:g6:pNone",
+   "20260814602267ra00000072.jpg:low_confidence_fn:g4:pNone",
+   "20260814600250ra00000008.jpg:low_confidence_fn:g4:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c17",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 17,
+  "class_name": "车信标牌",
+  "count": 111,
+  "images": 107,
+  "gap": null,
+  "example_case_ids": [
+   "20260814591843ra00000142.jpg:background_fp:gNone:p4",
+   "20260814596719ra00000385.jpg:background_fp:gNone:p2",
+   "20260814597097ra00000102.jpg:background_fp:gNone:p1",
+   "20260814597097ra00000103.jpg:background_fp:gNone:p1",
+   "20260814597396ra00000494.jpg:background_fp:gNone:p0",
+   "20260814597396ra00000707.jpg:background_fp:gNone:p1",
+   "20260814599878ra00000640.jpg:background_fp:gNone:p0",
+   "20260814599958ra00000089.jpg:background_fp:gNone:p2",
+   "20260814600025ra00000044.jpg:background_fp:gNone:p4",
+   "20260814600053ra00000022.jpg:background_fp:gNone:p3"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c16",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 16,
+  "class_name": "车辆遮挡",
+  "count": 96,
+  "images": 93,
+  "gap": null,
+  "example_case_ids": [
+   "20260814596576ra00000251.jpg:class_confusion_fp:gNone:p3",
+   "20260814596719ra00000376.jpg:class_confusion_fp:gNone:p2",
+   "20260814597097ra00000031.jpg:class_confusion_fp:gNone:p2",
+   "20260814597097ra00000159.jpg:class_confusion_fp:gNone:p1",
+   "20260814597396ra00000186.jpg:class_confusion_fp:gNone:p3",
+   "20260814597396ra00000608.jpg:class_confusion_fp:gNone:p4",
+   "20260814597396ra00000610.jpg:class_confusion_fp:gNone:p9",
+   "20260814597430ra00000232.jpg:class_confusion_fp:gNone:p2",
+   "20260814597430ra00000279.jpg:class_confusion_fp:gNone:p1",
+   "20260814597457ra00000048.jpg:class_confusion_fp:gNone:p8"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c10",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 10,
+  "class_name": "直行",
+  "count": 89,
+  "images": 75,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597430ra00000074.jpg:background_fp:gNone:p3",
+   "20260814600043ra00000790.jpg:background_fp:gNone:p2",
+   "20260814600126ra00000224.jpg:background_fp:gNone:p1",
+   "20260814600210ra00000021.jpg:background_fp:gNone:p0",
+   "20260814600215ra00000369.jpg:background_fp:gNone:p1",
+   "20260814600215ra00000688.jpg:background_fp:gNone:p2",
+   "20260814600233ra00000052.jpg:background_fp:gNone:p4",
+   "20260814600250ra00000037.jpg:background_fp:gNone:p1",
+   "20260814600250ra00000041.jpg:background_fp:gNone:p3",
+   "20260814600250ra00000041.jpg:background_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c8",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 8,
+  "class_name": "左转或掉头",
+  "count": 79,
+  "images": 77,
+  "gap": {
+   "count": 79,
+   "min": 0.004761028289794966,
+   "p10": 0.02429198026657109,
+   "p50": 0.1333150148391724,
+   "p90": 0.7065206646919251,
+   "max": 0.7989570408361033
+  },
+  "example_case_ids": [
+   "20260814599958ra00000040.jpg:low_confidence_fn:g3:pNone",
+   "20260814600970ra00000261.jpg:low_confidence_fn:g5:pNone",
+   "20260814600864ra00000084.jpg:low_confidence_fn:g0:pNone",
+   "20260814601257ra00000079.jpg:low_confidence_fn:g3:pNone",
+   "20260814600416ra00000289.jpg:low_confidence_fn:g1:pNone",
+   "20260814601603ra00000138.jpg:low_confidence_fn:g5:pNone",
+   "20260814601371ra00000035.jpg:low_confidence_fn:g3:pNone",
+   "20260814600351ra00000071.jpg:low_confidence_fn:g4:pNone",
+   "20260814600970ra00000261.jpg:low_confidence_fn:g0:pNone",
+   "20260814600489ra00000236.jpg:low_confidence_fn:g3:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c6",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 6,
+  "class_name": "左转",
+  "count": 67,
+  "images": 63,
+  "gap": null,
+  "example_case_ids": [
+   "20260814591843ra00000206.jpg:class_confusion_fp:gNone:p2",
+   "20260814596576ra00000150.jpg:class_confusion_fp:gNone:p7",
+   "20260814596714ra00000178.jpg:class_confusion_fp:gNone:p3",
+   "20260814596719ra00000154.jpg:class_confusion_fp:gNone:p3",
+   "20260814597383ra00000511.jpg:class_confusion_fp:gNone:p2",
+   "20260814597457ra00000340.jpg:class_confusion_fp:gNone:p1",
+   "20260814597553ra00000110.jpg:class_confusion_fp:gNone:p0",
+   "20260814599878ra00000387.jpg:class_confusion_fp:gNone:p1",
+   "20260814600016ra00000084.jpg:class_confusion_fp:gNone:p8",
+   "20260814600025ra00000024.jpg:class_confusion_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c17",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 17,
+  "class_name": "车信标牌",
+  "count": 52,
+  "images": 52,
+  "gap": {
+   "count": 52,
+   "min": 0.004636251926422141,
+   "p10": 0.025646561384201072,
+   "p50": 0.2744991272687912,
+   "p90": 0.3780962392687798,
+   "max": 0.39894761794712397
+  },
+  "example_case_ids": [
+   "20260814602354ra00000758.jpg:low_confidence_fn:g2:pNone",
+   "20260814599878ra00000378.jpg:low_confidence_fn:g3:pNone",
+   "20260814596748ra00000147.jpg:low_confidence_fn:g5:pNone",
+   "20260814600489ra00000265.jpg:low_confidence_fn:g3:pNone",
+   "20260814600531ra00000154.jpg:low_confidence_fn:g7:pNone",
+   "20260814597457ra00000161.jpg:low_confidence_fn:g3:pNone",
+   "20260814601924ra00000307.jpg:low_confidence_fn:g0:pNone",
+   "20260814602061ra00000069.jpg:low_confidence_fn:g2:pNone",
+   "20260814601117ra00000041.jpg:low_confidence_fn:g3:pNone",
+   "20260814599860ra00000325.jpg:low_confidence_fn:g2:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c4",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 4,
+  "class_name": "左向前箭头",
+  "count": 52,
+  "images": 49,
+  "gap": {
+   "count": 52,
+   "min": 0.012042683362960827,
+   "p10": 0.06486610770225526,
+   "p50": 0.2756344050168991,
+   "p90": 0.43991700261831285,
+   "max": 0.44791419156827034
+  },
+  "example_case_ids": [
+   "20260814602247ra00000982.jpg:low_confidence_fn:g1:pNone",
+   "20260814600603ra00000108.jpg:low_confidence_fn:g0:pNone",
+   "20260814600326ra00000004.jpg:low_confidence_fn:g0:pNone",
+   "20260814597420ra00000028.jpg:low_confidence_fn:g3:pNone",
+   "20260814601214ra00000401.jpg:low_confidence_fn:g5:pNone",
+   "20260814601978ra00000663.jpg:low_confidence_fn:g0:pNone",
+   "20260814600603ra00000106.jpg:low_confidence_fn:g0:pNone",
+   "20260814601114ra00000213.jpg:low_confidence_fn:g1:pNone",
+   "20260814600183ra00000169.jpg:low_confidence_fn:g6:pNone",
+   "20260814602354ra00000719.jpg:low_confidence_fn:g0:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c2",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 2,
+  "class_name": "右向前箭头",
+  "count": 50,
+  "images": 41,
+  "gap": {
+   "count": 50,
+   "min": 0.003247940540313743,
+   "p10": 0.044248783588409446,
+   "p50": 0.21463515758514407,
+   "p90": 0.6435009968467057,
+   "max": 0.6488920068135485
+  },
+  "example_case_ids": [
+   "20260814599878ra00000066.jpg:low_confidence_fn:g0:pNone",
+   "20260814600254ra00000732.jpg:low_confidence_fn:g0:pNone",
+   "20260814600229ra00000234.jpg:low_confidence_fn:g1:pNone",
+   "20260814601519ra00000291.jpg:low_confidence_fn:g1:pNone",
+   "20260814599878ra00000066.jpg:low_confidence_fn:g1:pNone",
+   "20260814600731ra00000032.jpg:low_confidence_fn:g1:pNone",
+   "20260814591843ra00000102.jpg:low_confidence_fn:g2:pNone",
+   "20260814600201ra00000108.jpg:low_confidence_fn:g2:pNone",
+   "20260814602162ra00000074.jpg:low_confidence_fn:g3:pNone",
+   "20260814602162ra00000073.jpg:low_confidence_fn:g6:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c1",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 1,
+  "class_name": "前挡玻璃遮挡",
+  "count": 49,
+  "images": 42,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597457ra00000221.jpg:class_confusion_fp:gNone:p1",
+   "20260814597553ra00000530.jpg:class_confusion_fp:gNone:p1",
+   "20260814599857ra00000081.jpg:class_confusion_fp:gNone:p3",
+   "20260814599896ra00000157.jpg:class_confusion_fp:gNone:p0",
+   "20260814599958ra00000400.jpg:class_confusion_fp:gNone:p4",
+   "20260814600016ra00000158.jpg:class_confusion_fp:gNone:p3",
+   "20260814600254ra00001019.jpg:class_confusion_fp:gNone:p1",
+   "20260814600330ra00000156.jpg:class_confusion_fp:gNone:p2",
+   "20260814600330ra00000156.jpg:class_confusion_fp:gNone:p3",
+   "20260814600654ra00000773.jpg:class_confusion_fp:gNone:p2"
+  ]
+ },
+ {
+  "group_id": "fp:E03:c16",
+  "kind": "fp",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 16,
+  "class_name": "车辆遮挡",
+  "count": 44,
+  "images": 38,
+  "gap": null,
+  "example_case_ids": [
+   "20260814596719ra00000084.jpg:localization_fp:gNone:p5",
+   "20260814596719ra00000084.jpg:localization_fp:gNone:p6",
+   "20260814599568ra00000311.jpg:localization_fp:gNone:p3",
+   "20260814600126ra00000440.jpg:localization_fp:gNone:p1",
+   "20260814600330ra00000196.jpg:localization_fp:gNone:p4",
+   "20260814600330ra00000196.jpg:localization_fp:gNone:p5",
+   "20260814600486ra00000762.jpg:localization_fp:gNone:p3",
+   "20260814600537ra00000101.jpg:localization_fp:gNone:p2",
+   "20260814600626ra00000345.jpg:localization_fp:gNone:p2",
+   "20260814600654ra00000829.jpg:localization_fp:gNone:p2"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c18",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 18,
+  "class_name": "独立车信标牌",
+  "count": 43,
+  "images": 42,
+  "gap": {
+   "count": 43,
+   "min": 0.010969978570938121,
+   "p10": 0.04792339801788331,
+   "p50": 0.2319160521030426,
+   "p90": 0.4080468498170376,
+   "max": 0.448960685916245
+  },
+  "example_case_ids": [
+   "20260814600053ra00000165.jpg:low_confidence_fn:g3:pNone",
+   "20260814600970ra00000243.jpg:low_confidence_fn:g2:pNone",
+   "20260814596576ra00000150.jpg:low_confidence_fn:g8:pNone",
+   "20260814600995ra00000009.jpg:low_confidence_fn:g2:pNone",
+   "20260814600053ra00000198.jpg:low_confidence_fn:g3:pNone",
+   "20260814600378ra00000237.jpg:low_confidence_fn:g4:pNone",
+   "20260814600316ra00000310.jpg:low_confidence_fn:g5:pNone",
+   "20260814599878ra00000640.jpg:low_confidence_fn:g0:pNone",
+   "20260814600829ra00000166.jpg:low_confidence_fn:g4:pNone",
+   "20260814600546ra00000031.jpg:low_confidence_fn:g3:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c5",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 5,
+  "class_name": "左掉头",
+  "count": 42,
+  "images": 41,
+  "gap": {
+   "count": 42,
+   "min": 0.0007832884788513406,
+   "p10": 0.04092803001403811,
+   "p50": 0.48639377355575564,
+   "p90": 0.6484493132214993,
+   "max": 0.6489095866912976
+  },
+  "example_case_ids": [
+   "20260814596748ra00000088.jpg:low_confidence_fn:g0:pNone",
+   "20260814597097ra00000313.jpg:low_confidence_fn:g1:pNone",
+   "20260814600250ra00000050.jpg:low_confidence_fn:g0:pNone",
+   "20260814600378ra00000186.jpg:low_confidence_fn:g1:pNone",
+   "20260814600915ra00000023.jpg:low_confidence_fn:g5:pNone",
+   "20260814601924ra00000011.jpg:low_confidence_fn:g2:pNone",
+   "20260814599568ra00000205.jpg:low_confidence_fn:g0:pNone",
+   "20260814600864ra00000196.jpg:low_confidence_fn:g1:pNone",
+   "20260814601371ra00000315.jpg:low_confidence_fn:g0:pNone",
+   "20260814601096ra00000074.jpg:low_confidence_fn:g2:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c3",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 3,
+  "class_name": "右转",
+  "count": 41,
+  "images": 40,
+  "gap": null,
+  "example_case_ids": [
+   "20260814596576ra00000028.jpg:class_confusion_fp:gNone:p1",
+   "20260814596694ra00000091.jpg:class_confusion_fp:gNone:p5",
+   "20260814596714ra00000178.jpg:class_confusion_fp:gNone:p2",
+   "20260814596719ra00000107.jpg:class_confusion_fp:gNone:p1",
+   "20260814597383ra00000660.jpg:class_confusion_fp:gNone:p0",
+   "20260814597457ra00000140.jpg:class_confusion_fp:gNone:p0",
+   "20260814597457ra00000267.jpg:class_confusion_fp:gNone:p2",
+   "20260814599568ra00000251.jpg:class_confusion_fp:gNone:p3",
+   "20260814599878ra00000374.jpg:class_confusion_fp:gNone:p2",
+   "20260814599878ra00000383.jpg:class_confusion_fp:gNone:p0"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c1",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 1,
+  "class_name": "前挡玻璃遮挡",
+  "count": 40,
+  "images": 28,
+  "gap": null,
+  "example_case_ids": [
+   "20260814599878ra00000066.jpg:background_fp:gNone:p2",
+   "20260814600183ra00000084.jpg:background_fp:gNone:p1",
+   "20260814600283ra00000021.jpg:background_fp:gNone:p4",
+   "20260814600298ra00000387.jpg:background_fp:gNone:p5",
+   "20260814600316ra00000211.jpg:background_fp:gNone:p5",
+   "20260814601298ra00000093.jpg:background_fp:gNone:p5",
+   "20260814601816ra00000160.jpg:background_fp:gNone:p0",
+   "20260814601830ra00000320.jpg:background_fp:gNone:p3",
+   "20260814602051ra00000781.jpg:background_fp:gNone:p2",
+   "20260814602055ra00000362.jpg:background_fp:gNone:p3"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c15",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 15,
+  "class_name": "直行或掉头",
+  "count": 38,
+  "images": 37,
+  "gap": {
+   "count": 38,
+   "min": 0.002792179584503174,
+   "p10": 0.01609271764755249,
+   "p50": 0.2679966390132904,
+   "p90": 0.7341625113040209,
+   "max": 0.7484164190245792
+  },
+  "example_case_ids": [
+   "20260814601625ra00000016.jpg:low_confidence_fn:g2:pNone",
+   "20260814596694ra00000048.jpg:low_confidence_fn:g3:pNone",
+   "20260814600698ra00000103.jpg:low_confidence_fn:g3:pNone",
+   "20260814600531ra00000099.jpg:low_confidence_fn:g0:pNone",
+   "20260814597553ra00000377.jpg:low_confidence_fn:g1:pNone",
+   "20260814600967ra00000151.jpg:low_confidence_fn:g2:pNone",
+   "20260814600654ra00000964.jpg:low_confidence_fn:g1:pNone",
+   "20260814599860ra00000323.jpg:low_confidence_fn:g1:pNone",
+   "20260814600147ra00000007.jpg:low_confidence_fn:g1:pNone",
+   "20260814597534ra00000027.jpg:low_confidence_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c6",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 6,
+  "class_name": "左转",
+  "count": 35,
+  "images": 33,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600016ra00000274.jpg:background_fp:gNone:p4",
+   "20260814600229ra00000112.jpg:background_fp:gNone:p4",
+   "20260814600229ra00000275.jpg:background_fp:gNone:p4",
+   "20260814600254ra00000599.jpg:background_fp:gNone:p3",
+   "20260814600266ra00000243.jpg:background_fp:gNone:p4",
+   "20260814600298ra00000002.jpg:background_fp:gNone:p3",
+   "20260814600377ra00000006.jpg:background_fp:gNone:p2",
+   "20260814600401ra00000055.jpg:background_fp:gNone:p1",
+   "20260814600416ra00000110.jpg:background_fp:gNone:p2",
+   "20260814600443ra00000026.jpg:background_fp:gNone:p2"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c11",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 11,
+  "class_name": "直行或右转",
+  "count": 32,
+  "images": 32,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597457ra00000264.jpg:class_confusion_fp:gNone:p2",
+   "20260814597551ra00000401.jpg:class_confusion_fp:gNone:p1",
+   "20260814600266ra00000014.jpg:class_confusion_fp:gNone:p4",
+   "20260814600266ra00000087.jpg:class_confusion_fp:gNone:p1",
+   "20260814600458ra00000022.jpg:class_confusion_fp:gNone:p1",
+   "20260814600489ra00000309.jpg:class_confusion_fp:gNone:p2",
+   "20260814600546ra00000060.jpg:class_confusion_fp:gNone:p3",
+   "20260814600560ra00000024.jpg:class_confusion_fp:gNone:p2",
+   "20260814600707ra00000232.jpg:class_confusion_fp:gNone:p0",
+   "20260814600930ra00000033.jpg:class_confusion_fp:gNone:p2"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c4",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 4,
+  "class_name": "左向前箭头",
+  "count": 32,
+  "images": 29,
+  "gap": null,
+  "example_case_ids": [
+   "20260814596660ra00000202.jpg:class_confusion_fp:gNone:p0",
+   "20260814597396ra00000275.jpg:class_confusion_fp:gNone:p3",
+   "20260814597396ra00000279.jpg:class_confusion_fp:gNone:p3",
+   "20260814599917ra00000472.jpg:class_confusion_fp:gNone:p4",
+   "20260814600016ra00000317.jpg:class_confusion_fp:gNone:p1",
+   "20260814600254ra00000162.jpg:class_confusion_fp:gNone:p2",
+   "20260814600330ra00000113.jpg:class_confusion_fp:gNone:p0",
+   "20260814600486ra00000245.jpg:class_confusion_fp:gNone:p3",
+   "20260814600654ra00000672.jpg:class_confusion_fp:gNone:p2",
+   "20260814600654ra00000933.jpg:class_confusion_fp:gNone:p0"
+  ]
+ },
+ {
+  "group_id": "fp:E03:c10",
+  "kind": "fp",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 10,
+  "class_name": "直行",
+  "count": 32,
+  "images": 31,
+  "gap": null,
+  "example_case_ids": [
+   "20260814596719ra00000053.jpg:localization_fp:gNone:p2",
+   "20260814597492ra00000401.jpg:localization_fp:gNone:p1",
+   "20260814599403ra00000011.jpg:localization_fp:gNone:p3",
+   "20260814599878ra00000432.jpg:localization_fp:gNone:p1",
+   "20260814600016ra00000411.jpg:localization_fp:gNone:p2",
+   "20260814600266ra00000235.jpg:localization_fp:gNone:p5",
+   "20260814600283ra00000010.jpg:localization_fp:gNone:p2",
+   "20260814600298ra00000387.jpg:localization_fp:gNone:p0",
+   "20260814600330ra00000337.jpg:localization_fp:gNone:p1",
+   "20260814600416ra00000164.jpg:localization_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c18",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 18,
+  "class_name": "独立车信标牌",
+  "count": 31,
+  "images": 13,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597097ra00000032.jpg:background_fp:gNone:p4",
+   "20260814600053ra00000289.jpg:background_fp:gNone:p6",
+   "20260814600053ra00000289.jpg:background_fp:gNone:p7",
+   "20260814600053ra00000290.jpg:background_fp:gNone:p10",
+   "20260814600053ra00000290.jpg:background_fp:gNone:p11",
+   "20260814600053ra00000290.jpg:background_fp:gNone:p12",
+   "20260814600412ra00000008.jpg:background_fp:gNone:p2",
+   "20260814600443ra00000194.jpg:background_fp:gNone:p4",
+   "20260814600496ra00000047.jpg:background_fp:gNone:p1",
+   "20260814600496ra00000047.jpg:background_fp:gNone:p2"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c3",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 3,
+  "class_name": "右转",
+  "count": 31,
+  "images": 31,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597383ra00000552.jpg:background_fp:gNone:p0",
+   "20260814600025ra00000024.jpg:background_fp:gNone:p5",
+   "20260814600043ra00000474.jpg:background_fp:gNone:p0",
+   "20260814600212ra00000058.jpg:background_fp:gNone:p2",
+   "20260814600338ra00000009.jpg:background_fp:gNone:p4",
+   "20260814600416ra00000063.jpg:background_fp:gNone:p1",
+   "20260814600416ra00000230.jpg:background_fp:gNone:p5",
+   "20260814600453ra00000051.jpg:background_fp:gNone:p1",
+   "20260814600472ra00000085.jpg:background_fp:gNone:p2",
+   "20260814600765ra00000056.jpg:background_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c4",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 4,
+  "class_name": "左向前箭头",
+  "count": 23,
+  "images": 23,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597430ra00000215.jpg:background_fp:gNone:p0",
+   "20260814600560ra00000023.jpg:background_fp:gNone:p7",
+   "20260814600654ra00000713.jpg:background_fp:gNone:p0",
+   "20260814600757ra00000368.jpg:background_fp:gNone:p7",
+   "20260814601093ra00000033.jpg:background_fp:gNone:p1",
+   "20260814601093ra00000034.jpg:background_fp:gNone:p1",
+   "20260814601093ra00000038.jpg:background_fp:gNone:p1",
+   "20260814601093ra00000040.jpg:background_fp:gNone:p1",
+   "20260814601146ra00000433.jpg:background_fp:gNone:p1",
+   "20260814601324ra00000141.jpg:background_fp:gNone:p6"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c16",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 16,
+  "class_name": "车辆遮挡",
+  "count": 19,
+  "images": 19,
+  "gap": {
+   "count": 16,
+   "min": -0.2110359787940979,
+   "p10": -0.16563446521759034,
+   "p50": 0.269052804633975,
+   "p90": 0.29849291308782994,
+   "max": 0.29891716509591787
+  },
+  "example_case_ids": [
+   "20260814601736ra00000048.jpg:wrong_class_returned_candidate_fn:g3:pNone",
+   "20260814602270ra00000367.jpg:class_confusion_fn:g1:pNone",
+   "20260814597534ra00000096.jpg:wrong_class_returned_candidate_fn:g5:pNone",
+   "20260814601366ra00000109.jpg:class_confusion_fn:g0:pNone",
+   "20260814597396ra00000548.jpg:wrong_class_returned_candidate_fn:g2:pNone",
+   "20260814601572ra00000029.jpg:class_confusion_fn:g1:pNone",
+   "20260814601830ra00000299.jpg:class_confusion_fn:g5:pNone",
+   "20260814600283ra00000008.jpg:class_confusion_fn:g1:pNone",
+   "20260814601274ra00000038.jpg:wrong_class_returned_candidate_fn:g3:pNone",
+   "20260814602286ra00001002.jpg:class_confusion_fn:g3:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c12",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 12,
+  "class_name": "直行或左转",
+  "count": 19,
+  "images": 19,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597097ra00000272.jpg:class_confusion_fp:gNone:p0",
+   "20260814597396ra00000845.jpg:class_confusion_fp:gNone:p0",
+   "20260814597551ra00000401.jpg:class_confusion_fp:gNone:p0",
+   "20260814599857ra00000011.jpg:class_confusion_fp:gNone:p0",
+   "20260814599958ra00000312.jpg:class_confusion_fp:gNone:p1",
+   "20260814600016ra00000123.jpg:class_confusion_fp:gNone:p1",
+   "20260814600378ra00000186.jpg:class_confusion_fp:gNone:p1",
+   "20260814600416ra00000178.jpg:class_confusion_fp:gNone:p2",
+   "20260814600416ra00000286.jpg:class_confusion_fp:gNone:p2",
+   "20260814600970ra00000099.jpg:class_confusion_fp:gNone:p1"
+  ]
+ },
+ {
+  "group_id": "fn:E08:c16",
+  "kind": "fn",
+  "atlas_type": "E08",
+  "atlas_type_zh": "现有缓存无法确定",
+  "class_id": 16,
+  "class_name": "车辆遮挡",
+  "count": 16,
+  "images": 16,
+  "gap": {
+   "count": 12,
+   "min": -0.3686288118362427,
+   "p10": -0.16048372983932496,
+   "p50": 0.29039526656270026,
+   "p90": 0.29818029592279344,
+   "max": 0.29831806821748613
+  },
+  "example_case_ids": [
+   "20260814601096ra00000396.jpg:no_returned_candidate_fn:g3:pNone",
+   "20260814599958ra00000366.jpg:no_returned_candidate_fn:g4:pNone",
+   "20260814600486ra00000270.jpg:no_returned_candidate_fn:g3:pNone",
+   "20260814599568ra00000090.jpg:no_returned_candidate_fn:g4:pNone",
+   "20260814601274ra00000028.jpg:no_returned_candidate_fn:g5:pNone",
+   "20260814601625ra00000331.jpg:no_returned_candidate_fn:g4:pNone",
+   "20260814596748ra00000205.jpg:no_returned_candidate_fn:g6:pNone",
+   "20260814599917ra00000441.jpg:no_returned_candidate_fn:g6:pNone",
+   "20260814599896ra00000043.jpg:no_returned_candidate_fn:g2:pNone",
+   "20260814600967ra00000057.jpg:no_returned_candidate_fn:g4:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c10",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 10,
+  "class_name": "直行",
+  "count": 14,
+  "images": 14,
+  "gap": null,
+  "example_case_ids": [
+   "20260814591818ra00000580.jpg:overlap_fp:gNone:p0",
+   "20260814597396ra00000467.jpg:duplicate_fp:gNone:p2",
+   "20260814599917ra00000083.jpg:duplicate_fp:gNone:p3",
+   "20260814600016ra00000051.jpg:duplicate_fp:gNone:p4",
+   "20260814600016ra00000156.jpg:duplicate_fp:gNone:p3",
+   "20260814600233ra00000041.jpg:duplicate_fp:gNone:p2",
+   "20260814600298ra00000327.jpg:duplicate_fp:gNone:p4",
+   "20260814600443ra00000007.jpg:duplicate_fp:gNone:p3",
+   "20260814600486ra00000243.jpg:duplicate_fp:gNone:p4",
+   "20260814601146ra00000282.jpg:duplicate_fp:gNone:p2"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c11",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 11,
+  "class_name": "直行或右转",
+  "count": 13,
+  "images": 13,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600229ra00000115.jpg:background_fp:gNone:p5",
+   "20260814600229ra00000276.jpg:background_fp:gNone:p1",
+   "20260814600298ra00000207.jpg:background_fp:gNone:p0",
+   "20260814600441ra00000192.jpg:background_fp:gNone:p0",
+   "20260814600486ra00000257.jpg:background_fp:gNone:p3",
+   "20260814600915ra00000594.jpg:background_fp:gNone:p4",
+   "20260814600915ra00000721.jpg:background_fp:gNone:p3",
+   "20260814600915ra00000745.jpg:background_fp:gNone:p4",
+   "20260814600920ra00000525.jpg:background_fp:gNone:p0",
+   "20260814601645ra00000020.jpg:background_fp:gNone:p1"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c0",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 0,
+  "class_name": "其他",
+  "count": 12,
+  "images": 12,
+  "gap": {
+   "count": 11,
+   "min": 0.3117200434207916,
+   "p10": 0.4111516922712326,
+   "p50": 0.4881629701703787,
+   "p90": 0.495520519092679,
+   "max": 0.49712871038354933
+  },
+  "example_case_ids": [
+   "20260814599403ra00000056.jpg:class_confusion_fn:g3:pNone",
+   "20260814599896ra00000264.jpg:class_confusion_fn:g2:pNone",
+   "20260814602226ra00000054.jpg:class_confusion_fn:g0:pNone",
+   "20260814599857ra00000037.jpg:wrong_class_returned_candidate_fn:g6:pNone",
+   "20260814601524ra00000020.jpg:class_confusion_fn:g3:pNone",
+   "20260814602263ra00000196.jpg:wrong_class_returned_candidate_fn:g5:pNone",
+   "20260814599857ra00000039.jpg:wrong_class_returned_candidate_fn:g6:pNone",
+   "20260814600486ra00000245.jpg:wrong_class_returned_candidate_fn:g4:pNone",
+   "20260814602247ra00000147.jpg:class_confusion_fn:g2:pNone",
+   "20260814602270ra00000023.jpg:class_confusion_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E08:c0",
+  "kind": "fn",
+  "atlas_type": "E08",
+  "atlas_type_zh": "现有缓存无法确定",
+  "class_id": 0,
+  "class_name": "其他",
+  "count": 12,
+  "images": 12,
+  "gap": {
+   "count": 11,
+   "min": 0.04408550262451172,
+   "p10": 0.4119919613003731,
+   "p50": 0.48726628348231316,
+   "p90": 0.49848875927273184,
+   "max": 0.49889337073545903
+  },
+  "example_case_ids": [
+   "20260814600053ra00000281.jpg:no_returned_candidate_fn:g3:pNone",
+   "20260814600915ra00000218.jpg:no_returned_candidate_fn:g1:pNone",
+   "20260814591818ra00000557.jpg:no_returned_candidate_fn:g8:pNone",
+   "20260814596748ra00000206.jpg:no_returned_candidate_fn:g7:pNone",
+   "20260814599917ra00000445.jpg:no_returned_candidate_fn:g2:pNone",
+   "20260814597097ra00000336.jpg:no_returned_candidate_fn:g5:pNone",
+   "20260814601830ra00000204.jpg:no_returned_candidate_fn:g5:pNone",
+   "20260814597534ra00000152.jpg:no_returned_candidate_fn:g5:pNone",
+   "20260814591818ra00000554.jpg:no_returned_candidate_fn:g7:pNone",
+   "20260814591818ra00000558.jpg:no_returned_candidate_fn:g7:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E03:c18",
+  "kind": "fp",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 18,
+  "class_name": "独立车信标牌",
+  "count": 12,
+  "images": 5,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600147ra00000006.jpg:localization_fp:gNone:p3",
+   "20260814600147ra00000006.jpg:localization_fp:gNone:p5",
+   "20260814600147ra00000007.jpg:localization_fp:gNone:p2",
+   "20260814600147ra00000007.jpg:localization_fp:gNone:p3",
+   "20260814600147ra00000007.jpg:localization_fp:gNone:p4",
+   "20260814600147ra00000020.jpg:localization_fp:gNone:p3",
+   "20260814600147ra00000020.jpg:localization_fp:gNone:p4",
+   "20260814600528ra00000147.jpg:localization_fp:gNone:p1",
+   "20260814600915ra00000277.jpg:localization_fp:gNone:p3",
+   "20260814600915ra00000277.jpg:localization_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fn:E04:c10",
+  "kind": "fn",
+  "atlas_type": "E04",
+  "atlas_type_zh": "候选竞争或过滤",
+  "class_id": 10,
+  "class_name": "直行",
+  "count": 11,
+  "images": 11,
+  "gap": {
+   "count": 11,
+   "min": -0.24171884775161745,
+   "p10": -0.2370199751853943,
+   "p50": -0.22861786603927614,
+   "p90": -0.1606548619270325,
+   "max": -0.11409874677658083
+  },
+  "example_case_ids": [
+   "20260814600016ra00000364.jpg:occupied_candidate_fn:g8:pNone",
+   "20260814601146ra00000030.jpg:occupied_candidate_fn:g2:pNone",
+   "20260814600864ra00000230.jpg:occupied_candidate_fn:g1:pNone",
+   "20260814599896ra00000268.jpg:occupied_candidate_fn:g2:pNone",
+   "20260814602270ra00000390.jpg:occupied_candidate_fn:g4:pNone",
+   "20260814601524ra00000138.jpg:occupied_candidate_fn:g2:pNone",
+   "20260814600707ra00000254.jpg:occupied_candidate_fn:g2:pNone",
+   "20260814601736ra00000062.jpg:occupied_candidate_fn:g0:pNone",
+   "20260814600192ra00000451.jpg:occupied_candidate_fn:g1:pNone",
+   "20260814601691ra00000027.jpg:occupied_candidate_fn:g6:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c5",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 5,
+  "class_name": "左掉头",
+  "count": 11,
+  "images": 11,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600330ra00000236.jpg:background_fp:gNone:p5",
+   "20260814600330ra00000240.jpg:background_fp:gNone:p3",
+   "20260814600330ra00000241.jpg:background_fp:gNone:p4",
+   "20260814600443ra00000192.jpg:background_fp:gNone:p5",
+   "20260814600496ra00000113.jpg:background_fp:gNone:p5",
+   "20260814601014ra00000109.jpg:background_fp:gNone:p4",
+   "20260814601092ra00000006.jpg:background_fp:gNone:p4",
+   "20260814601273ra00000033.jpg:background_fp:gNone:p8",
+   "20260814601830ra00000298.jpg:background_fp:gNone:p8",
+   "20260814602226ra00000660.jpg:background_fp:gNone:p1"
+  ]
+ },
+ {
+  "group_id": "fn:E03:c16",
+  "kind": "fn",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 16,
+  "class_name": "车辆遮挡",
+  "count": 10,
+  "images": 10,
+  "gap": {
+   "count": 10,
+   "min": 0.18271771371364592,
+   "p10": 0.27823692113161086,
+   "p50": 0.2961954371538013,
+   "p90": 0.29881340633146464,
+   "max": 0.2988337237155065
+  },
+  "example_case_ids": [
+   "20260814600126ra00000440.jpg:localization_fn:g0:pNone",
+   "20260814591843ra00000240.jpg:localization_fn:g9:pNone",
+   "20260814600298ra00000027.jpg:localization_fn:g3:pNone",
+   "20260814600827ra00000260.jpg:localization_fn:g4:pNone",
+   "20260814599568ra00000027.jpg:localization_fn:g5:pNone",
+   "20260814600966ra00000001.jpg:localization_fn:g2:pNone",
+   "20260814600707ra00001004.jpg:localization_fn:g4:pNone",
+   "20260814600212ra00000011.jpg:localization_fn:g2:pNone",
+   "20260814601096ra00000320.jpg:localization_fn:g3:pNone",
+   "20260814600126ra00000772.jpg:localization_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c5",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 5,
+  "class_name": "左掉头",
+  "count": 10,
+  "images": 10,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600192ra00000204.jpg:class_confusion_fp:gNone:p6",
+   "20260814600401ra00000026.jpg:class_confusion_fp:gNone:p2",
+   "20260814600496ra00000019.jpg:class_confusion_fp:gNone:p3",
+   "20260814600537ra00000006.jpg:class_confusion_fp:gNone:p0",
+   "20260814600915ra00000022.jpg:class_confusion_fp:gNone:p6",
+   "20260814601366ra00000109.jpg:class_confusion_fp:gNone:p0",
+   "20260814601625ra00000115.jpg:class_confusion_fp:gNone:p2",
+   "20260814601941ra00000029.jpg:class_confusion_fp:gNone:p0",
+   "20260814602275ra00000288.jpg:class_confusion_fp:gNone:p4",
+   "20260814602275ra00000289.jpg:class_confusion_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c2",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 2,
+  "class_name": "右向前箭头",
+  "count": 9,
+  "images": 9,
+  "gap": {
+   "count": 5,
+   "min": -0.2728163957595825,
+   "p10": -0.2728163957595825,
+   "p50": 0.5818658784031868,
+   "p90": 0.6460574833676219,
+   "max": 0.6460574833676219
+  },
+  "example_case_ids": [
+   "20260814600560ra00000046.jpg:class_confusion_fn:g0:pNone",
+   "20260814600254ra00000732.jpg:wrong_class_returned_candidate_fn:g1:pNone",
+   "20260814600215ra00000704.jpg:class_confusion_fn:g2:pNone",
+   "20260814600330ra00000102.jpg:class_confusion_fn:g2:pNone",
+   "20260814600215ra00000693.jpg:wrong_class_returned_candidate_fn:g2:pNone",
+   "20260814600330ra00000103.jpg:class_confusion_fn:g3:pNone",
+   "20260814600453ra00000114.jpg:class_confusion_fn:g0:pNone",
+   "20260814600790ra00000786.jpg:class_confusion_fn:g0:pNone",
+   "20260814600930ra00000035.jpg:class_confusion_fn:g0:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c3",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 3,
+  "class_name": "右转",
+  "count": 9,
+  "images": 7,
+  "gap": {
+   "count": 5,
+   "min": -0.24984292984008794,
+   "p10": -0.24984292984008794,
+   "p50": 0.6978475079406052,
+   "p90": 0.6982366345357149,
+   "max": 0.6982366345357149
+  },
+  "example_case_ids": [
+   "20260814600443ra00000007.jpg:wrong_class_returned_candidate_fn:g5:pNone",
+   "20260814597430ra00000347.jpg:wrong_class_returned_candidate_fn:g3:pNone",
+   "20260814599568ra00000148.jpg:wrong_class_returned_candidate_fn:g7:pNone",
+   "20260814600626ra00000119.jpg:class_confusion_fn:g0:pNone",
+   "20260814600626ra00000119.jpg:class_confusion_fn:g1:pNone",
+   "20260814600053ra00000351.jpg:class_confusion_fn:g0:pNone",
+   "20260814600496ra00000115.jpg:class_confusion_fn:g0:pNone",
+   "20260814600496ra00000115.jpg:class_confusion_fn:g1:pNone",
+   "20260814601550ra00000179.jpg:wrong_class_returned_candidate_fn:g0:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E04:c11",
+  "kind": "fn",
+  "atlas_type": "E04",
+  "atlas_type_zh": "候选竞争或过滤",
+  "class_id": 11,
+  "class_name": "直行或右转",
+  "count": 9,
+  "images": 9,
+  "gap": {
+   "count": 9,
+   "min": -0.1755502343177795,
+   "p10": -0.16905618906021114,
+   "p50": -0.15927309989929195,
+   "p90": -0.13942260742187496,
+   "max": -0.12436605691909786
+  },
+  "example_case_ids": [
+   "20260814600401ra00000009.jpg:occupied_candidate_fn:g6:pNone",
+   "20260814600707ra00000606.jpg:occupied_candidate_fn:g2:pNone",
+   "20260814596748ra00000008.jpg:occupied_candidate_fn:g6:pNone",
+   "20260814600790ra00000830.jpg:occupied_candidate_fn:g1:pNone",
+   "20260814600389ra00000541.jpg:occupied_candidate_fn:g2:pNone",
+   "20260814600840ra00000157.jpg:occupied_candidate_fn:g4:pNone",
+   "20260814600967ra00000139.jpg:occupied_candidate_fn:g1:pNone",
+   "20260814600472ra00000100.jpg:occupied_candidate_fn:g1:pNone",
+   "20260814600731ra00000057.jpg:occupied_candidate_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c8",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 8,
+  "class_name": "左转或掉头",
+  "count": 9,
+  "images": 9,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600016ra00000133.jpg:class_confusion_fp:gNone:p5",
+   "20260814600416ra00000151.jpg:class_confusion_fp:gNone:p4",
+   "20260814600441ra00000260.jpg:class_confusion_fp:gNone:p0",
+   "20260814600443ra00000193.jpg:class_confusion_fp:gNone:p1",
+   "20260814600489ra00000104.jpg:class_confusion_fp:gNone:p2",
+   "20260814600489ra00000105.jpg:class_confusion_fp:gNone:p1",
+   "20260814602250ra00000019.jpg:class_confusion_fp:gNone:p2",
+   "20260814602270ra00000245.jpg:class_confusion_fp:gNone:p4",
+   "20260814602368ra00000020.jpg:class_confusion_fp:gNone:p0"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c17",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 17,
+  "class_name": "车信标牌",
+  "count": 9,
+  "images": 9,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597457ra00000160.jpg:duplicate_fp:gNone:p5",
+   "20260814600016ra00000125.jpg:duplicate_fp:gNone:p4",
+   "20260814600025ra00000022.jpg:overlap_fp:gNone:p5",
+   "20260814600025ra00000023.jpg:overlap_fp:gNone:p4",
+   "20260814600316ra00000203.jpg:duplicate_fp:gNone:p4",
+   "20260814600531ra00000077.jpg:duplicate_fp:gNone:p3",
+   "20260814600915ra00000602.jpg:duplicate_fp:gNone:p7",
+   "20260814601519ra00000660.jpg:duplicate_fp:gNone:p9",
+   "20260814602036ra00000328.jpg:duplicate_fp:gNone:p3"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c7",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 7,
+  "class_name": "左转或右转",
+  "count": 8,
+  "images": 8,
+  "gap": {
+   "count": 8,
+   "min": 0.014415752887725786,
+   "p10": 0.05027635097503658,
+   "p50": 0.512827855348587,
+   "p90": 0.6656030982732772,
+   "max": 0.6970808238722384
+  },
+  "example_case_ids": [
+   "20260814602151ra00000606.jpg:low_confidence_fn:g1:pNone",
+   "20260814602151ra00000600.jpg:low_confidence_fn:g2:pNone",
+   "20260814599568ra00000299.jpg:low_confidence_fn:g3:pNone",
+   "20260814602036ra00000406.jpg:low_confidence_fn:g1:pNone",
+   "20260814602151ra00000613.jpg:low_confidence_fn:g2:pNone",
+   "20260814602197ra00000772.jpg:low_confidence_fn:g4:pNone",
+   "20260814602151ra00000622.jpg:low_confidence_fn:g1:pNone",
+   "20260814599568ra00000303.jpg:low_confidence_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c1",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 1,
+  "class_name": "前挡玻璃遮挡",
+  "count": 8,
+  "images": 8,
+  "gap": {
+   "count": 5,
+   "min": 0.28425044417381284,
+   "p10": 0.28425044417381284,
+   "p50": 0.3482293582288548,
+   "p90": 0.34898562720045445,
+   "max": 0.34898562720045445
+  },
+  "example_case_ids": [
+   "20260814600531ra00000013.jpg:class_confusion_fn:g2:pNone",
+   "20260814602250ra00000212.jpg:class_confusion_fn:g0:pNone",
+   "20260814601924ra00000378.jpg:class_confusion_fn:g3:pNone",
+   "20260814601756ra00000055.jpg:class_confusion_fn:g6:pNone",
+   "20260814601366ra00000153.jpg:class_confusion_fn:g3:pNone",
+   "20260814599958ra00000225.jpg:class_confusion_fn:g4:pNone",
+   "20260814602162ra00000157.jpg:wrong_class_returned_candidate_fn:g2:pNone",
+   "20260814602270ra00000023.jpg:class_confusion_fn:g2:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c11",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 11,
+  "class_name": "直行或右转",
+  "count": 7,
+  "images": 7,
+  "gap": {
+   "count": 6,
+   "min": -0.1299542903900146,
+   "p10": 0.03930299282073979,
+   "p50": 0.779232082143426,
+   "p90": 0.7988219504011795,
+   "max": 0.7988219504011795
+  },
+  "example_case_ids": [
+   "20260814596660ra00000377.jpg:wrong_class_returned_candidate_fn:g1:pNone",
+   "20260814600967ra00000024.jpg:wrong_class_returned_candidate_fn:g3:pNone",
+   "20260814601371ra00000287.jpg:class_confusion_fn:g0:pNone",
+   "20260814597396ra00000016.jpg:wrong_class_returned_candidate_fn:g1:pNone",
+   "20260814597551ra00000190.jpg:wrong_class_returned_candidate_fn:g2:pNone",
+   "20260814600016ra00000368.jpg:wrong_class_returned_candidate_fn:g5:pNone",
+   "20260814600970ra00000099.jpg:class_confusion_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c12",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 12,
+  "class_name": "直行或左转",
+  "count": 6,
+  "images": 6,
+  "gap": {
+   "count": 4,
+   "min": -0.1132927346229553,
+   "p10": -0.1132927346229553,
+   "p50": 0.4749328684806824,
+   "p90": 0.7679794481769204,
+   "max": 0.7679794481769204
+  },
+  "example_case_ids": [
+   "20260814597383ra00000653.jpg:wrong_class_returned_candidate_fn:g4:pNone",
+   "20260814596719ra00000310.jpg:wrong_class_returned_candidate_fn:g1:pNone",
+   "20260814602331ra00000902.jpg:wrong_class_returned_candidate_fn:g2:pNone",
+   "20260814600266ra00000087.jpg:class_confusion_fn:g2:pNone",
+   "20260814600266ra00000014.jpg:wrong_class_returned_candidate_fn:g4:pNone",
+   "20260814600707ra00000232.jpg:class_confusion_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c6",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 6,
+  "class_name": "左转",
+  "count": 6,
+  "images": 6,
+  "gap": {
+   "count": 4,
+   "min": -0.2185358881950379,
+   "p10": -0.2185358881950379,
+   "p50": 0.6957395708188414,
+   "p90": 0.6985282513080164,
+   "max": 0.6985282513080164
+  },
+  "example_case_ids": [
+   "20260814600544ra00000007.jpg:class_confusion_fn:g3:pNone",
+   "20260814599958ra00000312.jpg:class_confusion_fn:g2:pNone",
+   "20260814601550ra00000178.jpg:wrong_class_returned_candidate_fn:g2:pNone",
+   "20260814601214ra00000525.jpg:wrong_class_returned_candidate_fn:g2:pNone",
+   "20260814599857ra00000009.jpg:wrong_class_returned_candidate_fn:g5:pNone",
+   "20260814602377ra00000016.jpg:wrong_class_returned_candidate_fn:g3:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E03:c0",
+  "kind": "fn",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 0,
+  "class_name": "其他",
+  "count": 6,
+  "images": 6,
+  "gap": {
+   "count": 6,
+   "min": 0.4623730257153511,
+   "p10": 0.47158381156623363,
+   "p50": 0.4977555072400719,
+   "p90": 0.4986730555538088,
+   "max": 0.4986730555538088
+  },
+  "example_case_ids": [
+   "20260814591818ra00000557.jpg:localization_fn:g7:pNone",
+   "20260814601298ra00000093.jpg:localization_fn:g7:pNone",
+   "20260814599845ra00000002.jpg:localization_fn:g2:pNone",
+   "20260814591843ra00000152.jpg:localization_fn:g8:pNone",
+   "20260814600970ra00000137.jpg:localization_fn:g3:pNone",
+   "20260814591818ra00000558.jpg:localization_fn:g8:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E08:c10",
+  "kind": "fn",
+  "atlas_type": "E08",
+  "atlas_type_zh": "现有缓存无法确定",
+  "class_id": 10,
+  "class_name": "直行",
+  "count": 6,
+  "images": 6,
+  "gap": {
+   "count": 6,
+   "min": -0.22314866304397585,
+   "p10": -0.18571271419525148,
+   "p50": 0.11431316614150999,
+   "p90": 0.7261640320252627,
+   "max": 0.7261640320252627
+  },
+  "example_case_ids": [
+   "20260814600016ra00000080.jpg:no_returned_candidate_fn:g9:pNone",
+   "20260814601257ra00000061.jpg:no_returned_candidate_fn:g3:pNone",
+   "20260814601096ra00000246.jpg:no_returned_candidate_fn:g1:pNone",
+   "20260814597430ra00000347.jpg:no_returned_candidate_fn:g2:pNone",
+   "20260814597492ra00000200.jpg:no_returned_candidate_fn:g1:pNone",
+   "20260814600731ra00000109.jpg:no_returned_candidate_fn:g6:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c17",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 17,
+  "class_name": "车信标牌",
+  "count": 6,
+  "images": 6,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597097ra00000261.jpg:class_confusion_fp:gNone:p3",
+   "20260814600025ra00000021.jpg:class_confusion_fp:gNone:p1",
+   "20260814600025ra00000022.jpg:class_confusion_fp:gNone:p4",
+   "20260814600025ra00000024.jpg:class_confusion_fp:gNone:p6",
+   "20260814600210ra00000011.jpg:class_confusion_fp:gNone:p1",
+   "20260814602246ra00000006.jpg:class_confusion_fp:gNone:p3"
+  ]
+ },
+ {
+  "group_id": "fp:E03:c1",
+  "kind": "fp",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 1,
+  "class_name": "前挡玻璃遮挡",
+  "count": 6,
+  "images": 6,
+  "gap": null,
+  "example_case_ids": [
+   "20260814599917ra00000406.jpg:localization_fp:gNone:p7",
+   "20260814600486ra00000197.jpg:localization_fp:gNone:p4",
+   "20260814602036ra00000433.jpg:localization_fp:gNone:p2",
+   "20260814602055ra00000474.jpg:localization_fp:gNone:p3",
+   "20260814602151ra00000614.jpg:localization_fp:gNone:p1",
+   "20260814602354ra00000013.jpg:localization_fp:gNone:p7"
+  ]
+ },
+ {
+  "group_id": "fn:E04:c3",
+  "kind": "fn",
+  "atlas_type": "E04",
+  "atlas_type_zh": "候选竞争或过滤",
+  "class_id": 3,
+  "class_name": "右转",
+  "count": 5,
+  "images": 5,
+  "gap": {
+   "count": 5,
+   "min": -0.2714058041572571,
+   "p10": -0.2714058041572571,
+   "p50": -0.2518286585807801,
+   "p90": -0.24293361902236943,
+   "max": -0.24293361902236943
+  },
+  "example_case_ids": [
+   "20260814599568ra00000308.jpg:occupied_candidate_fn:g3:pNone",
+   "20260814600966ra00000340.jpg:occupied_candidate_fn:g2:pNone",
+   "20260814600316ra00000198.jpg:occupied_candidate_fn:g1:pNone",
+   "20260814600378ra00000218.jpg:occupied_candidate_fn:g1:pNone",
+   "20260814596714ra00000180.jpg:occupied_candidate_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E03:c6",
+  "kind": "fp",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 6,
+  "class_name": "左转",
+  "count": 5,
+  "images": 5,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600330ra00000196.jpg:localization_fp:gNone:p3",
+   "20260814600489ra00000067.jpg:localization_fp:gNone:p5",
+   "20260814601096ra00000332.jpg:localization_fp:gNone:p2",
+   "20260814601639ra00000009.jpg:localization_fp:gNone:p0",
+   "20260814602077ra00000267.jpg:localization_fp:gNone:p2"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c1",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 1,
+  "class_name": "前挡玻璃遮挡",
+  "count": 5,
+  "images": 5,
+  "gap": null,
+  "example_case_ids": [
+   "20260814602055ra00000439.jpg:duplicate_fp:gNone:p4",
+   "20260814602181ra00000411.jpg:duplicate_fp:gNone:p4",
+   "20260814602181ra00000822.jpg:duplicate_fp:gNone:p5",
+   "20260814602247ra00000996.jpg:duplicate_fp:gNone:p4",
+   "20260814602354ra00000006.jpg:duplicate_fp:gNone:p3"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c4",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 4,
+  "class_name": "左向前箭头",
+  "count": 5,
+  "images": 5,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600229ra00000031.jpg:duplicate_fp:gNone:p1",
+   "20260814601114ra00000212.jpg:duplicate_fp:gNone:p2",
+   "20260814602197ra00000059.jpg:duplicate_fp:gNone:p2",
+   "20260814602197ra00000594.jpg:overlap_fp:gNone:p4",
+   "20260814602354ra00000862.jpg:overlap_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c8",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 8,
+  "class_name": "左转或掉头",
+  "count": 5,
+  "images": 5,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600915ra00000239.jpg:background_fp:gNone:p0",
+   "20260814600920ra00000368.jpg:background_fp:gNone:p0",
+   "20260814600920ra00000398.jpg:background_fp:gNone:p1",
+   "20260814601117ra00000312.jpg:background_fp:gNone:p3",
+   "20260814601736ra00000172.jpg:background_fp:gNone:p0"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c9",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 9,
+  "class_name": "掉头或右转",
+  "count": 4,
+  "images": 3,
+  "gap": {
+   "count": 4,
+   "min": 0.32385187149047856,
+   "p10": 0.32385187149047856,
+   "p50": 0.7517176859080792,
+   "p90": 0.7863252909854055,
+   "max": 0.7863252909854055
+  },
+  "example_case_ids": [
+   "20260814601321ra00000121.jpg:low_confidence_fn:g3:pNone",
+   "20260814601321ra00000121.jpg:low_confidence_fn:g5:pNone",
+   "20260814601321ra00000123.jpg:low_confidence_fn:g2:pNone",
+   "20260814601321ra00000119.jpg:low_confidence_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c17",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 17,
+  "class_name": "车信标牌",
+  "count": 4,
+  "images": 4,
+  "gap": {
+   "count": 2,
+   "min": -0.49186316728591917,
+   "p10": -0.49186316728591917,
+   "p50": 0.39397589266300204,
+   "p90": 0.39397589266300204,
+   "max": 0.39397589266300204
+  },
+  "example_case_ids": [
+   "20260814601273ra00000321.jpg:class_confusion_fn:g0:pNone",
+   "20260814596748ra00000031.jpg:wrong_class_returned_candidate_fn:g4:pNone",
+   "20260814599878ra00000049.jpg:wrong_class_returned_candidate_fn:g1:pNone",
+   "20260814600266ra00000014.jpg:class_confusion_fn:g5:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E08:c17",
+  "kind": "fn",
+  "atlas_type": "E08",
+  "atlas_type_zh": "现有缓存无法确定",
+  "class_id": 17,
+  "class_name": "车信标牌",
+  "count": 4,
+  "images": 2,
+  "gap": {
+   "count": 3,
+   "min": -0.4993357419967651,
+   "p10": -0.4993357419967651,
+   "p50": -0.4993357419967651,
+   "p90": -0.4993357419967651,
+   "max": -0.4993357419967651
+  },
+  "example_case_ids": [
+   "20260814601298ra00000063.jpg:no_returned_candidate_fn:g2:pNone",
+   "20260814601298ra00000063.jpg:no_returned_candidate_fn:g3:pNone",
+   "20260814601298ra00000063.jpg:no_returned_candidate_fn:g4:pNone",
+   "20260814600915ra00000034.jpg:no_returned_candidate_fn:g2:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c15",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 15,
+  "class_name": "直行或掉头",
+  "count": 4,
+  "images": 4,
+  "gap": null,
+  "example_case_ids": [
+   "20260814599568ra00000068.jpg:class_confusion_fp:gNone:p2",
+   "20260814601366ra00000101.jpg:class_confusion_fp:gNone:p2",
+   "20260814602068ra00000018.jpg:class_confusion_fp:gNone:p2",
+   "20260814602275ra00000127.jpg:class_confusion_fp:gNone:p1"
+  ]
+ },
+ {
+  "group_id": "fp:E03:c3",
+  "kind": "fp",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 3,
+  "class_name": "右转",
+  "count": 4,
+  "images": 4,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597097ra00000212.jpg:localization_fp:gNone:p1",
+   "20260814600283ra00000013.jpg:localization_fp:gNone:p4",
+   "20260814600418ra00000393.jpg:localization_fp:gNone:p0",
+   "20260814600915ra00000039.jpg:localization_fp:gNone:p1"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c18",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 18,
+  "class_name": "独立车信标牌",
+  "count": 4,
+  "images": 4,
+  "gap": null,
+  "example_case_ids": [
+   "20260814601736ra00000075.jpg:duplicate_fp:gNone:p5",
+   "20260814601785ra00000040.jpg:duplicate_fp:gNone:p5",
+   "20260814601785ra00000042.jpg:duplicate_fp:gNone:p3",
+   "20260814602162ra00000217.jpg:duplicate_fp:gNone:p2"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c12",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 12,
+  "class_name": "直行或左转",
+  "count": 4,
+  "images": 4,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600250ra00000011.jpg:background_fp:gNone:p1",
+   "20260814601273ra00000032.jpg:background_fp:gNone:p5",
+   "20260814601273ra00000128.jpg:background_fp:gNone:p2",
+   "20260814601273ra00000131.jpg:background_fp:gNone:p1"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c4",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 4,
+  "class_name": "左向前箭头",
+  "count": 3,
+  "images": 2,
+  "gap": {
+   "count": 1,
+   "min": -0.20595722198486327,
+   "p10": -0.20595722198486327,
+   "p50": -0.20595722198486327,
+   "p90": -0.20595722198486327,
+   "max": -0.20595722198486327
+  },
+  "example_case_ids": [
+   "20260814600966ra00000451.jpg:wrong_class_returned_candidate_fn:g1:pNone",
+   "20260814601092ra00000057.jpg:class_confusion_fn:g0:pNone",
+   "20260814601092ra00000057.jpg:class_confusion_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E03:c10",
+  "kind": "fn",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 10,
+  "class_name": "直行",
+  "count": 3,
+  "images": 3,
+  "gap": {
+   "count": 3,
+   "min": -0.17201628208160402,
+   "p10": -0.17201628208160402,
+   "p50": 0.2171949553489685,
+   "p90": 0.6733713220059871,
+   "max": 0.6733713220059871
+  },
+  "example_case_ids": [
+   "20260814601077ra00000024.jpg:localization_fn:g0:pNone",
+   "20260814600330ra00000020.jpg:localization_fn:g4:pNone",
+   "20260814600416ra00000165.jpg:localization_fn:g3:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E03:c18",
+  "kind": "fn",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 18,
+  "class_name": "独立车信标牌",
+  "count": 3,
+  "images": 3,
+  "gap": {
+   "count": 3,
+   "min": 0.42493641637265683,
+   "p10": 0.42493641637265683,
+   "p50": 0.4454868922941387,
+   "p90": 0.4467318270355463,
+   "max": 0.4467318270355463
+  },
+  "example_case_ids": [
+   "20260814600528ra00000147.jpg:localization_fn:g2:pNone",
+   "20260814600970ra00000243.jpg:localization_fn:g3:pNone",
+   "20260814600378ra00000259.jpg:localization_fn:g2:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E04:c12",
+  "kind": "fn",
+  "atlas_type": "E04",
+  "atlas_type_zh": "候选竞争或过滤",
+  "class_id": 12,
+  "class_name": "直行或左转",
+  "count": 3,
+  "images": 3,
+  "gap": {
+   "count": 3,
+   "min": -0.19221911907196043,
+   "p10": -0.19221911907196043,
+   "p50": -0.181332688331604,
+   "p90": -0.1632666993141174,
+   "max": -0.1632666993141174
+  },
+  "example_case_ids": [
+   "20260814601401ra00000035.jpg:occupied_candidate_fn:g2:pNone",
+   "20260814600950ra00000054.jpg:occupied_candidate_fn:g4:pNone",
+   "20260814600915ra00000494.jpg:occupied_candidate_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E04:c6",
+  "kind": "fn",
+  "atlas_type": "E04",
+  "atlas_type_zh": "候选竞争或过滤",
+  "class_id": 6,
+  "class_name": "左转",
+  "count": 3,
+  "images": 3,
+  "gap": {
+   "count": 3,
+   "min": -0.27277754545211796,
+   "p10": -0.27277754545211796,
+   "p50": -0.2647496342658997,
+   "p90": -0.2185358881950379,
+   "max": -0.2185358881950379
+  },
+  "example_case_ids": [
+   "20260814601722ra00000028.jpg:occupied_candidate_fn:g1:pNone",
+   "20260814602036ra00000432.jpg:occupied_candidate_fn:g3:pNone",
+   "20260814600544ra00000007.jpg:occupied_candidate_fn:g8:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E03:c4",
+  "kind": "fp",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 4,
+  "class_name": "左向前箭头",
+  "count": 3,
+  "images": 3,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600486ra00000245.jpg:localization_fp:gNone:p2",
+   "20260814601114ra00000213.jpg:localization_fp:gNone:p0",
+   "20260814602263ra00000196.jpg:localization_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c11",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 11,
+  "class_name": "直行或右转",
+  "count": 3,
+  "images": 3,
+  "gap": null,
+  "example_case_ids": [
+   "20260814601274ra00000153.jpg:duplicate_fp:gNone:p3",
+   "20260814601524ra00000115.jpg:duplicate_fp:gNone:p3",
+   "20260814602241ra00000748.jpg:duplicate_fp:gNone:p3"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c12",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 12,
+  "class_name": "直行或左转",
+  "count": 3,
+  "images": 3,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600229ra00000165.jpg:duplicate_fp:gNone:p3",
+   "20260814600915ra00000425.jpg:duplicate_fp:gNone:p3",
+   "20260814600950ra00000201.jpg:duplicate_fp:gNone:p3"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c3",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 3,
+  "class_name": "右转",
+  "count": 3,
+  "images": 3,
+  "gap": null,
+  "example_case_ids": [
+   "20260814599568ra00000102.jpg:duplicate_fp:gNone:p1",
+   "20260814600298ra00000033.jpg:duplicate_fp:gNone:p3",
+   "20260814602247ra00000147.jpg:overlap_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c2",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 2,
+  "class_name": "右向前箭头",
+  "count": 3,
+  "images": 3,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597430ra00000161.jpg:background_fp:gNone:p2",
+   "20260814600201ra00000109.jpg:background_fp:gNone:p2",
+   "20260814600489ra00000305.jpg:background_fp:gNone:p1"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c10",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 10,
+  "class_name": "直行",
+  "count": 2,
+  "images": 2,
+  "gap": {
+   "count": 2,
+   "min": -0.14614160776138307,
+   "p10": -0.14614160776138307,
+   "p50": 0.7252047765254974,
+   "p90": 0.7252047765254974,
+   "max": 0.7252047765254974
+  },
+  "example_case_ids": [
+   "20260814600266ra00000088.jpg:class_confusion_fn:g3:pNone",
+   "20260814597396ra00000185.jpg:wrong_class_returned_candidate_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c18",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 18,
+  "class_name": "独立车信标牌",
+  "count": 2,
+  "images": 2,
+  "gap": {
+   "count": 1,
+   "min": 0.4484560625161976,
+   "p10": 0.4484560625161976,
+   "p50": 0.4484560625161976,
+   "p90": 0.4484560625161976,
+   "max": 0.4484560625161976
+  },
+  "example_case_ids": [
+   "20260814602061ra00000069.jpg:wrong_class_returned_candidate_fn:g3:pNone",
+   "20260814602275ra00000212.jpg:wrong_class_returned_candidate_fn:g2:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c7",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 7,
+  "class_name": "左转或右转",
+  "count": 2,
+  "images": 2,
+  "gap": {
+   "count": 1,
+   "min": -0.1114818930625916,
+   "p10": -0.1114818930625916,
+   "p50": -0.1114818930625916,
+   "p90": -0.1114818930625916,
+   "max": -0.1114818930625916
+  },
+  "example_case_ids": [
+   "20260814599845ra00000015.jpg:wrong_class_returned_candidate_fn:g6:pNone",
+   "20260814602036ra00000392.jpg:class_confusion_fn:g2:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E08:c11",
+  "kind": "fn",
+  "atlas_type": "E08",
+  "atlas_type_zh": "现有缓存无法确定",
+  "class_id": 11,
+  "class_name": "直行或右转",
+  "count": 2,
+  "images": 2,
+  "gap": {
+   "count": 2,
+   "min": -0.13040108680725093,
+   "p10": -0.13040108680725093,
+   "p50": 0.3654714703559876,
+   "p90": 0.3654714703559876,
+   "max": 0.3654714703559876
+  },
+  "example_case_ids": [
+   "20260814597383ra00000360.jpg:no_returned_candidate_fn:g1:pNone",
+   "20260814597457ra00000043.jpg:no_returned_candidate_fn:g8:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E08:c18",
+  "kind": "fn",
+  "atlas_type": "E08",
+  "atlas_type_zh": "现有缓存无法确定",
+  "class_id": 18,
+  "class_name": "独立车信标牌",
+  "count": 2,
+  "images": 2,
+  "gap": {
+   "count": 1,
+   "min": 0.4488910611718893,
+   "p10": 0.4488910611718893,
+   "p50": 0.4488910611718893,
+   "p90": 0.4488910611718893,
+   "max": 0.4488910611718893
+  },
+  "example_case_ids": [
+   "20260814600970ra00000246.jpg:no_returned_candidate_fn:g3:pNone",
+   "20260814596576ra00000040.jpg:no_returned_candidate_fn:g3:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c2",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 2,
+  "class_name": "右向前箭头",
+  "count": 2,
+  "images": 2,
+  "gap": null,
+  "example_case_ids": [
+   "20260814602036ra00000761.jpg:class_confusion_fp:gNone:p0",
+   "20260814602270ra00000115.jpg:class_confusion_fp:gNone:p5"
+  ]
+ },
+ {
+  "group_id": "fp:E03:c5",
+  "kind": "fp",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 5,
+  "class_name": "左掉头",
+  "count": 2,
+  "images": 2,
+  "gap": null,
+  "example_case_ids": [
+   "20260814601117ra00000096.jpg:localization_fp:gNone:p1",
+   "20260814601785ra00000014.jpg:localization_fp:gNone:p3"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c5",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 5,
+  "class_name": "左掉头",
+  "count": 2,
+  "images": 2,
+  "gap": null,
+  "example_case_ids": [
+   "20260814602055ra00000263.jpg:duplicate_fp:gNone:p3",
+   "20260814602160ra00000038.jpg:duplicate_fp:gNone:p3"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c6",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 6,
+  "class_name": "左转",
+  "count": 2,
+  "images": 2,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600486ra00000806.jpg:duplicate_fp:gNone:p4",
+   "20260814601185ra00000264.jpg:duplicate_fp:gNone:p5"
+  ]
+ },
+ {
+  "group_id": "fp:E06:c0",
+  "kind": "fp",
+  "atlas_type": "E06",
+  "atlas_type_zh": "背景误检",
+  "class_id": 0,
+  "class_name": "其他",
+  "count": 2,
+  "images": 2,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600266ra00000002.jpg:background_fp:gNone:p4",
+   "20260814601941ra00000124.jpg:background_fp:gNone:p3"
+  ]
+ },
+ {
+  "group_id": "fn:E01:c13",
+  "kind": "fn",
+  "atlas_type": "E01",
+  "atlas_type_zh": "正确类别置信度不足",
+  "class_id": 13,
+  "class_name": "直行或左转或右转",
+  "count": 1,
+  "images": 1,
+  "gap": {
+   "count": 1,
+   "min": 0.5508105255663395,
+   "p10": 0.5508105255663395,
+   "p50": 0.5508105255663395,
+   "p90": 0.5508105255663395,
+   "max": 0.5508105255663395
+  },
+  "example_case_ids": [
+   "20260814596748ra00000017.jpg:low_confidence_fn:g0:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E02:c8",
+  "kind": "fn",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 8,
+  "class_name": "左转或掉头",
+  "count": 1,
+  "images": 1,
+  "gap": {
+   "count": 1,
+   "min": 0.6814521655440331,
+   "p10": 0.6814521655440331,
+   "p50": 0.6814521655440331,
+   "p90": 0.6814521655440331,
+   "max": 0.6814521655440331
+  },
+  "example_case_ids": [
+   "20260814601177ra00000005.jpg:class_confusion_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E03:c1",
+  "kind": "fn",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 1,
+  "class_name": "前挡玻璃遮挡",
+  "count": 1,
+  "images": 1,
+  "gap": {
+   "count": 1,
+   "min": 0.34711830378510056,
+   "p10": 0.34711830378510056,
+   "p50": 0.34711830378510056,
+   "p90": 0.34711830378510056,
+   "max": 0.34711830378510056
+  },
+  "example_case_ids": [
+   "20260814600966ra00000339.jpg:localization_fn:g2:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E03:c11",
+  "kind": "fn",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 11,
+  "class_name": "直行或右转",
+  "count": 1,
+  "images": 1,
+  "gap": {
+   "count": 1,
+   "min": 0.467672872543335,
+   "p10": 0.467672872543335,
+   "p50": 0.467672872543335,
+   "p90": 0.467672872543335,
+   "max": 0.467672872543335
+  },
+  "example_case_ids": [
+   "20260814596660ra00000383.jpg:localization_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E08:c3",
+  "kind": "fn",
+  "atlas_type": "E08",
+  "atlas_type_zh": "现有缓存无法确定",
+  "class_id": 3,
+  "class_name": "右转",
+  "count": 1,
+  "images": 1,
+  "gap": null,
+  "example_case_ids": [
+   "20260814597430ra00000390.jpg:no_returned_candidate_fn:g2:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E08:c4",
+  "kind": "fn",
+  "atlas_type": "E08",
+  "atlas_type_zh": "现有缓存无法确定",
+  "class_id": 4,
+  "class_name": "左向前箭头",
+  "count": 1,
+  "images": 1,
+  "gap": {
+   "count": 1,
+   "min": 0.4478542854078114,
+   "p10": 0.4478542854078114,
+   "p50": 0.4478542854078114,
+   "p90": 0.4478542854078114,
+   "max": 0.4478542854078114
+  },
+  "example_case_ids": [
+   "20260814599917ra00000441.jpg:no_returned_candidate_fn:g4:pNone"
+  ]
+ },
+ {
+  "group_id": "fn:E08:c6",
+  "kind": "fn",
+  "atlas_type": "E08",
+  "atlas_type_zh": "现有缓存无法确定",
+  "class_id": 6,
+  "class_name": "左转",
+  "count": 1,
+  "images": 1,
+  "gap": {
+   "count": 1,
+   "min": 0.6985282513080164,
+   "p10": 0.6985282513080164,
+   "p50": 0.6985282513080164,
+   "p90": 0.6985282513080164,
+   "max": 0.6985282513080164
+  },
+  "example_case_ids": [
+   "20260814601214ra00000525.jpg:no_returned_candidate_fn:g1:pNone"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c13",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 13,
+  "class_name": "直行或左转或右转",
+  "count": 1,
+  "images": 1,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600604ra00000039.jpg:class_confusion_fp:gNone:p0"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c18",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 18,
+  "class_name": "独立车信标牌",
+  "count": 1,
+  "images": 1,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600604ra00000053.jpg:class_confusion_fp:gNone:p2"
+  ]
+ },
+ {
+  "group_id": "fp:E02:c7",
+  "kind": "fp",
+  "atlas_type": "E02",
+  "atlas_type_zh": "类别混淆",
+  "class_id": 7,
+  "class_name": "左转或右转",
+  "count": 1,
+  "images": 1,
+  "gap": null,
+  "example_case_ids": [
+   "20260814602036ra00000423.jpg:class_confusion_fp:gNone:p1"
+  ]
+ },
+ {
+  "group_id": "fp:E03:c11",
+  "kind": "fp",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 11,
+  "class_name": "直行或右转",
+  "count": 1,
+  "images": 1,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600966ra00000339.jpg:localization_fp:gNone:p1"
+  ]
+ },
+ {
+  "group_id": "fp:E03:c17",
+  "kind": "fp",
+  "atlas_type": "E03",
+  "atlas_type_zh": "定位不准确",
+  "class_id": 17,
+  "class_name": "车信标牌",
+  "count": 1,
+  "images": 1,
+  "gap": null,
+  "example_case_ids": [
+   "20260814599845ra00000014.jpg:localization_fp:gNone:p7"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c0",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 0,
+  "class_name": "其他",
+  "count": 1,
+  "images": 1,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600298ra00000034.jpg:duplicate_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c15",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 15,
+  "class_name": "直行或掉头",
+  "count": 1,
+  "images": 1,
+  "gap": null,
+  "example_case_ids": [
+   "20260814599568ra00000068.jpg:overlap_fp:gNone:p3"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c2",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 2,
+  "class_name": "右向前箭头",
+  "count": 1,
+  "images": 1,
+  "gap": null,
+  "example_case_ids": [
+   "20260814601785ra00000079.jpg:duplicate_fp:gNone:p4"
+  ]
+ },
+ {
+  "group_id": "fp:E05:c8",
+  "kind": "fp",
+  "atlas_type": "E05",
+  "atlas_type_zh": "重复检测",
+  "class_id": 8,
+  "class_name": "左转或掉头",
+  "count": 1,
+  "images": 1,
+  "gap": null,
+  "example_case_ids": [
+   "20260814600920ra00000382.jpg:duplicate_fp:gNone:p1"
+  ]
+ }
+]

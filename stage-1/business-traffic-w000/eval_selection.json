@@ -1,0 +1,6 @@
+{
+  "images": 128,
+  "method": "traffic-fixed-eval-v1; filename-group round robin; no class/error preference",
+  "names_sha256": "754c6dd211bfa42debb0aa719bb9faa6ab4fd8306640b0fbf54d08318e0291d5",
+  "scope": "development-derived fixed candidate evaluation; NOT holdout"
+}

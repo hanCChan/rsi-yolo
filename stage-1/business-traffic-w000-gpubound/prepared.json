@@ -1,0 +1,78 @@
+{
+  "baseline": null,
+  "checkpoint_state_verification": "deferred CPU load until full run; file SHA already checked",
+  "development_manifest": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/../stage-1/business-traffic-w000-gpubound/development_manifest.json",
+  "eval_manifest": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/../stage-1/business-traffic-w000-gpubound/eval_manifest.json",
+  "identity": {
+    "business_module_sha256": "6a1031cb2cd7f69fe2d24c6588777d032deb4faddb59f875750004cb38ee709e",
+    "cli_sha256": "62e81b1ca1bcf7c63d92609450bca245d495ad1bcc3a239602c5e2467fe5aade",
+    "data_sha256": "55065a4a10f864f59aaae4a1abaf67fd93c9154295d1721130324432f3d59d3c",
+    "evaluator_sha256": "0103ed842a73709c21de4fee0a13566b61ffcf6af1598bc0ed375421e207f802",
+    "images": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/datasets/images/val_coco_part_4",
+    "inference": {
+      "agnostic_nms": false,
+      "ap_conf": 0.001,
+      "augment": false,
+      "batch": 1,
+      "half": false,
+      "imgsz": [
+        608,
+        928
+      ],
+      "max_det": 300,
+      "nms_iou": 0.7,
+      "rect": true,
+      "report_conf": 0.2
+    },
+    "labels": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/datasets/labels/val_coco_part_4",
+    "names_sha256": "4670c4eccd1a6b9a137227d18c1e1b84fe1eabd86922f2fed7efc94aaa067898",
+    "output": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/../stage-1/business-traffic-w000-gpubound",
+    "profile_file_sha256": "be331da0b1320a0bca49effa4fc46d91d0caab2694db552513865858d30cb516",
+    "profile_sha256": "13960e999175b2c4418d4ef6829e608d386c3b9b1764f1d2b8322606164996bb",
+    "proposal_file_sha256": "ebe8d52de8e757fd414ac14b703ca0901cd818da1969909b40195cbceebc902a",
+    "proposal_sha256": "7d2d16db4739966ed1151d090d04ad67c0b2d8d1222a25c200064fab018a8f36",
+    "runtime": {
+      "env_unset": [
+        "PYTHONPATH",
+        "LD_LIBRARY_PATH",
+        "LD_PRELOAD"
+      ],
+      "host_physical_gpu": "0",
+      "host_report_device": "cuda:0",
+      "logical_device_per_process": "0",
+      "packages": {
+        "numpy": "1.26.4",
+        "opencv-python": "4.10.0.84",
+        "scipy": "1.15.3",
+        "torch": "2.1.2+cu118",
+        "ultralytics": "8.4.48"
+      },
+      "physical_gpus": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "python": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/yolo1/bin/python",
+      "python_binary_sha256": "20d6c39e73027fe261579da4fc87a0f40f9d5618129b3bd25cd6d73d400b3a7e",
+      "python_flags": [
+        "-I",
+        "-B",
+        "-u"
+      ],
+      "python_version": "3.10.0 (default, Oct  5 2021, 06:18:39) [GCC 7.5.0]"
+    },
+    "split": "development8381",
+    "stage1_evaluator_sha256": "1a5834232c08221dc4e73af1308c66f4d8d1a038efe4cf2ead563b5416635432",
+    "state_sha256": "5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68",
+    "weights": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/checkpoint/last.pt",
+    "weights_sha256": "7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2"
+  },
+  "note": "prepare-only is input/manifest audit, not a scientific inference result",
+  "raw_predictions": null,
+  "representative_case_limit": 64,
+  "research_manifest": null,
+  "research_size": 128,
+  "schema_version": 1,
+  "status": "audited_not_inferred"
+}

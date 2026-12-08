@@ -1,0 +1,153 @@
+{
+ "experts": {
+  "D": "W000",
+  "U": "W007",
+  "E": "W003",
+  "V": "W000"
+ },
+ "data_program": null,
+ "full": {
+  "W008": {
+   "precision": 0.7545563789305028,
+   "recall": 0.868607921796468,
+   "f1": 0.8075752379319214,
+   "tp": 37675,
+   "fp": 12255,
+   "fn": 5699,
+   "map50": 0.8284887651835152,
+   "map50_95": 0.5412356541996516,
+   "images": 13356,
+   "log": "dm-rsi/full-eval-W008.log"
+  },
+  "W009": {
+   "precision": 0.7497095934308031,
+   "recall": 0.8630285424447826,
+   "f1": 0.8023878933379062,
+   "tp": 37433,
+   "fp": 12497,
+   "fn": 5941,
+   "map50": 0.8223906818648818,
+   "map50_95": 0.5953422365199316,
+   "images": 13356,
+   "log": "dm-rsi/full-eval-W009.log"
+  }
+ },
+ "data_programs": [
+  {
+   "id": 1,
+   "name": "case_mechanism_index_v1.0.0_requires_review",
+   "description": "W000 的 24 张批准研究图像上的版本化错误类型×类别×相对尺寸×来源 IoU 索引、GT 关联表、确定性错误/正确对照队列及模块观测查询入口。包含可重跑 Python 程序、来源哈希、metadata 和完整 validation。真实执行退出码为 0，但 validation_status=requires_review，发现大量 prediction reference mismatch；预测坐标格式和 pred_index 语义尚未验证，预测关联不得作为可信内部计算索引使用。GT 重建与计数检查应以 validation_v1.json 的逐项结果为准。可用于提出定位、类别混淆和重复检测的选样问题，不构成机制验证、因果对照或官方评价结果。原始 cases/predictions/GT 未修改；不得将失败版本视作已修复。",
+   "job_id": "p-0a3f1a02bac5705d",
+   "program_sha256": "408b6587f374db53315637066fd670d3ff51d7029de8d2bfc8dc1c2568d21be1",
+   "files": [
+    {
+     "bytes": 164313,
+     "name": "case_index_v1.jsonl",
+     "sha256": "dce46c8e5f718048d0d4877b4d6adbffe4deab8be489c7700f7ab518d66e767d"
+    },
+    {
+     "bytes": 14556,
+     "name": "case_mechanism_index_v1.py",
+     "sha256": "6a6ffe0653c235a239492c1c86d452c6617c66ea7265344b260fd23f5f3dee25"
+    },
+    {
+     "bytes": 23897,
+     "name": "error_control_pairs_v1.jsonl",
+     "sha256": "f978488447e8d2ee505aa169cf7cae827e1e7d6ae99aa9288c1d004733970991"
+    },
+    {
+     "bytes": 50637,
+     "name": "gt_object_index_v1.jsonl",
+     "sha256": "40300b69c9edb60e373e93b6fcab3271bfe05c40f1b5ee3645c70bba51ba4651"
+    },
+    {
+     "bytes": 4165,
+     "name": "metadata_v1.json",
+     "sha256": "f006cd365575e3baa7a4223699a5da55cfc7f47fdd4a69e542110a2a300157f0"
+    },
+    {
+     "bytes": 5583,
+     "name": "module_queries_v1.json",
+     "sha256": "3de2c48e17f656311515e92edb674297d8f2567046492ce22f7b7ba7b00dccd2"
+    },
+    {
+     "bytes": 10806,
+     "name": "strata_v1.json",
+     "sha256": "7a5aa90ba76406e15a52091b6df3f90235fb8f2a6d71c68c26d525b1c0f255f7"
+    },
+    {
+     "bytes": 17438,
+     "name": "validation_v1.json",
+     "sha256": "d9c09dd91806314e3acf4ad3198a79fe81a852d52fbd73b6b59c6f8087e35d37"
+    }
+   ],
+   "root": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/D/sandbox/jobs/p-0a3f1a02bac5705d/out",
+   "author": "Astra-D",
+   "created": 1796301379.221196,
+   "hash": "20af7e7e12a8fa7d4b9e2a92f63f23328937bb10af1305d60c2e900926117891"
+  }
+ ],
+ "predictions": [
+  {
+   "version": "W009",
+   "parent": "W003",
+   "prediction_sha256": "0bbeb4ea6479b278f43e3a6c417e7a1da241471653c29cd7913f1320c97e2e4d",
+   "created": 1796301911.7538576,
+   "actual_at": 1796302192.935127
+  },
+  {
+   "version": "W008",
+   "parent": "W003",
+   "prediction_sha256": "e1f7e752313c8afb2333226d3644a862da020e33f8d3d8d43d0a9195673dcc8e",
+   "created": 1796301908.5752635,
+   "actual_at": 1796302129.1941793
+  },
+  {
+   "version": "W003",
+   "parent": "W000",
+   "prediction_sha256": "3bea3a970d9949c98fd8b1310cbc18973767ed097eaf22f22d50237d1aae7ff1",
+   "created": 1796301863.5915802,
+   "actual_at": 1796301957.149586
+  }
+ ],
+ "knowledge": [
+  {
+   "id": 1,
+   "kind": "experimental",
+   "statement": "parent_increment_audit_v1.0.1：固定128图记录中，W003的Precision/Recall为0.7650727651/0.8578088578。父模型为W003的W008两项相同，新增整体P/R收益为零；W009两项为0.7484407484/0.8391608392，相对父模型分别下降0.0166320166/0.0186480186。不能将相对W000的旧收益计为子候选增量。结果与尺寸保留对照的解析假设相容，但不足以证明原错误由尺寸不足造成，也不能证明对象级结果等价或各类别、尺度均无损。此前提交失败，本次为重试，不宣称已经入库。",
+   "confidence": 0.97,
+   "conditions": {
+    "evaluation_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+    "missing_evidence": [
+     "配对内部前向验证",
+     "新增与丢失匹配的对象身份",
+     "按图像、类别和尺度分层的副作用"
+    ],
+    "scope": "已记录固定128图的整体P/R"
+   }
+  }
+ ],
+ "budget": {
+  "limits": {
+   "decisions": 30,
+   "forwards": 150,
+   "evaluations": 50,
+   "candidates": 50,
+   "programs": 60
+  },
+  "used": {
+   "decisions": 23,
+   "forwards": 10,
+   "evaluations": 3,
+   "candidates": 2,
+   "programs": 7
+  },
+  "remaining": {
+   "decisions": 7,
+   "forwards": 140,
+   "evaluations": 47,
+   "candidates": 48,
+   "programs": 53
+  }
+ }
+}

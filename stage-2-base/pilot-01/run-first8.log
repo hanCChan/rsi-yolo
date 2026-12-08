@@ -1,0 +1,152 @@
+
+=== decision 1/30 (pilot-01-d0000) ===
+W000’s fixed development baseline is 360 TP, 121 FP and 69 FN (P=0.748441, R=0.839161). I’ll first inspect the inference path and error distribution to identify a testable mechanism for reducing false positives without sacrificing recall. No modification is justified yet; candidate changes will require frozen-protocol evaluation against W000.
+
+[tool] inspect_model {}
+[observation] {"adapter": "yolo26", "architecture_sha256": "7e70a790b1ada8a5d176d7a745cb1c1adde235145b18cca729b49809892b6017", "counts": {"buffer_tensors": 534, "buffers": 70706, "parameter_tensors": 558, "parameters": 26207184}, "end2end": true, "fused": false, "head": {"class": "Detect", "max_det": 300, "module": "model.23", "nc": 20, "one2many_present": true, "one2one_present": true, "reg_max": 1, "saved_max_det": 100, "stride": [8.0, 16.0, 32.0]}, "input": {"color": "BGR ndarray -> RGB, /255", "imgsz": [608, 928], "letterbox": "auto, stride 32, pad 114"}, "module_count": 394, "modules": [{"direct_buffers": 0, "direct_parameters": 0, "from": null, "name": "<root>", "type": "DetectionModel"}, {"direct_buffers": 0, "direct_parameters": 0, "from": null, "name": "model", "type": "Sequential"}, {"direct_buffers": 0, "direct_parameters": 0, "from": -1, "name": "model.0", "type": "Conv"}, {"direct_buffers": 0, "direct_parameters": 1728, "from": null, "name": "model.0.conv", "type": "Conv2d"}, {"direct_buffers": 129, "direct_parameters": 128, "from": null, "name": "model.0.bn", "type": "BatchNorm2d"}, {"direct_buffers": 0, "direct_parameters": 0, "from": -1, "name": "model.1", "type": "Conv"}, {"direct_buffers": 0, "direct_parameters": 73728, "from": null, "name": "model.1.conv", "type": "Conv2d"}, {"direct_buffers": 257, "direct_parameters": 256, "from": null, "name": "model.1.bn", "type": "BatchNorm2d"}, {"direct_buffers": 0, "direct_parameters": 0, "from": -1, "name": "model.2", "type": "C3k2"}, {"direct_buffers": 0, "direct_parameters": 16384, "from": null, "name": "model.2.cv1.conv", "type": "Conv2d"}, {"direct_buffers": 257, "direct_parameters": 256, "from": null, "name": "model.2.cv1.bn", "type": "BatchNorm2d"}, {"direct_buffers": 0, "direct_parameters": 65536, "from": null, "name": "model.2.cv2.conv", "type": "Conv2d"}, {"direct_buffers": 513, "direct_parameters": 512, "from": null, "name": "model.2.cv2.bn", "type": "BatchNorm2d"}, {"direct_buffers": 0, "direct_parameters": 20
+
+[tool] list_research_images {}
+[observation] {"evidence": {"by_type": {"background_fp": 23, "class_confusion_fn": 8, "class_confusion_fp": 9, "duplicate_fp": 11, "localization_fn": 5, "localization_fp": 8, "missed_fn": 5, "tp": 64}, "cases": 133, "cases_file": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/pilot-01/lab/evidence/cases.jsonl", "evaluator": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/evaluate_candidate.py", "images": 24, "images_file": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/pilot-01/lab/evidence/images.json", "note": "Research-set evidence only; not a holdout or an official metric.", "predictions_file": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/pilot-01/lab/evidence/predictions.jsonl", "raw_predictions_file": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/pilot-01/lab/evidence/predictions_raw.jsonl", "report_conf": 0.2, "state_sha256": "5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68", "version": "W000", "weights_sha256": "8a444b11e8d46c334d95a9f4ca9c75510c3fc623cb594f354ad6b5d204ccf64c"}, "images": [{"case_count": 8, "fn": 0, "fp": 0, "ground_truth": 8, "height": 1088, "image": "20260814600073ra00000046.jpg", "predictions": 8, "tp": 8, "width": 1920}, {"case_count": 6, "fn": 0, "fp": 0, "ground_truth": 6, "height": 720, "image": "20260814601059ra00000233.jpg", "predictions": 6, "tp": 6, "width": 1280}, {"case_count": 5, "fn": 0, "fp": 0, "ground_truth": 5, "height": 720, "image": "20260814600174ra00000384.jpg", "predictions": 5, "tp": 5, "width": 1280}, {"case_count": 7, "fn": 0, "fp": 1, "ground_truth": 6, "height": 1080, "image": "20260814601946ra00000253.jpg", "predictions": 7, "tp": 6, "width": 1920}, {"case_count": 14, "fn": 5, "fp": 2, "ground_truth": 12, "height": 1080, "image": "20260814597293ra00000678.jpg", "predictions": 9, "tp": 7, "width": 1920}, {"case_count": 9, "fn": 2, 
+
+[tool] list_cases {"limit": 100, "offset": 0}
+[observation] {"cases": [{"case_id": "20260814600073ra00000046:tp:0", "confidence": 0.972399890422821, "error_type": "tp", "gt_class": 10, "image": "20260814600073ra00000046.jpg", "iou": 0.9853402972221375, "pred_class": 10}, {"case_id": "20260814600073ra00000046:tp:1", "confidence": 0.9712174534797668, "error_type": "tp", "gt_class": 10, "image": "20260814600073ra00000046.jpg", "iou": 0.976484477519989, "pred_class": 10}, {"case_id": "20260814600073ra00000046:tp:2", "confidence": 0.8975110054016113, "error_type": "tp", "gt_class": 6, "image": "20260814600073ra00000046.jpg", "iou": 0.9629123210906982, "pred_class": 6}, {"case_id": "20260814600073ra00000046:tp:3", "confidence": 0.9531335234642029, "error_type": "tp", "gt_class": 10, "image": "20260814600073ra00000046.jpg", "iou": 0.9558476805686951, "pred_class": 10}, {"case_id": "20260814600073ra00000046:tp:4", "confidence": 0.9242822527885437, "error_type": "tp", "gt_class": 10, "image": "20260814600073ra00000046.jpg", "iou": 0.940117359161377, "pred_class": 10}, {"case_id": "20260814600073ra00000046:tp:5", "confidence": 0.617826521396637, "error_type": "tp", "gt_class": 10, "image": "20260814600073ra00000046.jpg", "iou": 0.8783390522003174, "pred_class": 10}, {"case_id": "20260814600073ra00000046:tp:6", "confidence": 0.6891031861305237, "error_type": "tp", "gt_class": 10, "image": "20260814600073ra00000046.jpg", "iou": 0.8464662432670593, "pred_class": 10}, {"case_id": "20260814600073ra00000046:tp:7", "confidence": 0.7533221244812012, "error_type": "tp", "gt_class": 10, "image": "20260814600073ra00000046.jpg", "iou": 0.8027202486991882, "pred_class": 10}, {"case_id": "20260814601059ra00000233:tp:0", "confidence": 0.9492093324661255, "error_type": "tp", "gt_class": 11, "image": "20260814601059ra00000233.jpg", "iou": 0.9643667340278625, "pred_class": 11}, {"case_id": "20260814601059ra00000233:tp:1", "confidence": 0.9391528367996216, "error_type": "tp", "gt_class": 10, "image": "20260814601059ra00000233.jpg", "iou": 0.951043605804
+
+[context] full=5661B sent=7693B messages=3 | tokens=7765 cost=$0.043285 time=11155ms
+
+=== decision 2/30 (pilot-01-d0001) ===
+The 24-image research evidence contains 23 background FP, 11 duplicate FP and 9 class-confusion FP; these are diagnostic counts, not development-set metrics. Some localization errors lie just below IoU 0.5, while several class-1 objects are predicted as class 10.
+
+Hypothesis: the end-to-end head’s classification or localization branches may offer a targeted, gradient-free improvement. I’ll inspect the actual head computation, prediction schema and differences between the one-to-one and one-to-many weights before choosing an intervention. Confidence, matching rules and inference configuration will remain frozen.
+
+[tool] run_research_program (code saved) {"timeout": 90, "version": "W000"}
+[program] exit=0 timeout=False seconds=2.162 job=p-199f50b4428f2662 files=[]
+[stdout] HEAD_BRANCH_COMPARISON
+[stdout] EVIDENCE_SCHEMA
+[stdout] FILE /research/evidence/cases.jsonl
+[stdout] FIRST_RECORD {"case_id": "20260814600073ra00000046:tp:0", "confidence": 0.972399890422821, "error_type": "tp", "gt_box": [166.9996795654297, 791.00048828125, 541.9987182617188, 930.0000610351562], "gt_class": 10, "gt_index": 1, "image": "20260814600073ra00000046.jpg", "iou": 0.9853402972221375, "pred_box": [168.3157958984375, 790.8970947265625, 540.3817749023438, 929.1439208984375], "pred_class": 10, "pred_index": 0, "version": "W000"}
+[stdout] FILE /research/evidence/images.json
+[stdout] IMAGES_SCHEMA [{"case_count": 8, "fn": 0, "fp": 0, "ground_truth": 8, "height": 1088, "image": "20260814600073ra00000046.jpg", "predictions": 8, "tp": 8, "width": 1920}, {"case_count": 6, "fn": 0, "fp": 0, "ground_truth": 6, "height": 720, "image": "20260814601059ra00000233.jpg", "predictions": 6, "tp": 6, "width": 1280}, {"case_count": 5, "fn": 0, "fp": 0, "ground_truth": 5, "height": 720, "image": "20260814600174ra00000384.jpg", "predictions": 5, "tp": 5, "width": 1280}, {"case_count": 7, "fn": 0, "fp": 1, "ground_truth": 6, "height": 1080, "image": "20260814601946ra00000253.jpg", "predictions": 7, "tp": 6, "width": 1920}, {"case_count": 14, "fn": 5, "fp": 2, "ground_truth": 12, "height": 1080, "image": "20260814597293ra00000678.jpg", "predictions": 9, "tp": 7, "width": 1920}, {"case_count": 9, "fn": 2, "fp": 4, "ground_truth": 5, "height": 720, "image": "20260814600420ra00000231.jpg", "predictions": 7, "tp": 3, "width": 1280}, {"case_count": 10, "fn": 0, "fp": 7, "ground_truth": 3, "height": 1080, "image": "20260814601527ra00000156.jpg", "predictions": 10, "tp": 3, "width": 1920}, {"case_count": 7, "fn": 0, "fp": 5, "ground_truth": 2, "height": 720, "image": "20260814601822ra00000276.jpg", "predictions": 7, "tp": 2, "width": 1280}, {"case_count": 8, "fn": 5, "fp": 3, "ground_truth": 5, "height": 720, "image": "20260814599996ra00000124.jpg", "predictions": 3, "tp": 0, "width": 1280}, {"case_count": 6, "fn": 0, "fp": 2, "gro
+
+[context] full=82057B sent=84663B messages=7 | tokens=56533 cost=$0.308405 time=35517ms
+
+=== decision 3/30 (pilot-01-d0002) ===
+The observed head source confirms that frozen inference uses the one-to-one branch. The previous program printed no branch-comparison records, so it did not establish whether the branches differ. I’ll resolve the archive naming and compare the serialized branch tensors, then inspect localization residuals to choose a bounded weight intervention rather than an arbitrary edit.
+
+[tool] run_research_program (code saved) {"timeout": 90, "version": "W000"}
+[program] exit=0 timeout=False seconds=2.784 job=p-b72142c3fcd85981 files=[]
+[stdout] ARCHIVE_FIRST_KEYS ['t000000', 't000001', 't000002', 't000003', 't000004', 't000005', 't000006', 't000007', 't000008', 't000009', 't000010', 't000011']
+[stdout] ARCHIVE_HEAD_KEY_EXAMPLES []
+[stdout] WARNING ⚠️ user config directory '/tmp/ultralytics/Ultralytics' is not writable, using '/tmp/Ultralytics'. Set YOLO_CONFIG_DIR to override.
+[stdout] Creating new Ultralytics Settings v0.0.6 file ✅ 
+[stdout] View Ultralytics Settings with 'yolo settings' or at '/tmp/Ultralytics/settings.json'
+[stdout] Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+[stdout] FINAL_BRANCH_COMPARISON
+[stdout] {"name": "model.23.one2one_cv2.0.2.weight", "shape": [4, 64, 1, 1], "relative_difference": 1.167555998745471, "cosine": 0.3250628639673068}
+[stdout] {"name": "model.23.one2one_cv2.0.2.bias", "shape": [4], "relative_difference": 0.3062511322028708, "cosine": 0.9943190591386223, "one2one_bias": [1.505859375, 0.60009765625, 1.763671875, 0.6240234375], "one2many_bias": [2.150390625, 0.8515625, 2.017578125, 0.8017578125]}
+[stdout] {"name": "model.23.one2one_cv2.1.2.weight", "shape": [4, 64, 1, 1], "relative_difference": 1.179189864426331, "cosine": 0.42084897911302893}
+[stdout] {"name": "model.23.one2one_cv2.1.2.bias", "shape": [4], "relative_difference": 0.10798937102909417, "cosine": 0.9974379090265337, "one2one_bias": [2.37109375, 1.2666015625, 2.005859375, 1.2158203125], "one2many_bias": [2.1796875, 1.0830078125, 1.9716796875, 0.9384765625]}
+[stdout] {"name": "model.23.one2one_cv2.2.2.weight", "shape": [4, 64, 1, 1], "relative_difference": 1203.0274218708776, "cosine": 0.27740477620392967}
+[stdout] {"name": "model.23.one2one_cv2.2.2.bias", "shape": [4], "relative_difference": 0.8162200208680314, "cosine": 0.8363044416726756, "one2one_bias": [1.3681640625, 1.650390625, 1.2666015625, 1.7666015625], "one2many_bias": [0.47021484375, 0.15283203125, 0.474365234375, 0.175048828125]}
+[stdout] {"name": "model.23.one2one_cv3.0.2.weight", "shape": [20, 256, 1, 1], "relative_difference": 1.1539409
+
+[context] full=93431B sent=96424B messages=9 | tokens=63915 cost=$0.343795 time=27978ms
+
+=== decision 4/30 (pilot-01-d0003) ===
+Several same-class localization misses have undersized boxes, and the 64 research TPs show a small median undercoverage at each edge. This supports testing modest box expansion—not assuming it will improve development metrics.
+
+I’ll create two independent W000 candidates that scale only the finest-scale one-to-one regression bias by 1.05 and 1.10. Classification weights, architecture and inference settings remain unchanged. Next, both candidates need frozen evaluation and error comparison to check recovered FN against broken TP and new FP.
+
+[tool] propose_scaled_tensor {"factor": 1.05, "name": "model.23.one2one_cv2.0.2.bias", "parent": "W000"}
+[observation] error: {"error": {"code": "tool_failed", "message": "宿主工具执行失败；未将异常细节送入模型。"}, "ok": false}
+
+[tool] propose_scaled_tensor {"factor": 1.1, "name": "model.23.one2one_cv2.0.2.bias", "parent": "W000"}
+[observation] error: {"error": {"code": "tool_failed", "message": "宿主工具执行失败；未将异常细节送入模型。"}, "ok": false}
+
+[context] full=105530B sent=108533B messages=11 | tokens=71897 cost=$0.371965 time=26618ms
+
+=== decision 5/30 (pilot-01-d0004) ===
+Both scaling requests failed; neither produced a verified candidate or evaluation result. W000 remains active, and the box-expansion hypothesis is still untested. I’ll inspect the host’s exact tensor identifiers and version history before retrying through a reproducible replacement archive if needed.
+
+[tool] list_state {"limit": 200, "offset": 900, "role": "all"}
+[observation] {"entries": [{"dtype": "float32", "elements": 256, "inference_relevant": true, "name": "param:model.23.one2one_cv3.0.1.1.bn.bias", "shape": [256]}, {"dtype": "float32", "elements": 256, "inference_relevant": true, "name": "param:model.23.one2one_cv3.0.1.1.bn.weight", "shape": [256]}, {"dtype": "float32", "elements": 65536, "inference_relevant": true, "name": "param:model.23.one2one_cv3.0.1.1.conv.weight", "shape": [256, 256, 1, 1]}, {"dtype": "float32", "elements": 20, "inference_relevant": true, "name": "param:model.23.one2one_cv3.0.2.bias", "shape": [20]}, {"dtype": "float32", "elements": 5120, "inference_relevant": true, "name": "param:model.23.one2one_cv3.0.2.weight", "shape": [20, 256, 1, 1]}, {"dtype": "float32", "elements": 512, "inference_relevant": true, "name": "param:model.23.one2one_cv3.1.0.0.bn.bias", "shape": [512]}, {"dtype": "float32", "elements": 512, "inference_relevant": true, "name": "param:model.23.one2one_cv3.1.0.0.bn.weight", "shape": [512]}, {"dtype": "float32", "elements": 4608, "inference_relevant": true, "name": "param:model.23.one2one_cv3.1.0.0.conv.weight", "shape": [512, 1, 3, 3]}, {"dtype": "float32", "elements": 256, "inference_relevant": true, "name": "param:model.23.one2one_cv3.1.0.1.bn.bias", "shape": [256]}, {"dtype": "float32", "elements": 256, "inference_relevant": true, "name": "param:model.23.one2one_cv3.1.0.1.bn.weight", "shape": [256]}, {"dtype": "float32", "elements": 131072, "inference_relevant": true, "name": "param:model.23.one2one_cv3.1.0.1.conv.weight", "shape": [256, 512, 1, 1]}, {"dtype": "float32", "elements": 256, "inference_relevant": true, "name": "param:model.23.one2one_cv3.1.1.0.bn.bias", "shape": [256]}, {"dtype": "float32", "elements": 256, "inference_relevant": true, "name": "param:model.23.one2one_cv3.1.1.0.bn.weight", "shape": [256]}, {"dtype": "float32", "elements": 2304, "inference_relevant": true, "name": "param:model.23.one2one_cv3.1.1.0.conv.weight", "shape": [256, 1, 3, 3]}, {"dtype": "float32", "ele
+
+[tool] history {"limit": 10}
+[observation] {"active": "W000", "recent_events": [{"kind": "program", "observation": {"analysis_version": "W000", "exit_code": 0, "job_id": "p-199f50b4428f2662", "program_sha256": "b53becb8875311f657b27bfeae4a1acbfdc9b7582e40959f692c7ca5d0270e8d", "state_sha256": "5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68", "timed_out": false}, "time": 1796284295.6991084}, {"kind": "program", "observation": {"analysis_version": "W000", "exit_code": 0, "job_id": "p-b72142c3fcd85981", "program_sha256": "2f31338c5e2c132a4cb47f5ade13897c999be833b72f2c704dc021598b0f6053", "state_sha256": "5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68", "timed_out": false}, "time": 1796284332.4883602}], "versions": [{"changed": {"buffers": 534, "parameters": 558}, "id": "W000", "kind": "baseline", "metadata": {"adapter": "yolo26", "source_sha256": "7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2", "source_weights": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/checkpoint/last.pt"}, "noop": false, "parents": []}]}
+
+[context] full=106897B sent=109911B messages=14 | tokens=71749 cost=$0.362965 time=12630ms
+
+=== decision 6/30 (pilot-01-d0005) ===
+The host lists parameter identifiers with a `param:` prefix; the failed requests omitted it. History confirms no candidate was created. I’ll retry the two bounded regression-bias edits using the host’s naming convention. If creation succeeds, both need frozen development evaluation before any activation; bias scaling does not guarantee uniform box expansion or improved P/R.
+
+[tool] propose_scaled_tensor {"factor": 1.05, "name": "param:model.23.one2one_cv2.0.2.bias", "parent": "W000"}
+[observation] {"after_abs_mean": 1.1795837879180908, "before_abs_mean": 1.1234130859375, "changed_elements": 4, "factor": 1.05, "parent": "W000", "tensor": "param:model.23.one2one_cv2.0.2.bias", "version": "W001"}
+
+[tool] propose_scaled_tensor {"factor": 1.1, "name": "param:model.23.one2one_cv2.0.2.bias", "parent": "W000"}
+[observation] {"after_abs_mean": 1.235754370689392, "before_abs_mean": 1.1234130859375, "changed_elements": 4, "factor": 1.1, "parent": "W000", "tensor": "param:model.23.one2one_cv2.0.2.bias", "version": "W002"}
+
+[context] full=134840B sent=50060B messages=11 | tokens=34987 cost=$0.179215 time=10553ms
+
+=== decision 7/30 (pilot-01-d0006) ===
+W001 and W002 were created successfully, each changing four elements in the finest-scale regression bias. Neither has been evaluated, so improved localization or P/R remains unverified. I’ll evaluate both on the fixed 128-image development set against W000 (P=0.748441, R=0.839161), then inspect recovered FN, broken TP and FP changes. W000 remains active.
+
+[tool] evaluate_candidate {"limit": 128, "version": "W001"}
+[evaluate] W001 images=128 P=0.7525987525987526 R=0.8438228438228438 F1=0.7956043956043956 TP/FP/FN=362/119/67 delta={'precision': 0.004158004158004158, 'recall': 0.004662004662004615}
+
+[tool] evaluate_candidate {"limit": 128, "version": "W002"}
+[evaluate] W002 images=128 P=0.760914760914761 R=0.8531468531468531 F1=0.8043956043956044 TP/FP/FN=366/115/63 delta={'precision': 0.012474012474012475, 'recall': 0.013986013986013957}
+
+[context] full=136262B sent=39780B messages=12 | tokens=26801 cost=$0.137665 time=13471ms
+
+=== decision 8/30 (pilot-01-d0007) ===
+Both candidates improved precision and recall on the fixed 128-image development set. W002 is best so far: P=0.760915 (+0.012474), R=0.853147 (+0.013986), F1=0.804396; TP increased by 6, while FP and FN each decreased by 6. Total detections remained 481. This is consistent with improved localization, but aggregate counts do not establish the mechanism or exclude individual regressions, and full-data improvement remains untested.
+
+I’ll compare W002’s object-level errors and inspect the four original bias values. The increasing gains from factors 1.05 to 1.10 motivate testing 1.15 and 1.20, each independently from W000. These are untested candidates, not guaranteed improvements. W000 remains active pending further evaluation.
+
+[tool] compare_candidate_errors {"limit": 128, "parent": "W000", "version": "W002"}
+[delta] recovered=1 broken=0 class_fixed=0 class_broken=0 removed_fp=33 new_fp=32
+
+[tool] read_tensor {"count": 4, "name": "param:model.23.one2one_cv2.0.2.bias", "start": 0, "version": "W000"}
+[observation] {"name": "param:model.23.one2one_cv2.0.2.bias", "returned": 4, "shape": [4], "start": 0, "values": [1.505859375, 0.60009765625, 1.763671875, 0.6240234375]}
+
+[tool] propose_scaled_tensor {"factor": 1.15, "name": "param:model.23.one2one_cv2.0.2.bias", "parent": "W000"}
+[observation] {"after_abs_mean": 1.291925072669983, "before_abs_mean": 1.1234130859375, "changed_elements": 4, "factor": 1.15, "parent": "W000", "tensor": "param:model.23.one2one_cv2.0.2.bias", "version": "W003"}
+
+[tool] propose_scaled_tensor {"factor": 1.2, "name": "param:model.23.one2one_cv2.0.2.bias", "parent": "W000"}
+[observation] {"after_abs_mean": 1.3480956554412842, "before_abs_mean": 1.1234130859375, "changed_elements": 4, "factor": 1.2, "parent": "W000", "tensor": "param:model.23.one2one_cv2.0.2.bias", "version": "W004"}
+
+[context] full=139172B sent=41342B messages=12 | tokens=14931 cost=$0.09235499999999999 time=16819ms
+{
+  "session_id": "pilot-01",
+  "decisions": 8,
+  "max_decisions": 30,
+  "active": "W000",
+  "budget": {
+    "limits": {
+      "forwards": 120,
+      "evaluations": 50,
+      "candidates": 60,
+      "programs": 40
+    },
+    "used": {
+      "forwards": 0,
+      "evaluations": 4,
+      "candidates": 6,
+      "programs": 2
+    },
+    "remaining": {
+      "forwards": 120,
+      "evaluations": 46,
+      "candidates": 54,
+      "programs": 38
+    }
+  },
+  "ledger": {
+    "attempts": 32,
+    "reserved_units": 32000000,
+    "unit": "cost_microusd",
+    "max_attempts": 100,
+    "max_reserved_units": 100000000
+  },
+  "trajectory": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/pilot-01/trajectory.jsonl",
+  "elapsed_seconds": 364.692519903183
+}

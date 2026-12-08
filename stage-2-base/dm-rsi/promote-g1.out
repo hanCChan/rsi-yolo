@@ -1,0 +1,37 @@
+{
+  "promotion": {
+    "generation": 1,
+    "status": "no_candidate",
+    "promoted": null,
+    "champion": "W003",
+    "gate": null,
+    "rejected": [],
+    "unevaluated": [],
+    "candidates": []
+  },
+  "champion": {
+    "champion": "W003",
+    "history": [
+      {
+        "generation": 1,
+        "status": "no_candidate",
+        "promoted": null,
+        "best_new": null,
+        "candidates": 0,
+        "champion": "W003",
+        "created": 1796365615.4028468
+      }
+    ],
+    "metrics": {
+      "f1": 0.8087912087912088,
+      "map50": 0.7959683501492673,
+      "map50_95": 0.5413281208977685,
+      "map50_95_128": 0.5120699658072562,
+      "map50_95_128_source": "fixed_128",
+      "map50_95_source": "full_13356",
+      "precision": 0.7650727650727651,
+      "recall": 0.8578088578088578
+    },
+    "schema_version": 1
+  }
+}

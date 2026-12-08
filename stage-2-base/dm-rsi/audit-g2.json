@@ -1,0 +1,1571 @@
+{
+ "budget": {
+  "limits": {
+   "candidates": 50,
+   "decisions": 30,
+   "evaluations": 50,
+   "forwards": 150,
+   "programs": 60
+  },
+  "remaining": {
+   "candidates": 48,
+   "decisions": 7,
+   "evaluations": 47,
+   "forwards": 140,
+   "programs": 53
+  },
+  "used": {
+   "candidates": 2,
+   "decisions": 23,
+   "evaluations": 3,
+   "forwards": 10,
+   "programs": 7
+  }
+ },
+ "candidates": [
+  {
+   "duplicate_distance": null,
+   "duplicate_of": null,
+   "independent_before_actual": [],
+   "independent_verified": false,
+   "metadata": {
+    "adapter": "yolo26",
+    "job_id": "p-75551607833db4a7",
+    "operation": "research_program",
+    "program_sha256": "945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373",
+    "replacement_keys": [
+     "param:model.23.one2one_cv2.0.2.bias"
+    ]
+   },
+   "metrics": {
+    "f1": 0.7912087912087912,
+    "full_f1": 0.8023878933379062,
+    "full_images": null,
+    "full_map50": 0.8223906818648818,
+    "full_map50_95": 0.5953422365199316,
+    "full_precision": 0.7497095934308031,
+    "full_recall": 0.8630285424447826,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5953422365199316,
+    "map50_95_128": 0.5715230351468279,
+    "map50_95_128_source": "fixed_128",
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   },
+   "noop": false,
+   "parent": "W003",
+   "parent_metrics": {
+    "f1": 0.8087912087912088,
+    "map50": 0.7959683501492673,
+    "map50_95": 0.5413281208977685,
+    "map50_95_128": 0.5120699658072562,
+    "map50_95_128_source": "fixed_128",
+    "map50_95_source": "full_13356",
+    "precision": 0.7650727650727651,
+    "recall": 0.8578088578088578
+   },
+   "status": "evaluated",
+   "version": "W009",
+   "vs_w000": {
+    "f1": 0.0,
+    "map50": 0.0,
+    "map50_95": -0.00018690121175213292,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "w000_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   }
+  },
+  {
+   "duplicate_distance": 2.384185791015625e-07,
+   "duplicate_of": "W007",
+   "independent_before_actual": [],
+   "independent_verified": false,
+   "metadata": {
+    "adapter": "yolo26",
+    "job_id": "p-75551607833db4a7",
+    "operation": "research_program",
+    "program_sha256": "945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373",
+    "replacement_keys": [
+     "param:model.23.one2one_cv2.0.2.bias"
+    ]
+   },
+   "metrics": {
+    "f1": 0.8087912087912088,
+    "full_f1": 0.8075752379319214,
+    "full_images": null,
+    "full_map50": 0.8284887651835152,
+    "full_map50_95": 0.5412356541996516,
+    "full_precision": 0.7545563789305028,
+    "full_recall": 0.868607921796468,
+    "map50": 0.7959683501492673,
+    "map50_95": 0.5412356541996516,
+    "map50_95_128": 0.5120803676997421,
+    "map50_95_128_source": "fixed_128",
+    "map50_95_source": "full_13356",
+    "precision": 0.7650727650727651,
+    "recall": 0.8578088578088578
+   },
+   "noop": false,
+   "parent": "W003",
+   "parent_metrics": {
+    "f1": 0.8087912087912088,
+    "map50": 0.7959683501492673,
+    "map50_95": 0.5413281208977685,
+    "map50_95_128": 0.5120699658072562,
+    "map50_95_128_source": "fixed_128",
+    "map50_95_source": "full_13356",
+    "precision": 0.7650727650727651,
+    "recall": 0.8578088578088578
+   },
+   "status": "duplicate",
+   "version": "W008",
+   "vs_w000": {
+    "f1": 0.01758241758241763,
+    "map50": 0.025892674105917446,
+    "map50_95": -0.054293483532032116,
+    "precision": 0.016632016632016633,
+    "recall": 0.018648018648018683
+   },
+   "w000_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   }
+  },
+  {
+   "duplicate_distance": 2.384185791015625e-07,
+   "duplicate_of": "W008",
+   "independent_before_actual": [],
+   "independent_verified": false,
+   "metadata": {
+    "adapter": "yolo26",
+    "job_id": "p-83313df105aee064",
+    "operation": "research_program",
+    "program_sha256": "b41eabb16d9f902b208fdd1e965c273c9745bdfe5bf8b5cbe129930c57e17c72",
+    "replacement_keys": [
+     "param:model.23.one2one_cv2.0.2.bias"
+    ]
+   },
+   "metrics": {
+    "f1": 0.8087912087912088,
+    "map50": 0.7959683501492673,
+    "map50_95": 0.5412356541996516,
+    "map50_95_source": "full_13356",
+    "precision": 0.7650727650727651,
+    "recall": 0.8578088578088578
+   },
+   "noop": false,
+   "parent": "W000",
+   "parent_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   },
+   "status": "duplicate",
+   "version": "W007",
+   "vs_w000": {
+    "f1": 0.01758241758241763,
+    "map50": 0.025892674105917446,
+    "map50_95": -0.054293483532032116,
+    "precision": 0.016632016632016633,
+    "recall": 0.018648018648018683
+   },
+   "w000_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   }
+  },
+  {
+   "duplicate_distance": null,
+   "duplicate_of": null,
+   "independent_before_actual": [],
+   "independent_verified": false,
+   "metadata": {
+    "adapter": "yolo26",
+    "factor": 1.175,
+    "operation": "scale_tensor",
+    "tensor": "param:model.23.one2one_cv2.0.2.bias"
+   },
+   "metrics": {
+    "f1": 0.8065934065934066,
+    "map50": 0.7956643606242084,
+    "precision": 0.762993762993763,
+    "recall": 0.8554778554778555
+   },
+   "noop": false,
+   "parent": "W000",
+   "parent_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   },
+   "status": "evaluated",
+   "version": "W006",
+   "vs_w000": {
+    "f1": 0.015384615384615441,
+    "map50": 0.02558868458085861,
+    "precision": 0.014553014553014498,
+    "recall": 0.01631701631701632
+   },
+   "w000_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   }
+  },
+  {
+   "duplicate_distance": null,
+   "duplicate_of": null,
+   "independent_before_actual": [],
+   "independent_verified": false,
+   "metadata": {
+    "adapter": "yolo26",
+    "factor": 1.125,
+    "operation": "scale_tensor",
+    "tensor": "param:model.23.one2one_cv2.0.2.bias"
+   },
+   "metrics": {
+    "f1": 0.8065934065934066,
+    "map50": 0.7928984757339373,
+    "precision": 0.762993762993763,
+    "recall": 0.8554778554778555
+   },
+   "noop": false,
+   "parent": "W000",
+   "parent_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   },
+   "status": "evaluated",
+   "version": "W005",
+   "vs_w000": {
+    "f1": 0.015384615384615441,
+    "map50": 0.022822799690587536,
+    "precision": 0.014553014553014498,
+    "recall": 0.01631701631701632
+   },
+   "w000_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   }
+  },
+  {
+   "duplicate_distance": null,
+   "duplicate_of": null,
+   "independent_before_actual": [],
+   "independent_verified": false,
+   "metadata": {
+    "adapter": "yolo26",
+    "factor": 1.2,
+    "operation": "scale_tensor",
+    "tensor": "param:model.23.one2one_cv2.0.2.bias"
+   },
+   "metrics": {
+    "f1": 0.7934065934065934,
+    "map50": 0.7882438337956267,
+    "precision": 0.7505197505197505,
+    "recall": 0.8414918414918415
+   },
+   "noop": false,
+   "parent": "W000",
+   "parent_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   },
+   "status": "evaluated",
+   "version": "W004",
+   "vs_w000": {
+    "f1": 0.00219780219780219,
+    "map50": 0.01816815775227687,
+    "precision": 0.0020790020790020236,
+    "recall": 0.002331002331002363
+   },
+   "w000_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   }
+  },
+  {
+   "duplicate_distance": null,
+   "duplicate_of": null,
+   "independent_before_actual": [],
+   "independent_verified": false,
+   "metadata": {
+    "adapter": "yolo26",
+    "factor": 1.15,
+    "operation": "scale_tensor",
+    "tensor": "param:model.23.one2one_cv2.0.2.bias"
+   },
+   "metrics": {
+    "f1": 0.8087912087912088,
+    "map50": 0.7959683501492673,
+    "map50_95": 0.5413281208977685,
+    "map50_95_128": 0.5120699658072562,
+    "map50_95_128_source": "fixed_128",
+    "map50_95_source": "full_13356",
+    "precision": 0.7650727650727651,
+    "recall": 0.8578088578088578
+   },
+   "noop": false,
+   "parent": "W000",
+   "parent_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   },
+   "status": "evaluated",
+   "version": "W003",
+   "vs_w000": {
+    "f1": 0.01758241758241763,
+    "map50": 0.025892674105917446,
+    "map50_95": -0.054201016833915205,
+    "precision": 0.016632016632016633,
+    "recall": 0.018648018648018683
+   },
+   "w000_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   }
+  },
+  {
+   "duplicate_distance": null,
+   "duplicate_of": null,
+   "independent_before_actual": [],
+   "independent_verified": false,
+   "metadata": {
+    "adapter": "yolo26",
+    "factor": 1.1,
+    "operation": "scale_tensor",
+    "tensor": "param:model.23.one2one_cv2.0.2.bias"
+   },
+   "metrics": {
+    "f1": 0.8043956043956044,
+    "map50": 0.7931885069760887,
+    "precision": 0.760914760914761,
+    "recall": 0.8531468531468531
+   },
+   "noop": false,
+   "parent": "W000",
+   "parent_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   },
+   "status": "evaluated",
+   "version": "W002",
+   "vs_w000": {
+    "f1": 0.013186813186813251,
+    "map50": 0.02311283093273886,
+    "precision": 0.012474012474012475,
+    "recall": 0.013986013986013957
+   },
+   "w000_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   }
+  },
+  {
+   "duplicate_distance": null,
+   "duplicate_of": null,
+   "independent_before_actual": [],
+   "independent_verified": false,
+   "metadata": {
+    "adapter": "yolo26",
+    "factor": 1.05,
+    "operation": "scale_tensor",
+    "tensor": "param:model.23.one2one_cv2.0.2.bias"
+   },
+   "metrics": {
+    "f1": 0.7956043956043956,
+    "map50": 0.7719802620844035,
+    "precision": 0.7525987525987526,
+    "recall": 0.8438228438228438
+   },
+   "noop": false,
+   "parent": "W000",
+   "parent_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   },
+   "status": "evaluated",
+   "version": "W001",
+   "vs_w000": {
+    "f1": 0.00439560439560438,
+    "map50": 0.0019045860410537019,
+    "precision": 0.004158004158004158,
+    "recall": 0.004662004662004615
+   },
+   "w000_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   }
+  },
+  {
+   "duplicate_distance": null,
+   "duplicate_of": null,
+   "independent_before_actual": [],
+   "independent_verified": false,
+   "metadata": {
+    "adapter": "yolo26",
+    "source_sha256": "7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2",
+    "source_weights": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/checkpoint/last.pt"
+   },
+   "metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   },
+   "noop": false,
+   "parent": null,
+   "parent_metrics": {},
+   "status": "evaluated",
+   "version": "W000",
+   "vs_w000": {
+    "f1": 0.0,
+    "map50": 0.0,
+    "map50_95": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "w000_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   }
+  }
+ ],
+ "champion": {
+  "champion": "W003",
+  "history": [],
+  "metrics": {
+   "f1": 0.8087912087912088,
+   "map50": 0.7959683501492673,
+   "map50_95": 0.5413281208977685,
+   "map50_95_128": 0.5120699658072562,
+   "map50_95_128_source": "fixed_128",
+   "map50_95_source": "full_13356",
+   "precision": 0.7650727650727651,
+   "recall": 0.8578088578088578
+  },
+  "schema_version": 1
+ },
+ "data_programs": [
+  {
+   "author": "Astra-D",
+   "description": "W000 的 24 张批准研究图像上的版本化错误类型×类别×相对尺寸×来源 IoU 索引、GT 关联表、确定性错误/正确对照队列及模块观测查询入口。包含可重跑 Python 程序、来源哈希、metadata 和完整 validation。真实执行退出码为 0，但 validation_status=requires_review，发现大量 prediction reference mismatch；预测坐标格式和 pred_index 语义尚未验证，预测关联不得作为可信内部计算索引使用。GT 重建与计数检查应以 validation_v1.json 的逐项结果为准。可用于提出定位、类别混淆和重复检测的选样问题，不构成机制验证、因果对照或官方评价结果。原始 cases/predictions/GT 未修改；不得将失败版本视作已修复。",
+   "files": [
+    "case_index_v1.jsonl",
+    "case_mechanism_index_v1.py",
+    "error_control_pairs_v1.jsonl",
+    "gt_object_index_v1.jsonl",
+    "metadata_v1.json",
+    "module_queries_v1.json",
+    "strata_v1.json",
+    "validation_v1.json"
+   ],
+   "id": 1,
+   "name": "case_mechanism_index_v1.0.0_requires_review",
+   "parent_id": null,
+   "status": "requires_review",
+   "validation": "requires_review",
+   "version": null
+  }
+ ],
+ "generation": 2,
+ "handoff": {
+  "artifacts": {
+   "candidates": [
+    {
+     "parent": "W003",
+     "status": "evaluated",
+     "version": "W009"
+    },
+    {
+     "parent": "W003",
+     "status": "evaluated",
+     "version": "W008"
+    },
+    {
+     "parent": "W000",
+     "status": "evaluated",
+     "version": "W007"
+    },
+    {
+     "parent": "W000",
+     "status": "evaluated",
+     "version": "W006"
+    },
+    {
+     "parent": "W000",
+     "status": "evaluated",
+     "version": "W005"
+    },
+    {
+     "parent": "W000",
+     "status": "evaluated",
+     "version": "W004"
+    },
+    {
+     "parent": "W000",
+     "status": "evaluated",
+     "version": "W003"
+    },
+    {
+     "parent": "W000",
+     "status": "evaluated",
+     "version": "W002"
+    },
+    {
+     "parent": "W000",
+     "status": "evaluated",
+     "version": "W001"
+    },
+    {
+     "parent": null,
+     "status": "evaluated",
+     "version": "W000"
+    }
+   ],
+   "data_programs": [
+    {
+     "id": 1,
+     "name": "case_mechanism_index_v1.0.0_requires_review",
+     "status": "requires_review"
+    }
+   ],
+   "independent_predictions": [],
+   "knowledge": [
+    {
+     "author": "Astra-V",
+     "id": 1
+    }
+   ],
+   "observations": []
+  },
+  "experts": {
+   "D": {
+    "decisions": 5,
+    "errors": 1,
+    "tools": {
+     "inspect_model": 1,
+     "list_cases": 1,
+     "register_data_program": 1,
+     "run_research_program": 5
+    }
+   },
+   "E": {
+    "decisions": 12,
+    "errors": 1,
+    "tools": {
+     "compare_versions": 2,
+     "evaluate_candidate": 1,
+     "freeze_prediction": 3,
+     "history": 1,
+     "inspect_model": 4,
+     "list_cases": 3,
+     "list_data_programs": 1,
+     "list_evaluations": 4,
+     "list_knowledge": 2,
+     "prediction_status": 4,
+     "read_program_log": 4,
+     "read_tensor": 6,
+     "read_transcript": 3,
+     "run_research_program": 4,
+     "search_knowledge": 1,
+     "submit_knowledge": 1,
+     "submit_replacements": 2,
+     "trace_case": 3
+    }
+   },
+   "U": {
+    "decisions": 4,
+    "errors": 1,
+    "tools": {
+     "compare_versions": 2,
+     "history": 1,
+     "inspect_model": 2,
+     "list_cases": 4,
+     "list_claims": 1,
+     "list_data_programs": 2,
+     "list_knowledge": 1,
+     "read_tensor": 4,
+     "trace_case": 3
+    }
+   },
+   "V": {
+    "decisions": 16,
+    "errors": 0,
+    "tools": {
+     "compare_versions": 6,
+     "history": 4,
+     "inspect_model": 3,
+     "list_claims": 1,
+     "list_data_programs": 6,
+     "list_episodes": 6,
+     "list_evaluations": 11,
+     "list_knowledge": 6,
+     "prediction_status": 18,
+     "read_data_artifact": 3,
+     "read_data_program": 1,
+     "read_program_log": 4,
+     "read_tensor": 9,
+     "submit_knowledge": 14
+    }
+   }
+  },
+  "gaps": [
+   {
+    "expert": "U",
+    "gap": "submit or revise mechanism knowledge"
+   }
+  ],
+  "generation": 2,
+  "plan": {
+   "assignments": {
+    "D": "T0",
+    "E": "T0",
+    "U": "T0",
+    "V": "T0"
+   },
+   "generation": 2,
+   "mode": "shared_target",
+   "rationale": "Initial shared-target generation; later generations must use an Astra-authored plan under dm-rsi/plans/.",
+   "schema_version": 1,
+   "tracks": [
+    {
+     "control": false,
+     "data_view": null,
+     "focus": "从历史最佳 W003 继续，研究其框尺寸扩张为何提升固定阈值 P/R、同时造成 mAP50-95 退化；寻找不依赖重复输出 bias 消融的新机制或新的联合改进。 优先建立 GT 目标到内部计算位置的真实对应，再决定数据表达、机制假设或 权重编辑；允许提出暂时退化但包含有价值局部机制的候选。",
+     "id": "T0",
+     "rationale": "Generation 1 bootstrap plan from configs/dm_rsi.yaml.",
+     "target": "W003"
+    }
+   ],
+   "workers": 4
+  },
+  "requirements": {
+   "D": "register at least one data program or record why none was needed",
+   "E": "create a candidate and freeze a prediction",
+   "U": "submit or revise mechanism knowledge",
+   "V": "freeze an independent prediction or submit a refutation"
+  }
+ },
+ "independent_predictions": [],
+ "knowledge": [
+  {
+   "author": "Astra-V",
+   "conditions": {
+    "evaluation_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+    "missing_evidence": [
+     "配对内部前向验证",
+     "新增与丢失匹配的对象身份",
+     "按图像、类别和尺度分层的副作用"
+    ],
+    "scope": "已记录固定128图的整体P/R"
+   },
+   "confidence": 0.97,
+   "created": 1796303732.972128,
+   "evidence": [
+    "prediction_status W003: actual_sha256=fec50f8ec62c98cfe34fb27497a31beab6a908f7ae21fb15ac19ce63880dd99b",
+    "prediction_status W008: parent=W003; actual_sha256=7236e999c3938a84e596a5193b3992ddd9e301f29e31adbd8c2e87dd4f6502e6",
+    "prediction_status W009: parent=W003; actual_sha256=83e02cd50a9ff72a8d6358ef18020f0247c92e2c4573731fb63a357146d23573"
+   ],
+   "hash": "7b6c2468681062dd3fd1806df8413bd6699c54e90c74ec55ce5422b3a2e8d1f4",
+   "id": 1,
+   "kind": "experimental",
+   "procedure": null,
+   "statement": "parent_increment_audit_v1.0.1：固定128图记录中，W003的Precision/Recall为0.7650727651/0.8578088578。父模型为W003的W008两项相同，新增整体P/R收益为零；W009两项为0.7484407484/0.8391608392，相对父模型分别下降0.0166320166/0.0186480186。不能将相对W000的旧收益计为子候选增量。结果与尺寸保留对照的解析假设相容，但不足以证明原错误由尺寸不足造成，也不能证明对象级结果等价或各类别、尺度均无损。此前提交失败，本次为重试，不宣称已经入库。",
+   "status": "active",
+   "supersedes": null
+  }
+ ],
+ "legacy": true,
+ "observations": [],
+ "plan": {
+  "assignments": {
+   "D": "T0",
+   "E": "T0",
+   "U": "T0",
+   "V": "T0"
+  },
+  "generation": 2,
+  "mode": "shared_target",
+  "rationale": "Initial shared-target generation; later generations must use an Astra-authored plan under dm-rsi/plans/.",
+  "schema_version": 1,
+  "tracks": [
+   {
+    "control": false,
+    "data_view": null,
+    "focus": "从历史最佳 W003 继续，研究其框尺寸扩张为何提升固定阈值 P/R、同时造成 mAP50-95 退化；寻找不依赖重复输出 bias 消融的新机制或新的联合改进。 优先建立 GT 目标到内部计算位置的真实对应，再决定数据表达、机制假设或 权重编辑；允许提出暂时退化但包含有价值局部机制的候选。",
+    "id": "T0",
+    "mode": "A",
+    "rationale": "Generation 1 bootstrap plan from configs/dm_rsi.yaml.",
+    "target": "W003"
+   }
+  ],
+  "workers": 4
+ },
+ "selection": {
+  "best_new": "W003",
+  "best_new_for_diagnostics": "W003",
+  "candidates": [
+   {
+    "duplicate_distance": 2.384185791015625e-07,
+    "duplicate_of": "W007",
+    "eligible": false,
+    "global_improved": false,
+    "independent_before_actual": [],
+    "independent_verified": false,
+    "metadata": {
+     "adapter": "yolo26",
+     "job_id": "p-75551607833db4a7",
+     "operation": "research_program",
+     "program_sha256": "945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373",
+     "replacement_keys": [
+      "param:model.23.one2one_cv2.0.2.bias"
+     ]
+    },
+    "metrics": {
+     "f1": 0.8087912087912088,
+     "full_f1": 0.8075752379319214,
+     "full_images": null,
+     "full_map50": 0.8284887651835152,
+     "full_map50_95": 0.5412356541996516,
+     "full_precision": 0.7545563789305028,
+     "full_recall": 0.868607921796468,
+     "map50": 0.7959683501492673,
+     "map50_95": 0.5412356541996516,
+     "map50_95_128": 0.5120803676997421,
+     "map50_95_128_source": "fixed_128",
+     "map50_95_source": "full_13356",
+     "precision": 0.7650727650727651,
+     "recall": 0.8578088578088578
+    },
+    "noop": false,
+    "parent": "W003",
+    "parent_improved": false,
+    "parent_metrics": {
+     "f1": 0.8087912087912088,
+     "map50": 0.7959683501492673,
+     "map50_95": 0.5413281208977685,
+     "map50_95_128": 0.5120699658072562,
+     "map50_95_128_source": "fixed_128",
+     "map50_95_source": "full_13356",
+     "precision": 0.7650727650727651,
+     "recall": 0.8578088578088578
+    },
+    "rejection_reasons": [
+     "duplicate_of:W007",
+     "does_not_dominate_parent",
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "score": 0.0,
+    "status": "duplicate",
+    "version": "W008",
+    "vs_global": {
+     "f1": 0.0,
+     "map50": 0.0,
+     "map50_95": -9.246669811691088e-05,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "vs_parent": {
+     "f1": 0.0,
+     "map50": 0.0,
+     "map50_95": -9.246669811691088e-05,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "vs_w000": {
+     "f1": 0.01758241758241763,
+     "map50": 0.025892674105917446,
+     "map50_95": -0.054293483532032116,
+     "precision": 0.016632016632016633,
+     "recall": 0.018648018648018683
+    },
+    "w000_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    }
+   },
+   {
+    "duplicate_distance": 2.384185791015625e-07,
+    "duplicate_of": "W008",
+    "eligible": false,
+    "global_improved": false,
+    "independent_before_actual": [],
+    "independent_verified": false,
+    "metadata": {
+     "adapter": "yolo26",
+     "job_id": "p-83313df105aee064",
+     "operation": "research_program",
+     "program_sha256": "b41eabb16d9f902b208fdd1e965c273c9745bdfe5bf8b5cbe129930c57e17c72",
+     "replacement_keys": [
+      "param:model.23.one2one_cv2.0.2.bias"
+     ]
+    },
+    "metrics": {
+     "f1": 0.8087912087912088,
+     "map50": 0.7959683501492673,
+     "map50_95": 0.5412356541996516,
+     "map50_95_source": "full_13356",
+     "precision": 0.7650727650727651,
+     "recall": 0.8578088578088578
+    },
+    "noop": false,
+    "parent": "W000",
+    "parent_improved": true,
+    "parent_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    },
+    "rejection_reasons": [
+     "duplicate_of:W008",
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "score": 0.0,
+    "status": "duplicate",
+    "version": "W007",
+    "vs_global": {
+     "f1": 0.0,
+     "map50": 0.0,
+     "map50_95": -9.246669811691088e-05,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "vs_parent": {
+     "f1": 0.01758241758241763,
+     "map50": 0.025892674105917446,
+     "map50_95": -0.054293483532032116,
+     "precision": 0.016632016632016633,
+     "recall": 0.018648018648018683
+    },
+    "vs_w000": {
+     "f1": 0.01758241758241763,
+     "map50": 0.025892674105917446,
+     "map50_95": -0.054293483532032116,
+     "precision": 0.016632016632016633,
+     "recall": 0.018648018648018683
+    },
+    "w000_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    }
+   },
+   {
+    "duplicate_distance": null,
+    "duplicate_of": null,
+    "eligible": false,
+    "global_improved": false,
+    "independent_before_actual": [],
+    "independent_verified": false,
+    "metadata": {
+     "adapter": "yolo26",
+     "factor": 1.15,
+     "operation": "scale_tensor",
+     "tensor": "param:model.23.one2one_cv2.0.2.bias"
+    },
+    "metrics": {
+     "f1": 0.8087912087912088,
+     "map50": 0.7959683501492673,
+     "map50_95": 0.5413281208977685,
+     "map50_95_128": 0.5120699658072562,
+     "map50_95_128_source": "fixed_128",
+     "map50_95_source": "full_13356",
+     "precision": 0.7650727650727651,
+     "recall": 0.8578088578088578
+    },
+    "noop": false,
+    "parent": "W000",
+    "parent_improved": true,
+    "parent_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    },
+    "rejection_reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "score": 0.0,
+    "status": "evaluated",
+    "version": "W003",
+    "vs_global": {
+     "f1": 0.0,
+     "map50": 0.0,
+     "map50_95": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "vs_parent": {
+     "f1": 0.01758241758241763,
+     "map50": 0.025892674105917446,
+     "map50_95": -0.054201016833915205,
+     "precision": 0.016632016632016633,
+     "recall": 0.018648018648018683
+    },
+    "vs_w000": {
+     "f1": 0.01758241758241763,
+     "map50": 0.025892674105917446,
+     "map50_95": -0.054201016833915205,
+     "precision": 0.016632016632016633,
+     "recall": 0.018648018648018683
+    },
+    "w000_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    }
+   },
+   {
+    "duplicate_distance": null,
+    "duplicate_of": null,
+    "eligible": false,
+    "global_improved": false,
+    "independent_before_actual": [],
+    "independent_verified": false,
+    "metadata": {
+     "adapter": "yolo26",
+     "factor": 1.175,
+     "operation": "scale_tensor",
+     "tensor": "param:model.23.one2one_cv2.0.2.bias"
+    },
+    "metrics": {
+     "f1": 0.8065934065934066,
+     "map50": 0.7956643606242084,
+     "precision": 0.762993762993763,
+     "recall": 0.8554778554778555
+    },
+    "noop": false,
+    "parent": "W000",
+    "parent_improved": true,
+    "parent_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    },
+    "rejection_reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "score": -0.004410004410004498,
+    "status": "evaluated",
+    "version": "W006",
+    "vs_global": {
+     "f1": -0.00219780219780219,
+     "map50": -0.00030398952505883425,
+     "precision": -0.0020790020790021346,
+     "recall": -0.002331002331002363
+    },
+    "vs_parent": {
+     "f1": 0.015384615384615441,
+     "map50": 0.02558868458085861,
+     "precision": 0.014553014553014498,
+     "recall": 0.01631701631701632
+    },
+    "vs_w000": {
+     "f1": 0.015384615384615441,
+     "map50": 0.02558868458085861,
+     "precision": 0.014553014553014498,
+     "recall": 0.01631701631701632
+    },
+    "w000_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    }
+   },
+   {
+    "duplicate_distance": null,
+    "duplicate_of": null,
+    "eligible": false,
+    "global_improved": false,
+    "independent_before_actual": [],
+    "independent_verified": false,
+    "metadata": {
+     "adapter": "yolo26",
+     "factor": 1.125,
+     "operation": "scale_tensor",
+     "tensor": "param:model.23.one2one_cv2.0.2.bias"
+    },
+    "metrics": {
+     "f1": 0.8065934065934066,
+     "map50": 0.7928984757339373,
+     "precision": 0.762993762993763,
+     "recall": 0.8554778554778555
+    },
+    "noop": false,
+    "parent": "W000",
+    "parent_improved": true,
+    "parent_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    },
+    "rejection_reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "score": -0.004410004410004498,
+    "status": "evaluated",
+    "version": "W005",
+    "vs_global": {
+     "f1": -0.00219780219780219,
+     "map50": -0.0030698744153299096,
+     "precision": -0.0020790020790021346,
+     "recall": -0.002331002331002363
+    },
+    "vs_parent": {
+     "f1": 0.015384615384615441,
+     "map50": 0.022822799690587536,
+     "precision": 0.014553014553014498,
+     "recall": 0.01631701631701632
+    },
+    "vs_w000": {
+     "f1": 0.015384615384615441,
+     "map50": 0.022822799690587536,
+     "precision": 0.014553014553014498,
+     "recall": 0.01631701631701632
+    },
+    "w000_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    }
+   },
+   {
+    "duplicate_distance": null,
+    "duplicate_of": null,
+    "eligible": false,
+    "global_improved": false,
+    "independent_before_actual": [],
+    "independent_verified": false,
+    "metadata": {
+     "adapter": "yolo26",
+     "factor": 1.1,
+     "operation": "scale_tensor",
+     "tensor": "param:model.23.one2one_cv2.0.2.bias"
+    },
+    "metrics": {
+     "f1": 0.8043956043956044,
+     "map50": 0.7931885069760887,
+     "precision": 0.760914760914761,
+     "recall": 0.8531468531468531
+    },
+    "noop": false,
+    "parent": "W000",
+    "parent_improved": true,
+    "parent_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    },
+    "rejection_reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "score": -0.008820008820008884,
+    "status": "evaluated",
+    "version": "W002",
+    "vs_global": {
+     "f1": -0.00439560439560438,
+     "map50": -0.0027798431731785866,
+     "precision": -0.004158004158004158,
+     "recall": -0.004662004662004726
+    },
+    "vs_parent": {
+     "f1": 0.013186813186813251,
+     "map50": 0.02311283093273886,
+     "precision": 0.012474012474012475,
+     "recall": 0.013986013986013957
+    },
+    "vs_w000": {
+     "f1": 0.013186813186813251,
+     "map50": 0.02311283093273886,
+     "precision": 0.012474012474012475,
+     "recall": 0.013986013986013957
+    },
+    "w000_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    }
+   },
+   {
+    "duplicate_distance": null,
+    "duplicate_of": null,
+    "eligible": false,
+    "global_improved": false,
+    "independent_before_actual": [],
+    "independent_verified": false,
+    "metadata": {
+     "adapter": "yolo26",
+     "factor": 1.05,
+     "operation": "scale_tensor",
+     "tensor": "param:model.23.one2one_cv2.0.2.bias"
+    },
+    "metrics": {
+     "f1": 0.7956043956043956,
+     "map50": 0.7719802620844035,
+     "precision": 0.7525987525987526,
+     "recall": 0.8438228438228438
+    },
+    "noop": false,
+    "parent": "W000",
+    "parent_improved": true,
+    "parent_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    },
+    "rejection_reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "score": -0.026460026460026542,
+    "status": "evaluated",
+    "version": "W001",
+    "vs_global": {
+     "f1": -0.013186813186813251,
+     "map50": -0.023988088064863744,
+     "precision": -0.012474012474012475,
+     "recall": -0.013986013986014068
+    },
+    "vs_parent": {
+     "f1": 0.00439560439560438,
+     "map50": 0.0019045860410537019,
+     "precision": 0.004158004158004158,
+     "recall": 0.004662004662004615
+    },
+    "vs_w000": {
+     "f1": 0.00439560439560438,
+     "map50": 0.0019045860410537019,
+     "precision": 0.004158004158004158,
+     "recall": 0.004662004662004615
+    },
+    "w000_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    }
+   },
+   {
+    "duplicate_distance": null,
+    "duplicate_of": null,
+    "eligible": false,
+    "global_improved": false,
+    "independent_before_actual": [],
+    "independent_verified": false,
+    "metadata": {
+     "adapter": "yolo26",
+     "factor": 1.2,
+     "operation": "scale_tensor",
+     "tensor": "param:model.23.one2one_cv2.0.2.bias"
+    },
+    "metrics": {
+     "f1": 0.7934065934065934,
+     "map50": 0.7882438337956267,
+     "precision": 0.7505197505197505,
+     "recall": 0.8414918414918415
+    },
+    "noop": false,
+    "parent": "W000",
+    "parent_improved": true,
+    "parent_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    },
+    "rejection_reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "score": -0.03087003087003093,
+    "status": "evaluated",
+    "version": "W004",
+    "vs_global": {
+     "f1": -0.015384615384615441,
+     "map50": -0.007724516353640576,
+     "precision": -0.01455301455301461,
+     "recall": -0.01631701631701632
+    },
+    "vs_parent": {
+     "f1": 0.00219780219780219,
+     "map50": 0.01816815775227687,
+     "precision": 0.0020790020790020236,
+     "recall": 0.002331002331002363
+    },
+    "vs_w000": {
+     "f1": 0.00219780219780219,
+     "map50": 0.01816815775227687,
+     "precision": 0.0020790020790020236,
+     "recall": 0.002331002331002363
+    },
+    "w000_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    }
+   },
+   {
+    "duplicate_distance": null,
+    "duplicate_of": null,
+    "eligible": false,
+    "global_improved": false,
+    "independent_before_actual": [],
+    "independent_verified": false,
+    "metadata": {
+     "adapter": "yolo26",
+     "job_id": "p-75551607833db4a7",
+     "operation": "research_program",
+     "program_sha256": "945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373",
+     "replacement_keys": [
+      "param:model.23.one2one_cv2.0.2.bias"
+     ]
+    },
+    "metrics": {
+     "f1": 0.7912087912087912,
+     "full_f1": 0.8023878933379062,
+     "full_images": null,
+     "full_map50": 0.8223906818648818,
+     "full_map50_95": 0.5953422365199316,
+     "full_precision": 0.7497095934308031,
+     "full_recall": 0.8630285424447826,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5953422365199316,
+     "map50_95_128": 0.5715230351468279,
+     "map50_95_128_source": "fixed_128",
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    },
+    "noop": false,
+    "parent": "W003",
+    "parent_improved": false,
+    "parent_metrics": {
+     "f1": 0.8087912087912088,
+     "map50": 0.7959683501492673,
+     "map50_95": 0.5413281208977685,
+     "map50_95_128": 0.5120699658072562,
+     "map50_95_128_source": "fixed_128",
+     "map50_95_source": "full_13356",
+     "precision": 0.7650727650727651,
+     "recall": 0.8578088578088578
+    },
+    "rejection_reasons": [
+     "does_not_dominate_parent",
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "score": -0.035280035280035316,
+    "status": "evaluated",
+    "version": "W009",
+    "vs_global": {
+     "f1": -0.01758241758241763,
+     "map50": -0.025892674105917446,
+     "map50_95": 0.05401411562216307,
+     "precision": -0.016632016632016633,
+     "recall": -0.018648018648018683
+    },
+    "vs_parent": {
+     "f1": -0.01758241758241763,
+     "map50": -0.025892674105917446,
+     "map50_95": 0.05401411562216307,
+     "precision": -0.016632016632016633,
+     "recall": -0.018648018648018683
+    },
+    "vs_w000": {
+     "f1": 0.0,
+     "map50": 0.0,
+     "map50_95": -0.00018690121175213292,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "w000_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    }
+   },
+   {
+    "duplicate_distance": null,
+    "duplicate_of": null,
+    "eligible": false,
+    "global_improved": false,
+    "independent_before_actual": [],
+    "independent_verified": false,
+    "metadata": {
+     "adapter": "yolo26",
+     "source_sha256": "7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2",
+     "source_weights": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/checkpoint/last.pt"
+    },
+    "metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    },
+    "noop": false,
+    "parent": null,
+    "parent_improved": false,
+    "parent_metrics": {},
+    "rejection_reasons": [
+     "does_not_dominate_parent",
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "score": -0.035280035280035316,
+    "status": "evaluated",
+    "version": "W000",
+    "vs_global": {
+     "f1": -0.01758241758241763,
+     "map50": -0.025892674105917446,
+     "map50_95": 0.054201016833915205,
+     "precision": -0.016632016632016633,
+     "recall": -0.018648018648018683
+    },
+    "vs_parent": {},
+    "vs_w000": {
+     "f1": 0.0,
+     "map50": 0.0,
+     "map50_95": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "w000_metrics": {
+     "f1": 0.7912087912087912,
+     "map50": 0.7700756760433498,
+     "map50_95": 0.5955291377316837,
+     "map50_95_source": "full_13356",
+     "precision": 0.7484407484407485,
+     "recall": 0.8391608391608392
+    }
+   }
+  ],
+  "fingerprint": "{\"best_new\":\"W003\",\"global_best\":\"W003\",\"promoted\":null}",
+  "generation": 2,
+  "global_best": "W003",
+  "global_best_metrics": {
+   "f1": 0.8087912087912088,
+   "map50": 0.7959683501492673,
+   "map50_95": 0.5413281208977685,
+   "map50_95_128": 0.5120699658072562,
+   "map50_95_128_source": "fixed_128",
+   "map50_95_source": "full_13356",
+   "precision": 0.7650727650727651,
+   "recall": 0.8578088578088578
+  },
+  "note": "reconstructed for audit; no selection file was present",
+  "promoted": null,
+  "rejected": [
+   {
+    "reasons": [
+     "does_not_dominate_parent",
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "version": "W009"
+   },
+   {
+    "reasons": [
+     "duplicate_of:W007",
+     "does_not_dominate_parent",
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "version": "W008"
+   },
+   {
+    "reasons": [
+     "duplicate_of:W008",
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "version": "W007"
+   },
+   {
+    "reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "version": "W006"
+   },
+   {
+    "reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "version": "W005"
+   },
+   {
+    "reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "version": "W004"
+   },
+   {
+    "reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "version": "W003"
+   },
+   {
+    "reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "version": "W002"
+   },
+   {
+    "reasons": [
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "version": "W001"
+   },
+   {
+    "reasons": [
+     "does_not_dominate_parent",
+     "does_not_dominate_global_best",
+     "no_independent_prediction_before_actual"
+    ],
+    "version": "W000"
+   }
+  ],
+  "rule": "promotion requires Pareto improvement over the real parent and the current global best on the fixed 128-image P/R protocol, no duplicate, and an independent prediction frozen before the creator's evaluation",
+  "schema_version": 1,
+  "status": "no_improvement"
+ },
+ "trace_calls": {
+  "D": 0,
+  "E": 3,
+  "U": 3,
+  "V": 0
+ },
+ "trace_events": []
+}

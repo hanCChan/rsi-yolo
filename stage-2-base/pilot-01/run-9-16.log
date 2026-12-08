@@ -1,0 +1,228 @@
+
+=== decision 9/30 (pilot-01-d0008) ===
+W002’s comparison covers only the 24 approved research images: one FN recovered and no TP broken, but 17 matched boxes had degraded localization versus 7 improved. The reported FP turnover uses rounded box coordinates, so it should not be interpreted as 32 genuinely new false detections. These results support a localization trade-off, not uniform improvement.
+
+W003 (1.15×) and W004 (1.20×) were created successfully from W000. I’ll evaluate both on the fixed 128-image development set to determine whether further bias scaling improves both precision and recall or begins to regress. W002 remains the best evaluated candidate; W000 remains active.
+
+[tool] evaluate_candidate {"limit": 128, "version": "W003"}
+[evaluate] W003 images=128 P=0.7650727650727651 R=0.8578088578088578 F1=0.8087912087912088 TP/FP/FN=368/113/61 delta={'precision': 0.016632016632016633, 'recall': 0.018648018648018683}
+
+[tool] evaluate_candidate {"limit": 128, "version": "W004"}
+[evaluate] W004 images=128 P=0.7505197505197505 R=0.8414918414918415 F1=0.7934065934065934 TP/FP/FN=361/120/68 delta={'precision': 0.0020790020790020236, 'recall': 0.002331002331002363}
+
+[context] full=144606B sent=17740B messages=11 | tokens=14481 cost=$0.07772500000000002 time=13199ms
+
+=== decision 10/30 (pilot-01-d0009) ===
+W003 (1.15× bias) is now the best evaluated candidate: P=0.765073, R=0.857809, F1=0.808791. Relative to W000, it gains 8 TP and removes 8 FP and 8 FN—precision improves by 1.663 percentage points and recall by 1.865 points.
+
+W004 (1.20×) remains slightly above baseline but loses 7 TP relative to W003. This suggests a non-monotonic localization trade-off, not that larger scaling is consistently better. Full-data improvement remains untested.
+
+I’ll inspect W003’s object-level regressions and create two nearby candidates, 1.125× and 1.175×, independently from W000, for subsequent frozen evaluation. W000 remains active.
+
+[tool] compare_candidate_errors {"limit": 128, "parent": "W000", "version": "W003"}
+[delta] recovered=2 broken=0 class_fixed=0 class_broken=0 removed_fp=33 new_fp=31
+
+[tool] propose_scaled_tensor {"factor": 1.125, "name": "param:model.23.one2one_cv2.0.2.bias", "parent": "W000"}
+[observation] {"after_abs_mean": 1.2638397216796875, "before_abs_mean": 1.1234130859375, "changed_elements": 4, "factor": 1.125, "parent": "W000", "tensor": "param:model.23.one2one_cv2.0.2.bias", "version": "W005"}
+
+[tool] propose_scaled_tensor {"factor": 1.175, "name": "param:model.23.one2one_cv2.0.2.bias", "parent": "W000"}
+[observation] {"after_abs_mean": 1.3200104236602783, "before_abs_mean": 1.1234130859375, "changed_elements": 4, "factor": 1.175, "parent": "W000", "tensor": "param:model.23.one2one_cv2.0.2.bias", "version": "W006"}
+
+[context] full=147818B sent=18042B messages=11 | tokens=14909 cost=$0.083005 time=13878ms
+
+=== decision 11/30 (pilot-01-d0010) ===
+W003’s 24-image error comparison shows two recovered FN and no broken TP, but localization degraded for 24 matched boxes and improved for only seven. Its development-set gains therefore do not imply uniformly better localization; full-data improvement remains untested.
+
+W005 (1.125×) and W006 (1.175×) were created successfully. I’ll evaluate both on the same frozen 128-image set to test the neighborhood around W003 without changing the inference protocol. W003 remains the best evaluated candidate; W000 remains active.
+
+[tool] evaluate_candidate {"limit": 128, "version": "W005"}
+[evaluate] W005 images=128 P=0.762993762993763 R=0.8554778554778555 F1=0.8065934065934066 TP/FP/FN=367/114/62 delta={'precision': 0.014553014553014498, 'recall': 0.01631701631701632}
+
+[tool] evaluate_candidate {"limit": 128, "version": "W006"}
+[evaluate] W006 images=128 P=0.762993762993763 R=0.8554778554778555 F1=0.8065934065934066 TP/FP/FN=367/114/62 delta={'precision': 0.014553014553014498, 'recall': 0.01631701631701632}
+
+[context] full=152758B sent=23503B messages=15 | tokens=18197 cost=$0.09438500000000001 time=8906ms
+
+=== decision 12/30 (pilot-01-d0011) ===
+W005 (1.125×) and W006 (1.175×) both achieved P=0.762994, R=0.855478, with 367 TP, 114 FP and 62 FN. Each has one fewer TP than W003, which remains the best evaluated candidate at P=0.765073 and R=0.857809. These results suggest a favorable region around 1.15×, but do not establish an exact optimum or full-data improvement.
+
+Rather than continue fine-grained scalar tuning, I’ll inspect the head’s computation and the four baseline bias values. Hypothesis: uniform scaling couples distinct box-regression components; a component-specific adjustment might retain recovered detections while reducing localization regressions. The tensor’s semantics must be confirmed before designing that experiment. W000 remains active.
+
+[tool] inspect_model {}
+[observation] {"adapter": "yolo26", "architecture_sha256": "7e70a790b1ada8a5d176d7a745cb1c1adde235145b18cca729b49809892b6017", "counts": {"buffer_tensors": 534, "buffers": 70706, "parameter_tensors": 558, "parameters": 26207184}, "end2end": true, "fused": false, "head": {"class": "Detect", "max_det": 300, "module": "model.23", "nc": 20, "one2many_present": true, "one2one_present": true, "reg_max": 1, "saved_max_det": 100, "stride": [8.0, 16.0, 32.0]}, "input": {"color": "BGR ndarray -> RGB, /255", "imgsz": [608, 928], "letterbox": "auto, stride 32, pad 114"}, "module_count": 394, "modules": [{"direct_buffers": 0, "direct_parameters": 0, "from": null, "name": "<root>", "type": "DetectionModel"}, {"direct_buffers": 0, "direct_parameters": 0, "from": null, "name": "model", "type": "Sequential"}, {"direct_buffers": 0, "direct_parameters": 0, "from": -1, "name": "model.0", "type": "Conv"}, {"direct_buffers": 0, "direct_parameters": 1728, "from": null, "name": "model.0.conv", "type": "Conv2d"}, {"direct_buffers": 129, "direct_parameters": 128, "from": null, "name": "model.0.bn", "type": "BatchNorm2d"}, {"direct_buffers": 0, "direct_parameters": 0, "from": -1, "name": "model.1", "type": "Conv"}, {"direct_buffers": 0, "direct_parameters": 73728, "from": null, "name": "model.1.conv", "type": "Conv2d"}, {"direct_buffers": 257, "direct_parameters": 256, "from": null, "name": "model.1.bn", "type": "BatchNorm2d"}, {"direct_buffers": 0, "direct_parameters": 0, "from": -1, "name": "model.2", "type": "C3k2"}, {"direct_buffers": 0, "direct_parameters": 16384, "from": null, "name": "model.2.cv1.conv", "type": "Conv2d"}, {"direct_buffers": 257, "direct_parameters": 256, "from": null, "name": "model.2.cv1.bn", "type": "BatchNorm2d"}, {"direct_buffers": 0, "direct_parameters": 65536, "from": null, "name": "model.2.cv2.conv", "type": "Conv2d"}, {"direct_buffers": 513, "direct_parameters": 512, "from": null, "name": "model.2.cv2.bn", "type": "BatchNorm2d"}, {"direct_buffers": 0, "direct_parameters": 20
+
+[tool] read_tensor {"count": 4, "name": "param:model.23.one2one_cv2.0.2.bias", "start": 0, "version": "W000"}
+[observation] {"name": "param:model.23.one2one_cv2.0.2.bias", "returned": 4, "shape": [4], "start": 0, "values": [1.505859375, 0.60009765625, 1.763671875, 0.6240234375]}
+
+[context] full=155838B sent=21149B messages=13 | tokens=16895 cost=$0.09285500000000001 time=13919ms
+
+=== decision 13/30 (pilot-01-d0012) ===
+The inspected head has four regression outputs (`reg_max=1`), and the baseline biases are [1.505859, 0.600098, 1.763672, 0.624023]. They are unequal, so uniform scaling applies unequal additive changes to the four outputs. The inspection does not yet establish channel order or the decoding transformation.
+
+I’ll inspect the actual decoder source before proposing component-specific edits. This will let us distinguish width/height changes from center shifts and design an interpretable ablation. W003 remains the best evaluated candidate; W000 remains active. Full-data improvement is still untested.
+
+[tool] run_research_program (code saved) {"timeout": 60, "version": "W000"}
+[program] exit=0 timeout=False seconds=2.419 job=p-bc50ed2ed9c4a480 files=[]
+[stdout] WARNING ⚠️ user config directory '/tmp/ultralytics/Ultralytics' is not writable, using '/tmp/Ultralytics'. Set YOLO_CONFIG_DIR to override.
+[stdout] Creating new Ultralytics Settings v0.0.6 file ✅ 
+[stdout] View Ultralytics Settings with 'yolo settings' or at '/tmp/Ultralytics/settings.json'
+[stdout] Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+[stdout] HEAD_CLASS ultralytics.nn.modules.head Detect
+[stdout] 
+[stdout] SOURCE forward
+[stdout]     def forward(
+[stdout]         self, x: list[torch.Tensor]
+[stdout]     ) -> dict[str, torch.Tensor] | torch.Tensor | tuple[torch.Tensor, dict[str, torch.Tensor]]:
+[stdout]         """Concatenates and returns predicted bounding boxes and class probabilities."""
+[stdout]         preds = self.forward_head(x, **self.one2many)
+[stdout]         if self.end2end:
+[stdout]             x_detach = [xi.detach() for xi in x]
+[stdout]             one2one = self.forward_head(x_detach, **self.one2one)
+[stdout]             preds = {"one2many": preds, "one2one": one2one}
+[stdout]         if self.training:
+[stdout]             return preds
+[stdout]         y = self._inference(preds["one2one"] if self.end2end else preds)
+[stdout]         if self.end2end:
+[stdout]             y = self.postprocess(y.permute(0, 2, 1))
+[stdout]         return y if self.export else (y, preds)
+[stdout] 
+[stdout] 
+[stdout] SOURCE _inference
+[stdout]     def _inference(self, x: dict[str, torch.Tensor]) -> torch.Tensor:
+[stdout]         """Decode predicted bounding boxes and class probabilities based on multiple-level feature maps.
+[stdout] 
+[stdout]         Args:
+[stdout]             x (dict[str, torch.Tensor]): Dictionary of predictions from detection layers.
+[stdout] 
+[stdout]         Returns:
+[stdout]             (torch.Tensor): Concatenated tensor of decoded bounding boxes and class probabilities.
+[stdout]         """
+[stdout]         # Inference path
+[stdout]         dbox = self._get_decode_boxes(x)
+[stdout]         return torch.cat((dbox, x["scores"].sigmoid()), 1)
+[stdout] 
+[stdout] 
+[stdout] SOURCE decode_bboxes
+[stdout]     def decode_bboxes(self, bboxes: torch.Tensor, anchors: torch.Tensor, xywh: bool = True) -> torch.Tensor:
+[stdout]         """Decode bounding boxes from predictions."""
+[stdout]         return
+
+[context] full=206045B sent=68096B messages=13 | tokens=45683 cost=$0.247255 time=27069ms
+
+=== decision 14/30 (pilot-01-d0013) ===
+The decoder source establishes left/top/right/bottom channel order and confirms that inference uses the one-to-one branch. However, `_get_decode_boxes` was not inspected, so a transformation between regression outputs and decoded distances remains unresolved.
+
+I’ll inspect that missing path before creating edits. If it is linear, the next controlled ablation will separate horizontal from vertical expansion while preserving the box center, testing whether W003’s gains require both dimensions. W003 remains the best evaluated candidate; W000 remains active.
+
+[tool] run_research_program (code saved) {"timeout": 60, "version": "W000"}
+[program] exit=0 timeout=False seconds=2.799 job=p-134a33f415f926ac files=[]
+[stdout] WARNING ⚠️ user config directory '/tmp/ultralytics/Ultralytics' is not writable, using '/tmp/Ultralytics'. Set YOLO_CONFIG_DIR to override.
+[stdout] Creating new Ultralytics Settings v0.0.6 file ✅ 
+[stdout] View Ultralytics Settings with 'yolo settings' or at '/tmp/Ultralytics/settings.json'
+[stdout] Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+[stdout] Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+[stdout] 
+[stdout] SOURCE forward_head
+[stdout]     def forward_head(
+[stdout]         self, x: list[torch.Tensor], box_head: torch.nn.Module = None, cls_head: torch.nn.Module = None
+[stdout]     ) -> dict[str, torch.Tensor]:
+[stdout]         """Concatenates and returns predicted bounding boxes and class probabilities."""
+[stdout]         if box_head is None or cls_head is None:  # for fused inference
+[stdout]             return dict()
+[stdout]         bs = x[0].shape[0]  # batch size
+[stdout]         boxes = torch.cat([box_head[i](x[i]).view(bs, 4 * self.reg_max, -1) for i in range(self.nl)], dim=-1)
+[stdout]         scores = torch.cat([cls_head[i](x[i]).view(bs, self.nc, -1) for i in range(self.nl)], dim=-1)
+[stdout]         return dict(boxes=boxes, scores=scores, feats=x)
+[stdout] 
+[stdout] 
+[stdout] SOURCE _get_decode_boxes
+[stdout]     def _get_decode_boxes(self, x: dict[str, torch.Tensor]) -> torch.Tensor:
+[stdout]         """Get decoded boxes based on anchors and strides."""
+[stdout]         shape = x["feats"][0].shape  # BCHW
+[stdout]         if self.dynamic or self.shape != shape:
+[stdout]             self.anchors, self.strides = (a.transpose(0, 1) for a in make_anchors(x["feats"], self.stride, 0.5))
+[stdout]             self.shape = shape
+[stdout] 
+[stdout]         dbox = self.decode_bboxes(self.dfl(x["boxes"]), self.anchors.unsqueeze(0)) * self.strides
+[stdout]         return dbox
+[stdout] 
+[stdout] 
+[stdout] SOURCE postprocess
+[stdout]     def postprocess(self, preds: torch.Tensor) -> torch.Tensor:
+[stdout]         """Post-processes YOLO model predictions.
+[stdout] 
+[stdout]         Args:
+[stdout]             preds (torch.Tensor): Raw predictions with shape (batch_size, num_anchors, 4 + nc) with last dimension
+[stdout]                 for
+
+[context] full=211856B sent=68959B messages=11 | tokens=44739 cost=$0.23499499999999998 time=20306ms
+
+=== decision 15/30 (pilot-01-d0014) ===
+The missing path confirms linear decoding: `dfl` is identity, and the four outputs are L/T/R/B distances multiplied by stride. Thus W003 adds fixed margins to stride-8 boxes—not proportional box-size scaling—and also introduces a small center shift because opposite biases differ.
+
+I’ll prepare three controlled candidates from W000: horizontal-only expansion, vertical-only expansion, and both expansions, each preserving the predicted center. Their total width/height increments match W003 in the corresponding dimensions. Comparing them with W003 will test which dimension contributes to the gains and whether its center shift matters. These edits leave raw class scores unchanged; actual P/R effects still require frozen evaluation. W000 remains active.
+
+[tool] run_research_program (code saved) {"timeout": 60, "version": "W000"}
+[program] exit=0 timeout=False seconds=2.318 job=p-ec963198b993f7d0 files=[{'bytes': 1729, 'name': 'ablation_metadata.json', 'sha256': 'd4e8028b4460be8a6a64d0ef890eb1408270c0236e9ff763f81f8f655ca43dfd'}, {'bytes': 340, 'name': 'both_center_preserving.npz', 'sha256': '6a24eb1aed91aeea636d55cdc7f6c31e2135ed688686391df0735a6ae57ba37d'}, {'bytes': 340, 'name': 'horizontal_only.npz', 'sha256': '95f64fbd0fb5692a019a8b24560bce9f5fb7e130a6642060c45d680ff69c4fef'}, {'bytes': 340, 'name': 'vertical_only.npz', 'sha256': '765bbe6981e3ac7c7a251e832f284b0e8decb4c7b539aed2da7aa3f3e4810b33'}]
+[stdout] WARNING ⚠️ user config directory '/tmp/ultralytics/Ultralytics' is not writable, using '/tmp/Ultralytics'. Set YOLO_CONFIG_DIR to override.
+[stdout] Creating new Ultralytics Settings v0.0.6 file ✅ 
+[stdout] View Ultralytics Settings with 'yolo settings' or at '/tmp/Ultralytics/settings.json'
+[stdout] Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+[stdout] horizontal_only {"file": "/out/horizontal_only.npz", "values": [1.751074194908142, 0.60009765625, 2.0088868141174316, 0.6240234375], "realized_delta_ltrb": [0.2452148199081421, 0.0, 0.24521493911743164, 0.0], "width_height_delta_input_pixels": [3.92343807220459, 0.0], "center_delta_input_pixels": [4.76837158203125e-07, 0.0]}
+[stdout] vertical_only {"file": "/out/vertical_only.npz", "values": [1.505859375, 0.691906750202179, 1.763671875, 0.715832531452179], "realized_delta_ltrb": [0.0, 0.09180909395217896, 0.0, 0.09180909395217896], "width_height_delta_input_pixels": [0.0, 1.4689455032348633], "center_delta_input_pixels": [0.0, 0.0]}
+[stdout] both_center_preserving {"file": "/out/both_center_preserving.npz", "values": [1.751074194908142, 0.691906750202179, 2.0088868141174316, 0.715832531452179], "realized_delta_ltrb": [0.2452148199081421, 0.09180909395217896, 0.24521493911743164, 0.09180909395217896], "width_height_delta_input_pixels": [3.92343807220459, 1.4689455032348633], "center_delta_input_pixels": [4.76837158203125e-07, 0.0]}
+[stdout] Prepared replacement archives only; no candidate evaluation performed.
+[stdout] 
+
+[context] full=216818B sent=73923B messages=13 | tokens=48867 cost=$0.268855 time=35925ms
+
+=== decision 16/30 (pilot-01-d0015) ===
+The program successfully prepared all three replacement archives. Horizontal expansion adds approximately 3.923 input pixels to width; vertical expansion adds 1.469 pixels to height. Center shifts are negligible at the stored precision.
+
+I’ll submit these as separate candidates from W000, then evaluate each under the frozen protocol and compare with W003. This ablation tests whether horizontal expansion, vertical expansion, or their combination accounts for the observed gains, and whether removing W003’s center shift helps. No performance improvement has yet been measured for these new edits; W000 remains active.
+
+[tool] submit_replacements {"file": "horizontal_only.npz", "job_id": "p-ec963198b993f7d0", "parent": "W000"}
+[observation] error: {"error": {"code": "tool_failed", "message": "宿主工具执行失败；未将异常细节送入模型。"}, "ok": false}
+
+[tool] submit_replacements {"file": "vertical_only.npz", "job_id": "p-ec963198b993f7d0", "parent": "W000"}
+[observation] error: {"error": {"code": "tool_failed", "message": "宿主工具执行失败；未将异常细节送入模型。"}, "ok": false}
+
+[tool] submit_replacements {"file": "both_center_preserving.npz", "job_id": "p-ec963198b993f7d0", "parent": "W000"}
+[observation] error: {"error": {"code": "tool_failed", "message": "宿主工具执行失败；未将异常细节送入模型。"}, "ok": false}
+
+[context] full=222483B sent=76636B messages=12 | tokens=48767 cost=$0.250375 time=13763ms
+{
+  "session_id": "pilot-01",
+  "decisions": 16,
+  "max_decisions": 30,
+  "active": "W000",
+  "budget": {
+    "limits": {
+      "forwards": 120,
+      "evaluations": 50,
+      "candidates": 60,
+      "programs": 40
+    },
+    "used": {
+      "forwards": 0,
+      "evaluations": 10,
+      "candidates": 11,
+      "programs": 5
+    },
+    "remaining": {
+      "forwards": 120,
+      "evaluations": 40,
+      "candidates": 49,
+      "programs": 35
+    }
+  },
+  "ledger": {
+    "attempts": 40,
+    "reserved_units": 40000000,
+    "unit": "cost_microusd",
+    "max_attempts": 100,
+    "max_reserved_units": 100000000
+  },
+  "trajectory": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/pilot-01/trajectory.jsonl",
+  "elapsed_seconds": 463.6199240684509
+}

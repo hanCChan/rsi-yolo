@@ -1,0 +1,436 @@
+{
+ "created_at": 1796450544.0498865,
+ "entries": [
+  {
+   "action": [
+    "Read the exact parent architecture with tensor_info before changing anything.",
+    "If and only if the parent target shape ends in [1, 1] and the archive stored [out, in], declare layout_conversions=[{tensor, mode='restore_1x1'}].",
+    "Run validate_replacement_archive first; submit only after it reports valid.",
+    "Freeze a prediction before evaluation and compare on the same manifest."
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "A tensor that is not a 1x1 convolution cannot use restore_1x1.",
+    "A dtype mismatch is not repaired by a layout conversion."
+   ],
+   "evidence": [
+    "knowledge:42"
+   ],
+   "id": "PB-001",
+   "predicts": [
+    {
+     "direction": "fails",
+     "note": "The host returns replacement_shape; no candidate is committed.",
+     "quantity": "submit_without_conversion"
+    },
+    {
+     "direction": "succeeds",
+     "note": "Provided dtype matches and the parent shape ends [1, 1].",
+     "quantity": "submit_with_restore_1x1"
+    }
+   ],
+   "title": "1x1 convolution archive layout gate",
+   "trigger": {
+    "signal": "replacement_shape on a 1x1 convolution tensor",
+    "task_kind": "pipeline",
+    "tensor_pattern": "model.23.one2one_cv3.1.2.weight"
+   }
+  },
+  {
+   "action": [
+    "Read the baseline field that was registered when the prediction was frozen.",
+    "Score direction hits against that baseline, not against a convenient parent.",
+    "Report the parent-relative delta separately; it is a different question.",
+    "Never rewrite the registered baseline after the actual result is known."
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "A prediction explicitly registered against the construction parent."
+   ],
+   "evidence": [
+    "knowledge:49",
+    "knowledge:43",
+    "knowledge:31"
+   ],
+   "id": "PB-002",
+   "predicts": [
+    {
+     "direction": "up",
+     "note": "W008/W009 had 2/2 direction hits against their registered W000 baseline.",
+     "quantity": "registered_baseline_direction_hits"
+    },
+    {
+     "direction": "down",
+     "note": "The same predictions had 0/2 hits against construction parent W003.",
+     "quantity": "parent_comparison_direction_hits"
+    }
+   ],
+   "title": "Score predictions against their registered baseline",
+   "trigger": {
+    "signal": "a frozen prediction is compared after seeing actual metrics",
+    "task_kind": "decision"
+   }
+  },
+  {
+   "action": [
+    "Bind every metric to its image manifest, evaluation protocol and metric definition.",
+    "If any of those differ, mark the difference not comparable and do not report a delta.",
+    "Recompute the baseline on the candidate's manifest when a same-protocol delta is needed."
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "Both values come from the same frozen manifest and protocol."
+   ],
+   "evidence": [
+    "knowledge:48",
+    "knowledge:44",
+    "knowledge:4"
+   ],
+   "id": "PB-003",
+   "predicts": [
+    {
+     "direction": "not_comparable",
+     "note": "W003 local_baseline.map50_95 was full_13356 while the candidate value was fixed-128; the subtraction has no evidential value.",
+     "quantity": "cross_set_map50_95_delta"
+    }
+   ],
+   "title": "Never subtract metrics from different evaluation sets",
+   "trigger": {
+    "signal": "a candidate metric and a stored baseline come from different manifests",
+    "task_kind": "decision"
+   }
+  },
+  {
+   "action": [
+    "Enumerate the source label taxonomy instead of assuming one generic fn label.",
+    "Map every source label explicitly and reject unknown labels.",
+    "Check source case-id coverage, not only the total count."
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "A source whose entire FN taxonomy is the single label 'fn'."
+   ],
+   "evidence": [
+    "knowledge:26"
+   ],
+   "id": "PB-004",
+   "predicts": [
+    {
+     "direction": "fails",
+     "note": "On W003 24 images the source had missed_fn=5, class_confusion_fn=9 and localization_fn=2 while an error_type=='fn' queue returned zero.",
+     "quantity": "fn_queue_complete"
+    }
+   ],
+   "title": "An empty error queue does not prove error-free coverage",
+   "trigger": {
+    "signal": "a queue filters error_type == 'fn' and returns zero",
+    "task_kind": "decision"
+   }
+  },
+  {
+   "action": [
+    "Verify class, IoU, gt_index and the exact stored prediction row.",
+    "Treat anchor identity and box identity as candidate sources, not proof of matching.",
+    "Do not transfer TP/FP labels between rows on anchor equality alone."
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "Same class, same gt_index and verified IoU above threshold."
+   ],
+   "evidence": [
+    "knowledge:30",
+    "knowledge:17",
+    "knowledge:32"
+   ],
+   "id": "PB-005",
+   "predicts": [
+    {
+     "direction": "fails",
+     "note": "W003 duplicate_fp class 11 and TP class 16 shared anchor 9142 and the same box but were different matched objects.",
+     "quantity": "anchor_identity_is_match_identity"
+    }
+   ],
+   "title": "Shared anchor or box is not matched-object identity",
+   "trigger": {
+    "signal": "a duplicate FP and a TP share an anchor or a stored box",
+    "task_kind": "decision"
+   }
+  },
+  {
+   "action": [
+    "Verify source hashes and W003 state identity.",
+    "Normalize each stored direction by its target feature response.",
+    "Separate protected TP, target-position TP and unprotected non-target TP before comparing responses.",
+    "Distinguish row11 response from the detection's own-class response.",
+    "Report neighbour and other-image response distributions without labelling dense positions as GT objects."
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "Unprotected correctly labelled TP observations would permit an empirical response comparison; none exists in this diagnostic.",
+    "An upstream or cross-row edit invalidates the claim that other classes' own logits remain unchanged.",
+    "Finite protected-logit constraints do not ensure final TP retention when ranking, truncation or matching changes.",
+    "Reduced average response cost need not suppress every FP, prevent positive spillover, or improve P/R."
+   ],
+   "evidence": [
+    "knowledge:37"
+   ],
+   "id": "PB-AUTO-037",
+   "predicts": [
+    {
+     "direction": "unknown",
+     "note": "All non-target TP positions are protected; no independent TP group.",
+     "quantity": "independent_TP_FP_response_overlap_from_current_controls"
+    },
+    {
+     "direction": "unchanged",
+     "note": "Conditional mathematical relation, not observed edited inference.",
+     "quantity": "other_class_own_logit_under_isolated_row11_fixed_input_edit"
+    },
+    {
+     "direction": "unknown",
+     "note": "No candidate or edited inference exists from this diagnostic.",
+     "quantity": "precision_and_recall_after_real_edit"
+    }
+   ],
+   "title": "classification_unit_response_constraint_reuse_audit_v1.0.0",
+   "trigger": {
+    "configuration": "float/eval/fused, max_det=300, agnostic_nms=False; not proof of frozen evaluator protocol",
+    "independent_panel": false,
+    "isolated_linear_relation": "Only row11 changes, bias and other rows unchanged, input features fixed",
+    "normalization": "target row11 response −1; not a selected edit amplitude",
+    "parent": "W003",
+    "representation": "program 6 stored level1 classification inputs",
+    "state_sha256": "96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7"
+   }
+  },
+  {
+   "action": [
+    "先核验存储预测、同次模型输出与唯一raw anchor身份及解码。",
+    "分别统计全部raw、研究分数线以上raw和类别16选出行的GT2 IoU。",
+    "按实际level统计高IoU候选类别响应；只在同模块内比较特征。",
+    "解析保持尺寸的中心修正及保持中心的尺寸修正，不称为真实干预。"
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "不同采集曾出现分数身份门控失败；本图通过不能继承其身份或解除类别8 pred_index4隔离。",
+    "若改动上游共享特征或回归末层权重，不能使用单位置、分类logit不变的预测。",
+    "正式max_det或其他选择协议可能不同；当前top-k反例不证明正式评价行为。",
+    "仅修正尺寸对GT2的9035降低解析IoU，但对不同GT1的4714提高解析IoU，不能推广统一几何修正。"
+   ],
+   "evidence": [
+    "knowledge:41"
+   ],
+   "id": "PB-AUTO-041",
+   "predicts": [
+    {
+     "direction": "fails",
+     "note": "仅针对已经核验的本次max_det300采集；anchor4616存在于类别16选出行，不推广至正式协议或其他采集。",
+     "quantity": "GT2_best_raw_box_excluded_by_current_topk_explanation"
+    },
+    {
+     "direction": "unchanged",
+     "note": "数学条件：固定anchor和stride，对ltrb施加[-dx,-dy,+dx,+dy]，则l+r与t+b不变；真实探针尚未执行。",
+     "quantity": "decoded_width_height_under_isolated_center_translation"
+    },
+    {
+     "direction": "unchanged",
+     "note": "只有修改发生在分类/回归分支分离之后、且不影响分类路径时成立；最终选出行、匹配与P/R仍未知。",
+     "quantity": "raw_classification_logits_under_post_branch_regression_output_only_edit"
+    }
+   ],
+   "title": "t0_geometry_score_selection_separation_v1.1.0",
+   "trigger": {
+    "modules": [
+     "model.23",
+     "model.23.one2one_cv2.0.2",
+     "model.23.one2one_cv2.1.2"
+    ],
+    "scope": "program10单张复用研究图像20260814601946ra00000979.jpg、GT2来源关联及同次采集；float/eval/fused、max_det300；研究分数线0.2不是正式协议。ratio=928/1920、padding_xy=[0,11]仅有数值一致性支持。中心平移预测仅适用于分支分离后单位置回归输出编辑，不适用于上游特征或全层权重编辑。",
+    "versions": [
+     "W003"
+    ]
+   }
+  },
+  {
+   "action": [
+    "先明确candidate_delta父版本为W003，与原预测参照分别保存。",
+    "原样保留来源计数，不将条目自动等同对象。",
+    "补读比较规则，再按图像、GT及唯一候选身份对齐removed/new。",
+    "分开检查分数、几何、选出行和最终匹配。",
+    "复现构造需取得宿主保存入口；未提供的entrypoint保持未知。"
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "W008 P/R不变而诊断条目更替：指标相同不保证诊断记录相同。",
+    "同一框的坐标改变可能产生removed/new，不能自动视为两个独立对象。",
+    "W009相对W000 P/R相同不否认相对W003丢失收益。"
+   ],
+   "evidence": [
+    "knowledge:45"
+   ],
+   "id": "PB-AUTO-045",
+   "predicts": [
+    {
+     "direction": "invalid",
+     "note": "比率不足以确定身份，W008提供局部诊断反例。",
+     "quantity": "identical_error_identity_inferred_from_equal_precision_recall"
+    },
+    {
+     "direction": "unknown",
+     "note": "不足以判断；比较键与跨版本身份未核验。",
+     "quantity": "distinct_new_error_objects_from_W008_new_fp_count"
+    }
+   ],
+   "title": "equal_workpoint_metrics_with_diagnostic_record_turnover_v1.0.0",
+   "trigger": {
+    "evaluation_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+    "missing_evidence": [
+     "candidate_delta身份键、容差及比较规则",
+     "删除与新增FP的逐项候选及GT对应",
+     "同配置编辑后配对前向",
+     "完整同协议TP/FP/FN绝对计数"
+    ],
+    "parameter": "param:model.23.one2one_cv2.0.2.bias",
+    "parent": "W003",
+    "scope": "历史candidate_delta及指标；条目数量保留来源语义，不提升为独立对象计数。",
+    "versions": [
+     "W008",
+     "W009"
+    ]
+   }
+  },
+  {
+   "action": [
+    "使用宿主归档解码器读取精确逻辑tensor键。",
+    "核验dtype和精确布局后，仅恢复末尾1×1维度。",
+    "分别在真实父状态与候选状态上比较逐行及逐元素差异。",
+    "保存作业、程序和报告哈希；将状态核验与前向验证分开报告。"
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "非1×1布局或dtype不一致不能用此reshape核验。",
+    "不同归档或不同状态不受上述逐元素结果支持。",
+    "即使其他类别logit不变，排名、截断和匹配仍可能改变最终检测。"
+   ],
+   "evidence": [
+    "knowledge:46"
+   ],
+   "id": "PB-AUTO-046",
+   "predicts": [
+    {
+     "direction": "unchanged",
+     "note": "在上述精确状态与归档上重新执行逐元素比较，差异应为0。",
+     "quantity": "restored_archive_vs_W010_target_tensor",
+     "tolerance": 0
+    },
+    {
+     "direction": "unchanged",
+     "note": "仅适用于目标tensor的其余19行，不外推到其他tensor。",
+     "quantity": "archive_vs_W003_non_row11_weights",
+     "tolerance": 0
+    },
+    {
+     "direction": "unknown",
+     "note": "状态核验不能替代实际前向或独立样本验证。",
+     "quantity": "actual_edited_forward_response_and_independent_selectivity"
+    }
+   ],
+   "title": "t1_row11_archive_state_equivalence_v1.0.0",
+   "trigger": {
+    "archive_sha256": "50632a7308eff2944c17b777837e55f538c3bc367a7bda82f01377f425ad939a",
+    "candidate": "W010",
+    "candidate_state_sha256": "9d3f3e5f913290b2f5961984a201015f82d7f24057b5b715307b265f9aa8597f",
+    "layout": "float32 [20,256]恢复为[20,256,1,1]",
+    "parent": "W003",
+    "parent_state_sha256": "96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7",
+    "scope": "固定上述归档及精确状态的可复现只读核验",
+    "tensor": "param:model.23.one2one_cv3.1.2.weight"
+   }
+  },
+  {
+   "action": [
+    "复用program14源码和报告，避免重复目录扫描；它们不是前向执行入口。",
+    "请求program10原采集代码或等价的宿主授权入口，以及输入哈希、预处理、融合、dtype和筛选配置。",
+    "恢复入口后先核验精确状态与固定候选身份；任何失败引用继续隔离，不调整容差后宣称通过。",
+    "重要干预揭示结果前另行固定预测；候选评价仍须freeze_prediction，不能用当前知识登记替代。"
+   ],
+   "confidence": 0.99,
+   "counterexamples": [
+    "协作者或其他授权接口提供原执行代码及完整契约，并通过状态、输入、坐标和逐候选核验后，可以解除相应阻塞。",
+    "已有program10存储数组支持的局部数值关系不因新前向契约尚未恢复而自动失效。",
+    "相同anchor编号不证明同一类别输出或同一匹配对象；近似置信度不能替代既定容差核验。",
+    "API源码中没有加载流程不证明环境中不存在其他合法加载入口。"
+   ],
+   "evidence": [
+    "knowledge:47"
+   ],
+   "id": "PB-AUTO-047",
+   "predicts": [
+    {
+     "direction": "invalid",
+     "note": "四条已报告分数比较均失败；不得从历史预测行继承对象标签。",
+     "quantity": "historical_GT_or_TP_FP_label_transfer_to_observation4_capture",
+     "tolerance": 1e-05
+    },
+    {
+     "direction": "unknown",
+     "note": "没有本轮正式评价结果；预注册记录不是执行结果。",
+     "quantity": "official_precision_and_recall_effect_of_pending_classification_or_center_probe"
+    }
+   ],
+   "title": "t0_execution_contract_recovery_blocker_v1.0.0",
+   "trigger": {
+    "classification_capture_image": "20260814601946ra00000979.jpg",
+    "confidence_tolerance": 1e-05,
+    "program14_internal_validation": "requires_review",
+    "program14_status": "unverified",
+    "read_job_failure_samples": [],
+    "scope": "本次只读挂载与已返回协作记录；不推断其他接口或历史代码不存在",
+    "target": "W003",
+    "unresolved_gates": [
+     "原执行入口与完整状态加载",
+     "输入预处理及坐标映射等价性",
+     "固定image/level/cell/anchor/class身份",
+     "研究筛选配置与正式评价协议的关系"
+    ]
+   }
+  },
+  {
+   "action": [
+    "Count direction hits against the originally registered baseline.",
+    "Report parent-relative hits separately and never merge the two denominators."
+   ],
+   "confidence": 0.95,
+   "counterexamples": [
+    "A prediction that explicitly names the parent as its baseline."
+   ],
+   "evidence": [
+    "episode:E-g4-W008",
+    "episode:E-g4-W009",
+    "episode:E-g4-W010",
+    "episode:E-g1-W008",
+    "episode:E-g1-W009"
+   ],
+   "id": "PB-CAL-001",
+   "predicts": [
+    {
+     "direction": "down",
+     "note": "Across 5 episodes the parent-relative record was 1/10 hits; this is calibration, not a universal law.",
+     "quantity": "parent_relative_direction_hits"
+    }
+   ],
+   "title": "Empirical calibration of parent-relative predictions",
+   "trigger": {
+    "signal": "episode records contain parent-relative prediction comparisons",
+    "task_kind": "decision"
+   }
+  }
+ ],
+ "hash": "a21e46b9aff926b1d88ba6e6341f2460b735ea8966a2e3be51d61bfc7d4fc60b",
+ "schema_version": 1,
+ "source": {
+  "active_entries": 42,
+  "knowledge_max_id": 49,
+  "knowledge_path": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/dm-rsi/state/knowledge.sqlite3"
+ }
+}

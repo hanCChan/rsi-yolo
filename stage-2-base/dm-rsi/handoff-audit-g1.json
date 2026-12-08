@@ -1,0 +1,118 @@
+{
+ "artifacts": {
+  "candidates": [],
+  "data_programs": [
+   {
+    "id": 2,
+    "name": "case_mechanism_index_v2.0.0",
+    "status": "unverified"
+   }
+  ],
+  "independent_predictions": [],
+  "knowledge": [],
+  "observations": []
+ },
+ "experts": {
+  "D": {
+   "decisions": 12,
+   "errors": 0,
+   "tools": {
+    "list_cases": 1,
+    "list_research_actions": 1,
+    "read_case": 3,
+    "read_data_artifact": 8,
+    "read_data_program": 1,
+    "read_program_log": 1,
+    "register_data_program": 1,
+    "run_research_program": 3,
+    "search_knowledge": 2,
+    "submit_knowledge": 2
+   }
+  },
+  "E": {
+   "decisions": 12,
+   "errors": 0,
+   "tools": {
+    "claim_research": 1,
+    "forward_capture": 2,
+    "inspect_model": 2,
+    "list_cases": 3,
+    "list_research_actions": 1,
+    "list_state": 2,
+    "read_case": 1,
+    "read_transcript": 1,
+    "run_research_program": 8,
+    "search_knowledge": 1,
+    "trace_case": 5
+   }
+  },
+  "U": {
+   "decisions": 12,
+   "errors": 0,
+   "tools": {
+    "inspect_model": 3,
+    "list_cases": 5,
+    "read_case": 5,
+    "run_research_program": 4,
+    "search_knowledge": 2,
+    "submit_knowledge": 3,
+    "trace_case": 9
+   }
+  },
+  "V": {
+   "decisions": 12,
+   "errors": 0,
+   "tools": {
+    "compare_candidate_errors": 2,
+    "inspect_model": 1,
+    "list_cases": 4,
+    "list_data_programs": 2,
+    "list_episodes": 2,
+    "list_evaluations": 3,
+    "list_knowledge": 3,
+    "prediction_status": 4,
+    "read_case": 10,
+    "read_data_artifact": 5,
+    "submit_knowledge": 13,
+    "trace_case": 8
+   }
+  }
+ },
+ "gaps": [
+  {
+   "expert": "E",
+   "gap": "create a candidate and freeze a prediction"
+  }
+ ],
+ "generation": 1,
+ "plan": {
+  "assignments": {
+   "D": "T0",
+   "E": "T0",
+   "U": "T0",
+   "V": "T0"
+  },
+  "generation": 1,
+  "mode": "shared_target",
+  "rationale": "Initial shared-target generation; later generations must use an Astra-authored plan under dm-rsi/plans/.",
+  "schema_version": 1,
+  "tracks": [
+   {
+    "control": false,
+    "data_view": null,
+    "focus": "从历史改进模型 W003 开始，继承此前真实有效的计算修改及成功、失败经验。 自主研究当前模型尚未解决的任务错误，利用 GT、真实参数、中间计算和实验反馈， 探索新的内部计算机制、数据表达方式以及权重或结构改进方法。 此前关于回归 Bias、边界扩张及其副作用的研究已经形成历史证据，可根据需要读取， 但不要默认将其作为本代主要研究问题。 鼓励研究尚未充分理解的网络内部计算和多层参数关系，不预设具体研究层、数学算法 或编辑粒度。在寻找 P/R 联合提升的同时，从真实成功和失败实验中学习计算规律， 使这些知识和研究程序能够帮助下一代 Astra 更准确地理解和改进神经网络。",
+    "id": "T0",
+    "mode": "A",
+    "rationale": "Generation 1 bootstrap plan from configs/dm_rsi.yaml.",
+    "target": "W003"
+   }
+  ],
+  "workers": 4
+ },
+ "requirements": {
+  "D": "register at least one data program or record why none was needed",
+  "E": "create a candidate and freeze a prediction",
+  "U": "submit or revise mechanism knowledge",
+  "V": "freeze an independent prediction or submit a refutation"
+ }
+}

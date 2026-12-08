@@ -1,0 +1,48 @@
+{
+ "best_new": null,
+ "best_new_for_diagnostics": null,
+ "candidates": [],
+ "fingerprint": "{\"best_new\":null,\"global_best\":\"W003\",\"promoted\":null}",
+ "generation": 1,
+ "global_best": "W003",
+ "global_best_metrics": {
+  "f1": 0.8087912087912088,
+  "map50": 0.7959683501492673,
+  "map50_95": 0.5413281208977685,
+  "map50_95_128": 0.5120699658072562,
+  "map50_95_128_source": "fixed_128",
+  "map50_95_source": "full_13356",
+  "precision": 0.7650727650727651,
+  "recall": 0.8578088578088578
+ },
+ "plan": {
+  "assignments": {
+   "D": "T0",
+   "E": "T0",
+   "U": "T0",
+   "V": "T0"
+  },
+  "generation": 1,
+  "mode": "shared_target",
+  "rationale": "Initial shared-target generation; later generations must use an Astra-authored plan under dm-rsi/plans/.",
+  "schema_version": 1,
+  "tracks": [
+   {
+    "control": false,
+    "data_view": null,
+    "focus": "从历史改进模型 W003 开始，继承此前真实有效的计算修改及成功、失败经验。 自主研究当前模型尚未解决的任务错误，利用 GT、真实参数、中间计算和实验反馈， 探索新的内部计算机制、数据表达方式以及权重或结构改进方法。 此前关于回归 Bias、边界扩张及其副作用的研究已经形成历史证据，可根据需要读取， 但不要默认将其作为本代主要研究问题。 鼓励研究尚未充分理解的网络内部计算和多层参数关系，不预设具体研究层、数学算法 或编辑粒度。在寻找 P/R 联合提升的同时，从真实成功和失败实验中学习计算规律， 使这些知识和研究程序能够帮助下一代 Astra 更准确地理解和改进神经网络。",
+    "id": "T0",
+    "mode": "A",
+    "rationale": "Generation 1 bootstrap plan from configs/dm_rsi.yaml.",
+    "target": "W003"
+   }
+  ],
+  "workers": 4
+ },
+ "promoted": null,
+ "rejected": [],
+ "rule": "promotion requires Pareto improvement over the real parent and the current global best on the fixed 128-image P/R protocol, no duplicate, and an independent prediction frozen before the creator's evaluation",
+ "schema_version": 1,
+ "status": "no_candidate",
+ "unevaluated": []
+}

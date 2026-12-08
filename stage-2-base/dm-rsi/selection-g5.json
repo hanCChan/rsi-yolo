@@ -1,0 +1,63 @@
+{
+ "best_new": null,
+ "best_new_for_diagnostics": null,
+ "candidates": [],
+ "fingerprint": "{\"best_new\":null,\"global_best\":\"W003\",\"promoted\":null}",
+ "generation": 5,
+ "global_best": "W003",
+ "global_best_metrics": {
+  "f1": 0.8087912087912088,
+  "map50": 0.7959683501492673,
+  "map50_95": 0.5413281208977685,
+  "map50_95_128": 0.5120699658072562,
+  "map50_95_128_source": "fixed_128",
+  "map50_95_source": "full_13356",
+  "precision": 0.7650727650727651,
+  "recall": 0.8578088578088578
+ },
+ "input_fingerprint": "43f74aa26bb1655d66efbcf5449e8403fa1b97281b4ca9f68224e4f80c3ded9c",
+ "plan": {
+  "assignments": {
+   "D": "T0",
+   "E": "T1",
+   "U": "T0",
+   "V": "T1"
+  },
+  "created": 1796444045.9622505,
+  "generation": 5,
+  "mode": "pairs",
+  "rationale": "generation5不再四人重复审计同一历史结果，而以两条可证伪研究线形成协作闭环：T0研究跨尺度内部表示、回归几何和高质量候选响应，正面处理高IoU端未解决的问题；T1检验分类编辑真实作用链、独立选择性及评价可见性，不能替代T0对定位质量的研究。两线共享版本化身份契约、失败引用隔离和对象级证据，但独立验证样本不得参与编辑构造。当前Data views为空，各track使用data_view=null；需要分组视图时先propose_data_view并等待真实登记。评价采用分层且有条件的路径：E0为已有授权研究样本上的计算核验；E1为预先固定、能区分机制解释的授权对照队列，独立性逐项标注；E2保留冻结128图P/R回归和晋升协议；E3先核查存在性、manifest、访问权限与可执行接口，缺失则请求宿主建立预冻结面板，覆盖类别、小目标、尺度及低频错误而非只看置信度尾部；E4仅在授权和预算允许时全量确认，不能以开发面板收益替代正式晋升。禁止读取reserved集合来构造编辑或选样。每个新候选及重要机制干预在揭示结果前固定参照、P/R方向、内部变化、对象行为、副作用、置信度和未知项；候选评价及错误比较前freeze_prediction，另由非创建者提交独立事前预测，评价后读取prediction_status并按真实父模型和同协议champion分别比较。历史W008/W009/W010不补写事前预测，不将重新包装Episode算作本代实验。所有程序及候选保存版本、入口、作业id和sha256；工具状态unverified、局部自检passed和正式评价分开报告。若授权样本、评价规则或E3不可得，停止相关泛化声明但继续已授权的局部计算实验，不以新增数据队列或工具数量宣称研究能力提升。允许本代无晋升，要求产出可执行诊断/修改程序、预测误差分析和带适用条件及反例的机制知识；晋升仍完全由宿主冻结规则决定。",
+  "schema_version": 1,
+  "tracks": [
+   {
+    "control": false,
+    "data_view": null,
+    "focus": "检验同一 GT 的高质量低分候选与低质量高分候选，是否具有可由内部计算干预改变的跨尺度分类—定位响应关系。以知识41和program10/11中GT2的level0高IoU低类别16响应、level1候选几何不足为起点，复用program4覆盖完整的FN、单检、重复及不同GT邻近队列，但不把该单图当作总体规律。先核验状态、预处理、坐标、固定level/anchor/class身份及正式筛选规则；随后沿实际计算图比较共享neck/backbone表示、分类和回归分支输入输出，定位高IoU候选响应在哪里发生变化。根据实测关系选择局部特征反事实或解析参数编辑，区分边界误差、分类响应不足与最终选择效应；检验能否改善高IoU几何或高质量候选的保留，同时避免破坏邻近真实对象及W003已有P/R收益。不预设责任层，不重复回归bias倍率扫描。",
+    "id": "T0",
+    "mode": "A",
+    "rationale": "W003是当前已评测champion，P/R为0.7650727651/0.8578088578；其高IoU端问题尚未解决。登记mAP50–95为0.5413281209，W000为0.5955291377，表面差约−0.0542；先核验W000指标集合和协议来源，再解释同协议差距，不能用W003全量值减固定128图候选值。知识41提供高几何质量与低分类响应并存的局部观察，不证明上游或末层根因；知识40表明中心/尺寸偏差可由同一边界误差耦合产生。D与U共同完成机制发现、反事实预测与真实干预核验，允许跨层修改但须遵守授权和无梯度训练边界。W000仅作必要的历史只读对照，不是本track起点；若后续新增以W000为target的研究分支，须单独登记control。所有失败身份继续隔离，尤其类别8历史pred_index4不得绑定anchor9188。",
+    "target": "W003"
+   },
+   {
+    "control": false,
+    "data_view": null,
+    "focus": "检验W010分类末层编辑从参数到logit、候选选择再到对象匹配的作用链，解释为什么解析目标响应不等于固定工作点收益。首先对W010与真实父模型W003核验修复后归档、实际tensor形状、被编辑元素及其他行/偏置不变性；在相同配置和固定候选身份下做配对前向，比较实际Δlogit与存储特征内积预测，随后检查目标FP、保护TP、邻域及最终选出行和匹配。复用program5–8及知识39/42，但不重复已完成的存储数组算术。继承V的开放claim，申请未参与方向、保护约束和响应代价构造的新授权研究样本，先冻结不相交manifest与同level类别11 TP/FP、类别16 TP及邻近对象对照规则，再观察响应；独立样本不能按响应大小筛选。检验当前方向是否具备独立选择性，以及任务无变化发生在内部响应、置信度筛选、截断还是匹配阶段；选择性不足时允许否定该方向并转向其他类别或内部表示，不默认继续幅值扫描。",
+    "id": "T1",
+    "mode": "A",
+    "rationale": "W010是已登记并评测的W003子版本，固定128图P/R与父模型相同，原precision up预测未实现；这是有研究价值的零增量起点，而非新champion。知识42明确区分技术修复、真实计算核验和任务效果；知识39显示原24图全部参与构造，保护位置近零变化不能证明独立TP/FP选择性。E负责作用链诊断与必要的解析构造，V负责独立对照、反例检验和评价覆盖，两人均有完整研究权限并可互换职责。W010相对W000的旧收益不得计为该编辑收益；约0.0000412的固定128图mAP50–95差异不宣称稳健改善。本track同时核查E3开发面板是否真实存在及授权接口；不存在时只提交建设/授权请求，不把evaluate_on_dev当特征采集接口。W011目前提供的population记录缺少P/R，置信度0.20–0.254尾部盲区及TP/FP响应重叠的更强结论须补读原始Episode、manifest、计数与作用链证据；核验前保留为待检验问题。",
+    "target": "W010"
+   }
+  ],
+  "workers": 4
+ },
+ "promoted": null,
+ "rejected": [],
+ "revision": 1,
+ "rule": "promotion requires Pareto improvement over the real parent and global best via either: (a) the fixed 128-image P/R protocol, or (b) dev_8381 P/R while 128-image metrics do not regress.  No duplicate.  Independent prediction frozen before evaluation.  Formal activation confirmed by promotion_gate on dev_8381.",
+ "schema_version": 1,
+ "status": "no_candidate",
+ "supersedes": null,
+ "unevaluated": [],
+ "written_at": 1796444645.8728282,
+ "written_reason": "generation"
+}

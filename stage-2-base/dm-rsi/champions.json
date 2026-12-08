@@ -1,0 +1,61 @@
+{
+ "champion": "W003",
+ "history": [
+  {
+   "best_new": null,
+   "candidates": 0,
+   "champion": "W003",
+   "created": 1796365615.4028468,
+   "generation": 1,
+   "promoted": null,
+   "status": "no_candidate"
+  },
+  {
+   "best_new": null,
+   "candidates": 0,
+   "champion": "W003",
+   "created": 1796366838.6427155,
+   "generation": 2,
+   "promoted": null,
+   "status": "no_candidate"
+  },
+  {
+   "best_new": null,
+   "candidates": 0,
+   "champion": "W003",
+   "created": 1796401735.7205493,
+   "generation": 3,
+   "promoted": null,
+   "status": "no_candidate"
+  },
+  {
+   "best_new": null,
+   "candidates": 0,
+   "champion": "W003",
+   "created": 1796443410.6316032,
+   "generation": 4,
+   "promoted": null,
+   "status": "no_candidate"
+  },
+  {
+   "best_new": null,
+   "candidates": 0,
+   "champion": "W003",
+   "created": 1796444645.8734553,
+   "generation": 5,
+   "promoted": null,
+   "status": "no_candidate"
+  }
+ ],
+ "metrics": {
+  "f1": 0.8087912087912088,
+  "map50": 0.7959683501492673,
+  "map50_95": 0.5413281208977685,
+  "map50_95_128": 0.5120699658072562,
+  "map50_95_128_source": "fixed_128",
+  "map50_95_source": "full_13356",
+  "precision": 0.7650727650727651,
+  "recall": 0.8578088578088578
+ },
+ "schema_version": 1
+}

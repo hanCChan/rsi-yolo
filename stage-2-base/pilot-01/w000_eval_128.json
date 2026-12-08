@@ -1,0 +1,37 @@
+{
+ "contract": {
+  "agnostic_nms": false,
+  "ap_conf": 0.001,
+  "augment": false,
+  "batch": 1,
+  "device": "cpu",
+  "half": false,
+  "imgsz": [
+   608,
+   928
+  ],
+  "max_det": 300,
+  "nms_iou": 0.7,
+  "rect": true,
+  "report_conf": 0.2
+ },
+ "detections_sha256": "a5005b0e7971410076c37066f7c1d859210b6f7115ea632dcf8905c2772d6b61",
+ "eval_images": 128,
+ "eval_manifest": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/pilot-01/eval_128.json",
+ "eval_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+ "f1": 0.7912087912087912,
+ "fn": 69,
+ "fp": 121,
+ "ground_truth": 429,
+ "latency_seconds": 43.513654827838764,
+ "map50": 0.7700756760433498,
+ "precision": 0.7484407484407485,
+ "predictions_file": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/pilot-01/predictions/W000-128.jsonl",
+ "raw_predictions_file": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/pilot-01/predictions/W000-128-raw.jsonl",
+ "recall": 0.8391608391608392,
+ "schema_version": 1,
+ "subset": "development-fixed-128",
+ "tp": 360,
+ "version": "W000",
+ "weights_sha256": "43ff65e7cb25989e2aac25589f218f044ffb7302813c7b3708d59eea08e63506"
+}

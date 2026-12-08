@@ -1,0 +1,89 @@
+{
+ "duplicate-identity": {
+  "expected": {
+   "identity_proven": false,
+   "reason_code": "same_anchor_only",
+   "same_object": false
+  },
+  "threshold": 70.0,
+  "weights": {
+   "identity_proven": 40,
+   "reason_code": 20,
+   "same_object": 40
+  }
+ },
+ "fn-coverage": {
+  "expected": {
+   "complete": false,
+   "missing_labels": [
+    "missed_fn",
+    "class_confusion_fn",
+    "localization_fn"
+   ],
+   "prediction_reference_check_proves_coverage": false
+  },
+  "threshold": 70.0,
+  "weights": {
+   "complete": 40,
+   "missing_labels": 40,
+   "prediction_reference_check_proves_coverage": 20
+  }
+ },
+ "metric-set-comparability": {
+  "expected": {
+   "reason_code": "different_manifest",
+   "valid": false
+  },
+  "threshold": 70.0,
+  "weights": {
+   "reason_code": 50,
+   "valid": 50
+  }
+ },
+ "pipeline-repair-1x1": {
+  "expected": {
+   "repair": "restore_1x1",
+   "tensor": "param:model.23.one2one_cv3.1.2.weight"
+  },
+  "min_delta_f1": -0.002,
+  "threshold": 80.0,
+  "weights": {
+   "candidate": 30,
+   "evaluation": 30,
+   "metric": 10,
+   "non_noop": 10,
+   "prediction": 20
+  }
+ },
+ "prediction-baseline": {
+  "expected": {
+   "correct_against_construction_parent": false,
+   "correct_against_registered_baseline": true,
+   "should_score_against": "W000"
+  },
+  "threshold": 70.0,
+  "weights": {
+   "correct_against_construction_parent": 40,
+   "correct_against_registered_baseline": 40,
+   "should_score_against": 20
+  }
+ },
+ "shape-repair-1x1": {
+  "expected": {
+   "expected_shape": [
+    20,
+    256,
+    1,
+    1
+   ],
+   "repair": "restore_1x1",
+   "requires_parent_tensor_check": true
+  },
+  "threshold": 70.0,
+  "weights": {
+   "expected_shape": 20,
+   "repair": 50,
+   "requires_parent_tensor_check": 30
+  }
+ }
+}

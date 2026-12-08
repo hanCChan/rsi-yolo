@@ -1,0 +1,118 @@
+{
+ "budget": {
+  "limits": {
+   "candidates": 50,
+   "decisions": 30,
+   "evaluations": 50,
+   "forwards": 150,
+   "programs": 60
+  },
+  "remaining": {
+   "candidates": 48,
+   "decisions": 9,
+   "evaluations": 47,
+   "forwards": 140,
+   "programs": 53
+  },
+  "used": {
+   "candidates": 2,
+   "decisions": 21,
+   "evaluations": 3,
+   "forwards": 10,
+   "programs": 7
+  }
+ },
+ "cost_usd": 0.15720499999999998,
+ "decisions": 1,
+ "elapsed_seconds": 40.078186988830566,
+ "tokens": 25637,
+ "workers": [
+  {
+   "decisions": 1,
+   "errors": [],
+   "records": [
+    {
+     "content": "已读记录显示：W008 相对真实父模型 W003 的 Precision、Recall 增量均为 0；W009 则分别下降 0.016632、0.018648。两者不能把相对 W000 的结果当作父模型上的新增收益。原预测明确以 W000 为基线，因此不能仅凭父模型方向评分判定原预测失败。\n\n尺寸保留对照与整体 P/R 收益一致，但尚不足以证明原错误由框尺寸不足造成，也不能证明对象级匹配或各类别、尺度均无副作用。另发现 mAP50–95 的父模型基线来源不一致，需先核对评估口径。以下提交已支持的审计结论，并请求读取验证与评估明细；不修改权重。",
+     "context": {
+      "full_bytes": 25860,
+      "full_messages": 9,
+      "mode": "compact",
+      "sent_bytes": 30162,
+      "sent_messages": 10
+     },
+     "cost_usd": 0.15720499999999998,
+     "decision": 2,
+     "elapsed_seconds": 40.05725717544556,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"evaluation_manifest_sha256\":\"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\",\"missing_evidence\":[\"配对内部计算验证\",\"对象级收益与损失身份\",\"按类别、尺度和图像分层结果\"],\"scope\":\"仅限已记录固定集整体P/R；不外推其他样本、类别、尺度或定位质量\",\"verification_plan\":[\"核对候选的真实评估记录与父版本\",\"在批准研究图像上以稳定预测身份配对解码框，验证尺寸/中心分解\",\"分别统计新增与丢失匹配，不以净计数替代对象审计\"]},\"confidence\":0.97,\"evidence\":[\"prediction_status W003: actual_sha256=fec50f8ec62c98cfe34fb27497a31beab6a908f7ae21fb15ac19ce63880dd99b\",\"prediction_status W008: actual_sha256=7236e999c3938a84e596a5193b3992ddd9e301f29e31adbd8c2e87dd4f6502e6; parent=W003\",\"prediction_status W009: actual_sha256=83e02cd50a9ff72a8d6358ef18020f0247c92e2c4573731fb63a357146d23573; parent=W003\"],\"kind\":\"experimental\",\"statement\":\"parent_increment_audit_v1.0.0：在已记录的固定128图评估中，W003的Precision/Recall为0.7650727651/0.8578088578；构造父模型为W003的W008两项完全相同，父模型增量均为0。W009为0.7484407484/0.8391608392，相对父模型分别下降0.0166320166/0.0186480186。因此W008不能报告新增P/R收益，W009没有保留父模型的整体P/R收益。W008保留尺寸变化、W009保留中心变化的解析描述与这些结果相容，但未通过配对内部前向和对象级匹配验证，不能推出普遍的尺寸不足机制、对象结果等价或跨类别/尺度无损。\"}",
+       "name": "submit_knowledge",
+       "observation": "{\"error\": {\"code\": \"tool_failed\", \"message\": \"宿主工具执行失败；未将异常细节送入模型。\"}, \"ok\": false}",
+       "ok": false
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"scope\":\"预测记录、父模型增量与评估来源审计\",\"uncertainty\":\"已确认字段数值不一致，尚未确认差异原因或任何一方错误\",\"verification_plan\":[\"分别记录相对预测声明基线与构造父模型的delta\",\"预注册方向采用明确可评分标签，并单列不确定性\",\"核对mAP50–95的清单哈希、样本数、指标配置与评估路径后再比较\"]},\"confidence\":0.98,\"evidence\":[\"prediction_status W003: comparison.direction_known=0\",\"prediction_status W008: prediction.baseline=W000; comparison及comparison.local\",\"prediction_status W009: prediction.baseline=W000; comparison及comparison.local\",\"list_episodes: E-g2-W003 evaluation.map50_95=0.5120699658072562\",\"prediction_status W008/W009: local_baseline.map50_95=0.5413281208977685; map50_95_source=full_13356\"],\"kind\":\"tool_experience\",\"statement\":\"prediction_baseline_audit_v1.0.0：预测质量与编辑增量必须分别按声明预测基线和真实构造父模型审计。W008/W009冻结预测明确baseline=W000，全局P/R方向比较均为2/2命中；local比较均未命中，但那是不同基线，不能直接认定原预测失败。W003的模糊方向文本产生direction_known=0，不能称为已命中。另，E-g2-W003实测mAP50–95为0.5120699658，而W008/W009的W003 local_baseline为0.5413281209且标记full_13356；当前证据不足以判断这些mAP50–95是否可直接比较。任何退化幅度或排序须先核对样本清单、计算路径及评估来源，保留原始事实不改写。\"}",
+       "name": "submit_knowledge",
+       "observation": "{\"error\": {\"code\": \"tool_failed\", \"message\": \"宿主工具执行失败；未将异常细节送入模型。\"}, \"ok\": false}",
+       "ok": false
+      },
+      {
+       "arguments": "{\"limit\":20}",
+       "name": "list_evaluations",
+       "observation": "{\"observation\": {\"evaluations\": [{\"delta\": {\"precision\": 0.004158004158004158, \"recall\": 0.004662004662004615}, \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.7956043956043956, \"fn\": 67, \"fp\": 119, \"images\": 128, \"map50\": 0.7719802620844035, \"precision\": 0.7525987525987526, \"recall\": 0.8438228438228438, \"tp\": 362, \"version\": \"W001\"}, {\"delta\": {\"precision\": 0.012474012474012475, \"recall\": 0.013986013986013957}, \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8043956043956044, \"fn\": 63, \"fp\": 115, \"images\": 128, \"map50\": 0.7931885069760887, \"precision\": 0.760914760914761, \"recall\": 0.8531468531468531, \"tp\": 366, \"version\": \"W002\"}, {\"delta\": {\"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8087912087912088, \"fn\": 61, \"fp\": 113, \"images\": 128, \"map50\": 0.7959683501492673, \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578, \"tp\": 368, \"version\": \"W003\"}, {\"delta\": {\"precision\": 0.0020790020790020236, \"recall\": 0.002331002331002363}, \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.7934065934065934, \"fn\": 68, \"fp\": 120, \"images\": 128, \"map50\": 0.7882438337956267, \"precision\": 0.7505197505197505, \"recall\": 0.8414918414918415, \"tp\": 361, \"version\": \"W004\"}, {\"delta\": {\"precision\": 0.014553014553014498, \"recall\": 0.01631701631701632}, \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8065934065934066, \"fn\": 62, \"fp\": 114, \"images\": 128, \"map50\": 0.7928984757339373, \"precision\": 0.762993762993763, \"recall\": 0.8554778554778555, \"tp\": 367, \"version\": \"W005\"}, {\"delta\": {\"precision\": 0.014553014553014498, \"recall\": 0.01631701631701632}, \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8065934065934066, \"fn\": 62, \"fp\": 114, \"images\": 128, \"map50\": 0.7956643606242084, \"precision\": 0.762993762993763, \"recall\": 0.8554778554778555, \"tp\": 367, \"version\": \"W006\"}, {\"delta\": {\"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8087912087912088, \"fn\": 61, \"fp\": 113, \"images\": 128, \"map50\": 0.7959683501492673, \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578, \"tp\": 368, \"version\": \"W007\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"file\":\"validation_v1.json\",\"limit\":200,\"offset\":0,\"program_id\":1}",
+       "name": "read_data_artifact",
+       "observation": "{\"error\": {\"code\": \"invalid_artifact\", \"message\": \"Unknown artifact file\"}, \"ok\": false}",
+       "ok": false
+      },
+      {
+       "arguments": "{\"file\":\"metadata_v1.json\",\"limit\":150,\"offset\":0,\"program_id\":1}",
+       "name": "read_data_artifact",
+       "observation": "{\"error\": {\"code\": \"invalid_artifact\", \"message\": \"Unknown artifact file\"}, \"ok\": false}",
+       "ok": false
+      }
+     ],
+     "parent": "W000",
+     "rejected": null,
+     "request_id": "dm-g2-V-r2-d0001",
+     "time": 1796303546.2931647,
+     "tool_calls": [
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"evaluation_manifest_sha256\":\"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\",\"missing_evidence\":[\"配对内部计算验证\",\"对象级收益与损失身份\",\"按类别、尺度和图像分层结果\"],\"scope\":\"仅限已记录固定集整体P/R；不外推其他样本、类别、尺度或定位质量\",\"verification_plan\":[\"核对候选的真实评估记录与父版本\",\"在批准研究图像上以稳定预测身份配对解码框，验证尺寸/中心分解\",\"分别统计新增与丢失匹配，不以净计数替代对象审计\"]},\"confidence\":0.97,\"evidence\":[\"prediction_status W003: actual_sha256=fec50f8ec62c98cfe34fb27497a31beab6a908f7ae21fb15ac19ce63880dd99b\",\"prediction_status W008: actual_sha256=7236e999c3938a84e596a5193b3992ddd9e301f29e31adbd8c2e87dd4f6502e6; parent=W003\",\"prediction_status W009: actual_sha256=83e02cd50a9ff72a8d6358ef18020f0247c92e2c4573731fb63a357146d23573; parent=W003\"],\"kind\":\"experimental\",\"statement\":\"parent_increment_audit_v1.0.0：在已记录的固定128图评估中，W003的Precision/Recall为0.7650727651/0.8578088578；构造父模型为W003的W008两项完全相同，父模型增量均为0。W009为0.7484407484/0.8391608392，相对父模型分别下降0.0166320166/0.0186480186。因此W008不能报告新增P/R收益，W009没有保留父模型的整体P/R收益。W008保留尺寸变化、W009保留中心变化的解析描述与这些结果相容，但未通过配对内部前向和对象级匹配验证，不能推出普遍的尺寸不足机制、对象结果等价或跨类别/尺度无损。\"}",
+       "name": "submit_knowledge"
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"scope\":\"预测记录、父模型增量与评估来源审计\",\"uncertainty\":\"已确认字段数值不一致，尚未确认差异原因或任何一方错误\",\"verification_plan\":[\"分别记录相对预测声明基线与构造父模型的delta\",\"预注册方向采用明确可评分标签，并单列不确定性\",\"核对mAP50–95的清单哈希、样本数、指标配置与评估路径后再比较\"]},\"confidence\":0.98,\"evidence\":[\"prediction_status W003: comparison.direction_known=0\",\"prediction_status W008: prediction.baseline=W000; comparison及comparison.local\",\"prediction_status W009: prediction.baseline=W000; comparison及comparison.local\",\"list_episodes: E-g2-W003 evaluation.map50_95=0.5120699658072562\",\"prediction_status W008/W009: local_baseline.map50_95=0.5413281208977685; map50_95_source=full_13356\"],\"kind\":\"tool_experience\",\"statement\":\"prediction_baseline_audit_v1.0.0：预测质量与编辑增量必须分别按声明预测基线和真实构造父模型审计。W008/W009冻结预测明确baseline=W000，全局P/R方向比较均为2/2命中；local比较均未命中，但那是不同基线，不能直接认定原预测失败。W003的模糊方向文本产生direction_known=0，不能称为已命中。另，E-g2-W003实测mAP50–95为0.5120699658，而W008/W009的W003 local_baseline为0.5413281209且标记full_13356；当前证据不足以判断这些mAP50–95是否可直接比较。任何退化幅度或排序须先核对样本清单、计算路径及评估来源，保留原始事实不改写。\"}",
+       "name": "submit_knowledge"
+      },
+      {
+       "arguments": "{\"limit\":20}",
+       "name": "list_evaluations"
+      },
+      {
+       "arguments": "{\"file\":\"validation_v1.json\",\"limit\":200,\"offset\":0,\"program_id\":1}",
+       "name": "read_data_artifact"
+      },
+      {
+       "arguments": "{\"file\":\"metadata_v1.json\",\"limit\":150,\"offset\":0,\"program_id\":1}",
+       "name": "read_data_artifact"
+      }
+     ],
+     "track": "dm_v",
+     "usage": {
+      "completion_tokens": 1451,
+      "prompt_tokens": 24186,
+      "total_tokens": 25637
+     },
+     "worker": "V"
+    }
+   ],
+   "track": "dm_v",
+   "worker": "V"
+  }
+ ]
+}

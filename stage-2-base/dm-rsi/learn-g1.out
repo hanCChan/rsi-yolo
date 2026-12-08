@@ -1,0 +1,266 @@
+{"decision": 1, "content": "拟提交以下3项知识修订/新增请求；尚未执行或确认入库。\n\n本代没有新 champion，仍为 W003。W008 相对父模型没有新增整体 P/R 收益；W009 的 P/R 下降。已有正确的预测引用、重复候选身份及诊断效率边界知识不重复提交。现有材料没有跨层干预的配对结果，不足以判断“跨层方向预测错误”。", "tools": ["submit_knowledge", "revise_knowledge", "revise_knowledge"]}
+{"decision": 2, "content": "三项请求均因 evidence 使用了字段路径而被拒绝，尚未入库。下面改用完整 Episode ID 重试，不修改原始事实。本代没有新 champion，仍为 W003；没有可信的跨层配对干预结果，不足以判断“跨层方向预测错误”。", "tools": ["submit_knowledge", "revise_knowledge", "revise_knowledge"]}
+{"decision": 3, "content": "宿主返回的三项知识更新均已成功入库：\n\n- **新增 #20：尺寸／中心分解。** 保存线性 ltrb 解码下的数学关系及历史构造程序引用。明确区分：公式是条件性推导，W003/W008/W009 的内部像素变化仍是未验证解析预测；整体 P/R 对照不证明原错误由框尺寸不足造成。程序入口尚缺，未宣称复现路径完整。\n- **#10 修订为 #21：指标协议审计。** 排除 full_13356 与 fixed_128 的混合差值。使用同一固定128图记录核算，W009 相对 W003 的 mAP50–95 增加约 **0.0594531**，但 P/R 均下降；这是指标方向不一致的局部观察，不是定位普遍改善的证据。W008 的极小 mAP 差值不足以证明稳健收益。\n- **#14 修订为 #22：预测参照与来源审计。** 分开评价相对 W000 的预测命中和相对父模型 W003 的新增收益。episode 创建时间不能替代冻结时间；共享状态与结果时间的 W003 记录不能算两次独立实验。未补写独立预测或内部验证。\n\n**其余正确知识不重复提交，保留以下边界：**\n- 已有重复检测反例否定“最高类别分数总能保留正确候选”和“按 anchor 去重能解决所有重复”。尚无实际过滤收益验证。\n- 数据程序2改善了当前 W003 的预测引用校验，但没有同任务正确率、查询数、耗时或前向成本对照，**不足以判断诊断效率改善**；注册状态仍为 unverified。\n- 没有可信的跨层配对干预结果，**不足以判断跨层方向预测错误**。整体指标相同也不等于对象身份或内部计算相同。\n\n**本代没有新 champion，仍为 W003。** W008 相对父模型没有新增整体 P/R 收益，W009 两项均下降。此次是知识修订，不是模型性能进步；未执行新实验，也未修改原始 Episode。", "tools": []}
+{
+  "records": [
+    {
+      "decision": 1,
+      "content": "拟提交以下3项知识修订/新增请求；尚未执行或确认入库。\n\n本代没有新 champion，仍为 W003。W008 相对父模型没有新增整体 P/R 收益；W009 的 P/R 下降。已有正确的预测引用、重复候选身份及诊断效率边界知识不重复提交。现有材料没有跨层干预的配对结果，不足以判断“跨层方向预测错误”。",
+      "tools": [
+        "submit_knowledge",
+        "revise_knowledge",
+        "revise_knowledge"
+      ]
+    },
+    {
+      "decision": 2,
+      "content": "三项请求均因 evidence 使用了字段路径而被拒绝，尚未入库。下面改用完整 Episode ID 重试，不修改原始事实。本代没有新 champion，仍为 W003；没有可信的跨层配对干预结果，不足以判断“跨层方向预测错误”。",
+      "tools": [
+        "submit_knowledge",
+        "revise_knowledge",
+        "revise_knowledge"
+      ]
+    },
+    {
+      "decision": 3,
+      "content": "宿主返回的三项知识更新均已成功入库：\n\n- **新增 #20：尺寸／中心分解。** 保存线性 ltrb 解码下的数学关系及历史构造程序引用。明确区分：公式是条件性推导，W003/W008/W009 的内部像素变化仍是未验证解析预测；整体 P/R 对照不证明原错误由框尺寸不足造成。程序入口尚缺，未宣称复现路径完整。\n- **#10 修订为 #21：指标协议审计。** 排除 full_13356 与 fixed_128 的混合差值。使用同一固定128图记录核算，W009 相对 W003 的 mAP50–95 增加约 **0.0594531**，但 P/R 均下降；这是指标方向不一致的局部观察，不是定位普遍改善的证据。W008 的极小 mAP 差值不足以证明稳健收益。\n- **#14 修订为 #22：预测参照与来源审计。** 分开评价相对 W000 的预测命中和相对父模型 W003 的新增收益。episode 创建时间不能替代冻结时间；共享状态与结果时间的 W003 记录不能算两次独立实验。未补写独立预测或内部验证。\n\n**其余正确知识不重复提交，保留以下边界：**\n- 已有重复检测反例否定“最高类别分数总能保留正确候选”和“按 anchor 去重能解决所有重复”。尚无实际过滤收益验证。\n- 数据程序2改善了当前 W003 的预测引用校验，但没有同任务正确率、查询数、耗时或前向成本对照，**不足以判断诊断效率改善**；注册状态仍为 unverified。\n- 没有可信的跨层配对干预结果，**不足以判断跨层方向预测错误**。整体指标相同也不等于对象身份或内部计算相同。\n\n**本代没有新 champion，仍为 W003。** W008 相对父模型没有新增整体 P/R 收益，W009 两项均下降。此次是知识修订，不是模型性能进步；未执行新实验，也未修改原始 Episode。",
+      "tools": []
+    }
+  ],
+  "knowledge": [
+    {
+      "id": 22,
+      "kind": "tool_experience",
+      "statement": "prediction_reference_and_provenance_audit_v1.0.1：W008/W009预测以W000为指标参照、W003为构造父模型；全局方向各2/2命中，但父模型增量分别为flat/flat和down/down。local比较把原基线方向用于构造父模型，不是对原参照预测的忠实检验。新增时间及去重边界：所提供三条generation 1 episode的created均晚于actual_at，E-g2-W003亦如此；episode创建时间不能证明原冻结时间，也不能反向证明历史上没有事前冻结。W003的E-g1与E-g2记录共享state_sha256及actual_at，不能作为两次独立实验计数。W003的comparison.direction_known=0，应保留为未评分，不记为预测命中或失败。W008/W009方向评分本身不证明冻结时间有效，两者independent_predictions均为空，不得补写独立事前预测。W009整体P/R等同W000仍不单独核验严格TP/FP/FN零变化或对象身份。",
+      "confidence": 0.99,
+      "conditions": {
+        "construction_parent": "W003",
+        "counterexamples": [
+          "相对祖先方向命中不代表父模型新增收益",
+          "事后创建的episode不是独立事前预测证据",
+          "相同状态与结果的跨generation重包装不是独立复现实验"
+        ],
+        "missing_evidence": [
+          "原始freeze_prediction事件及可信时间链",
+          "独立预测冻结登记",
+          "W009完整固定128图TP/FP/FN与对象匹配"
+        ],
+        "prediction_baseline": "W000",
+        "scope": "所提供episode和真实预测比较；未读取原始冻结事件时间链"
+      },
+      "procedure": {
+        "entrypoint": null,
+        "execution_status": "审计已提供记录；未执行新程序或评价",
+        "job_id": null,
+        "program_id": null,
+        "program_sha256": null,
+        "steps": [
+          "分别保存指标参照、构造父模型、评价manifest及状态哈希。",
+          "仅按原参照评分；未预注册或无法解析的方向记为缺失。",
+          "分别核验冻结时间、结果时间、episode创建时间和独立预测时间，不用episode创建时间代替冻结时间。",
+          "按状态哈希、评价范围、实际结果时间及可用检测哈希识别重包装证据，不计为独立复现。",
+          "分开报告方向、严格计数、对象身份和内部计算验证，不补写缺失证据。"
+        ],
+        "version": "prediction_reference_and_provenance_audit_v1.0.1"
+      }
+    },
+    {
+      "id": 21,
+      "kind": "tool_experience",
+      "statement": "metric_protocol_audit_v1.0.2：保留跨集合差值不可解释的结论：W003 episode及W008/W009 local_baseline.map50_95标为full_13356，不能与固定128图候选值直接相减。新增同范围核算：E-g2-W003的固定128图评价给出mAP50–95=0.5120699658072562；相同128图manifest下，W008为0.5120803676997421，相对W003增加约0.0000104018924859，W009为0.5715230351468279，相对W003增加约0.0594530693395717。W008的P/R不变，W009的P/R分别下降0.016632016632016633和0.018648018648018683。因此这些局部对照中，mAP50–95方向与固定工作点P/R方向并不一致，不能互相替代；不据此推断逐对象定位普遍改善，W008极小差值亦不足以证明稳健收益。没有提供W000同协议mAP50–95基线，仍不足以判断W003相对W000该项真实变化。",
+      "confidence": 0.99,
+      "conditions": {
+        "evaluation_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+        "missing_evidence": [
+          "W000同协议mAP50–95",
+          "逐对象定位与匹配变化",
+          "重复评价的数值稳定性"
+        ],
+        "promotion_boundary": "mAP50–95变化不能替代固定128图P/R及独立预测晋升门槛",
+        "required_comparability": [
+          "同一图像manifest",
+          "同一冻结评价协议",
+          "同一指标定义"
+        ],
+        "scope": "宿主提供的固定128图记录及算术核算；未重新评价"
+      },
+      "procedure": {
+        "entrypoint": null,
+        "execution_status": "仅核算已有记录；未运行程序或评价",
+        "job_id": null,
+        "program_id": null,
+        "program_sha256": null,
+        "steps": [
+          "逐项绑定指标的集合manifest及协议来源。",
+          "跨范围比较标记不可比较，不沿用混合来源的local_delta。",
+          "以W003固定128图评价值计算W008/W009同范围增量。",
+          "分别报告P/R、mAP50与mAP50–95，不由某项方向推断其他指标或逐对象机制。"
+        ],
+        "version": "metric_protocol_audit_v1.0.2"
+      }
+    },
+    {
+      "id": 19,
+      "kind": "tool_experience",
+      "statement": "prediction_reference_audit_v2.0.0：在已执行的W003批准24图研究证据中，detections前四列按[cx,cy,w,h]转换为[cx-w/2,cy-h/2,cx+w/2,cy+h/2]后，115/115个case预测引用通过坐标、类别及置信度校验；直接按xyxy比较0/115通过。51个引用的source pred_index不同于case顺序，因此不得用case排序位置代替源预测行索引。可复用程序应先验证来源版本与覆盖，再核验索引范围、转换后的框、类别、置信度和每个预测的唯一主结果覆盖；失败引用不应强行重配。全局校验passed仅支持这些数据关联，不证明GT原始标注身份、raw anchor关联或网络机制。该观察局限于W003当前来源文件，不能据此宣称旧W000 artifact已经修复。",
+      "confidence": 0.99,
+      "conditions": {
+        "cases_sha256": "1f85d82e4f95ad8a530ba2437063e050bfa958e36c4b5e4dc6e68432a09506ab",
+        "confidence_abs_tolerance": 1e-05,
+        "coordinate_abs_tolerance_px": 0.01,
+        "counterexample_condition": "其他来源可能使用xyxy、不同坐标系或不同索引语义；必须重新执行格式和引用校验，不可默认继承本地编码。",
+        "missing_evidence": [
+          "原始标注独立核对",
+          "跨版本GT身份不变性",
+          "raw anchor和内部计算对应",
+          "反事实或干预证据"
+        ],
+        "predictions_sha256": "520871f118c02be658b3bd07dc9651f163b7d4c6308dee1e8a1d8cce65c8cecd",
+        "scope": "W003批准24图研究证据；非官方评价集指标或跨模型经验规律",
+        "state_sha256": "96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7"
+      },
+      "procedure": {
+        "job_id": "p-c780b7017782f11a",
+        "program_file": "case_mechanism_index_v2.py",
+        "program_sha256": "c8cc9eca8a57f74d86c42db2e795659d5163f05fbbc1093f7301ccfe8beb3f7c",
+        "reference_checks_file": "prediction_reference_checks_v2.jsonl",
+        "reproduction": "以相同五个来源文件挂载至/research/evidence，执行python case_mechanism_index_v2.py，输出至/out；精确复现需核对metadata_v2.json中的来源哈希。",
+        "scientific_use_gate": "全局passed只允许使用已核验数据关联；requires_review或来源改变时需先审计，不能推断内部计算或因果机制。",
+        "validation_file": "validation_v2.json",
+        "version": "prediction_reference_audit_v2.0.0"
+      }
+    },
+    {
+      "id": 18,
+      "kind": "experimental",
+      "statement": "duplicate_label_heterogeneity_audit_v1.0.0：W003的三张批准研究图像存在同类别重复FP。20260814601822ra00000276:duplicate_fp:3的pred_class与overlap_gt_class均为16，overlap_gt_index=0；20260814601837ra00000151:duplicate_fp:4两者均为8，overlap_gt_index=0；20260814601915ra00000012:duplicate_fp:1两者均为15，overlap_gt_index=0。另有20260814601822ra00000276:duplicate_fp:5，其pred_class=10、overlap_gt_class=16、overlap_gt_index=1。因此，已存储duplicate_fp记录至少包含同类别和跨类别两种情形，不能统一解释为跨类别重复或统一归因于分类头。后两张图像的重复FP置信度分别为0.8506247997和0.9568117857，同图同类别TP摘要置信度分别为0.3311060071和0.2608955503；但完整TP的GT身份与预测框尚未读取，不能据此认定对象级配对或预测过滤收益。这些是已存储记录的描述性观察，不是干预结果、raw anchor验证或官方评价。",
+      "confidence": 0.99,
+      "conditions": {
+        "applicability": "检查duplicate_fp是否被过度概括为跨类别错误；标签类型观察不依赖TP配对。",
+        "counterexamples": [
+          "三条pred_class等于overlap_gt_class的duplicate_fp反驳所有duplicate_fp均为跨类别重复的普遍命题。"
+        ],
+        "missing_evidence": [
+          "另外两张图像的完整TP记录与同GT配对",
+          "同框分组和raw anchor身份验证",
+          "重复检测标签及匹配顺序的可执行规则核验",
+          "各重复类型的总体发生率和跨尺度验证",
+          "实际干预及相对父模型W003的固定协议P/R和对象级变化"
+        ],
+        "scope": "W003，三张定向选择的批准研究图像，四条完整duplicate_fp记录及两张图像的TP摘要。"
+      },
+      "procedure": {
+        "execution_status": "审阅宿主已返回的完整case和摘要；未运行程序、前向、过滤或评价。",
+        "steps": [
+          "对上述四个case_id调用read_case，核验version、pred_class、overlap_gt_class和overlap_gt_index。",
+          "将同类别与跨类别重复分开记录；不得仅凭duplicate_fp标签推断同框或内部来源。",
+          "后续读取20260814601837ra00000151:tp:1及20260814601915ra00000012:tp:0，以完整GT索引和预测框核验对象配对。",
+          "若进行过滤候选实验，先冻结相对W003的指标、计算变化及失败模式预测，再评价并读取prediction_status；分层检查broken TP与FP变化。"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": 17,
+      "kind": "experimental",
+      "statement": "duplicate_box_identity_audit_v1.0.1：W003图像20260814601822ra00000276.jpg中，tp:0（类别16，置信度0.2012546956539154，pred_index=6）与duplicate_fp:4（类别11，置信度0.23570337891578674，pred_index=3）预测框逐坐标完全相同，且TP的gt_index与FP的overlap_gt_index均为1。tp:1（类别16，置信度0.2760784327983856，pred_index=1）与duplicate_fp:6（类别6，置信度0.20467984676361084，pred_index=5）也具有完全相同预测框，关联GT索引均为0。完整记录补足了先前摘要缺失的对象关联：FP的gt_index=null不代表没有overlap_gt_index。按完全相同预测框分组仅保留最高类别分数时，第一组已知错误类别高于正确类别，构成正确检测可能被删除的具体反例；第二组已读两条记录的分数顺序相反。该过滤规则后果是条件性分析，未实际执行干预；相同解码框不证明同raw anchor，亦不足以推断整体Precision/Recall变化。此前摘要级知识提交失败，此条为独立的新版本提交请求，是否入库以宿主返回为准。",
+      "confidence": 0.99,
+      "conditions": {
+        "applicability": "过滤规则按相同解码框分组、跨类别仅保留最高置信度预测时。",
+        "counterexamples": [
+          "GT 1对应的错误类别11分数高于正确类别16；不能假设最高分恒为正确类别。",
+          "GT 0对应的已读类别16分数高于类别6；不能假设所有重复组都会删除正确类别。"
+        ],
+        "missing_evidence": [
+          "其余重复预测的完整分组",
+          "解码框与raw anchor的可验证身份对应",
+          "跨图像、跨类别和跨尺度验证",
+          "实际过滤干预及相对W003的对象级匹配和固定协议P/R"
+        ],
+        "scope": "单张批准研究图像、两个GT对象、四条W003已存储预测；不是跨图像或保留评价集验证。"
+      },
+      "procedure": {
+        "execution_status": "已审阅宿主返回的四条完整case；没有执行过滤或新增前向。",
+        "steps": [
+          "以版本、图像和GT索引关联TP与FP；FP使用overlap_gt_index，不把gt_index=null视为无对象关联。",
+          "比较完整预测框与类别分数，保留pred_index作为已存储预测行身份。",
+          "核验同组其余预测及跨图像反例；若研究raw anchor另行验证内部身份。",
+          "任何候选评价前冻结相对构造父模型的预测，并检查broken TP、FP变化及类别和尺度副作用。"
+        ],
+        "version": "1.0.1"
+      }
+    },
+    {
+      "id": 12,
+      "kind": "tool_experience",
+      "statement": "prediction_reference_audit_v2.0.0：在 W003 的24张批准研究图像中，将 detections 前四列按 cxcywh 转换为 xyxy 后，115/115 个 case 预测引用通过坐标、类别与置信度校验；直接按 xyxy 比较为0/115。最大转换坐标误差为6.103515625e-05像素；51个主预测引用的源行索引不同于该图像的主结果case顺序。可复用诊断程序必须核验源版本、索引范围、坐标编码、类别、置信度及预测主结果覆盖，不得以case顺序替代pred_index，也不得强行重配失败引用。程序自检passed且注册artifact可读，但宿主注册状态仍为unverified。该证据仅支持当前来源的数据关联，不证明原始GT身份、raw anchor关联或因果机制。旧版失败证据保留。",
+      "confidence": 0.99,
+      "conditions": {
+        "confidence_abs_tolerance": 1e-05,
+        "coordinate_abs_tolerance_px": 0.01,
+        "counterexample_condition": "其他来源可能采用xyxy、不同坐标系或不同索引语义，必须重新执行引用校验。",
+        "host_registration_status": "unverified",
+        "missing_evidence": [
+          "独立原始GT标注核对",
+          "跨版本GT身份一致性",
+          "raw anchor、尺度和通道对应",
+          "内部计算干预证据"
+        ],
+        "scope": "W003批准24图研究证据，131个case、115个预测行；不外推到其他版本、来源或官方评价指标。"
+      },
+      "procedure": {
+        "data_program_id": 2,
+        "job_id": "p-c780b7017782f11a",
+        "program_file": "case_mechanism_index_v2.py",
+        "program_sha256": "c8cc9eca8a57f74d86c42db2e795659d5163f05fbbc1093f7301ccfe8beb3f7c",
+        "reference_checks_file": "prediction_reference_checks_v2.jsonl",
+        "reproduction": "使用metadata_v2.json中记录的五个相同来源文件，挂载至/research/evidence；执行python case_mechanism_index_v2.py，写入/out。来源改变时重新核验，不继承本次校验结论。",
+        "validation_file": "validation_v2.json",
+        "version": "prediction_reference_audit_v2.0.0"
+      }
+    },
+    {
+      "id": 9,
+      "kind": "tool_experience",
+      "statement": "prediction_baseline_audit_v1.0.1：W008/W009冻结方向预测明确相对W000，construction_parent为W003。全局comparison相对W000各有2/2方向命中；local comparison把相同预测方向与W003比较，各有0/2命中，不能据此宣布原基线预测失败。父模型增量应另报：W008相对W003的P/R为flat/flat，W009为down/down，两者均无新增P/R收益。对照的整体结果与原定性假设相容，不证明内部变化或错误成因。两候选independent_count均为0，不得补写事后独立预测。W009的严格TP/FP/FN等同W000预测仍需同一固定128图的计数核验，24图研究比较不能替代。此前同主题提交失败，本次为重试。",
+      "confidence": 0.99,
+      "conditions": {
+        "construction_parent": "W003",
+        "evaluation_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+        "prediction_baseline": "W000"
+      },
+      "procedure": {
+        "steps": [
+          "读取每个预注册字段的参照版本。",
+          "分别计算预注册基线增量和构造父模型增量。",
+          "仅按原定基线评分；未预注册方向记为缺失。",
+          "分开核验指标方向、严格计数、对象身份和内部变化。"
+        ],
+        "version": "prediction_baseline_audit_v1.0.1"
+      }
+    },
+    {
+      "id": 4,
+      "kind": "tool_experience",
+      "statement": "metric_protocol_audit_v1.0.0：W003 episode及W008/W009 prediction_status中的local_baseline.map50_95来源标为full_13356；候选map50_95为固定128图记录，W003的固定128值在host champion中另有map50_95_128_source=fixed_128标记。不能把这些跨集合值直接相减作为父模型编辑的mAP50_95改善或退化证据。例如W003 episode的local_delta.map50_95=-0.0834591719混用了full_13356基线与固定128候选值，不能支持该幅度的定位退化结论。此问题不否定已有相同固定128协议下的P/R父模型增量审计。",
+      "confidence": 0.99,
+      "conditions": {
+        "required_comparability": [
+          "同一图像manifest",
+          "同一评价协议",
+          "同一指标定义"
+        ],
+        "scope": "已读取W003 episode、W008/W009 prediction_status与host champion的mAP50_95来源字段",
+        "uncertainty": "未重新运行评价；不判断同协议下mAP50_95的真实父模型增量。"
+      },
+      "procedure": {
+        "steps": [
+          "按指标逐项绑定评价集合、manifest及协议来源。",
+          "来源或协议不一致时禁止生成可解释的差值，标记为不可比较。",
+          "仅在相同冻结集合上计算父模型增量。"
+        ],
+        "version": "metric_protocol_audit_v1.0.0"
+      }
+    }
+  ]
+}

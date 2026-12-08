@@ -1,0 +1,128 @@
+{
+ "budget": {
+  "limits": {
+   "candidates": 50,
+   "decisions": 30,
+   "evaluations": 50,
+   "forwards": 150,
+   "programs": 60
+  },
+  "remaining": {
+   "candidates": 50,
+   "decisions": 16,
+   "evaluations": 50,
+   "forwards": 141,
+   "programs": 53
+  },
+  "used": {
+   "candidates": 0,
+   "decisions": 14,
+   "evaluations": 0,
+   "forwards": 9,
+   "programs": 7
+  }
+ },
+ "cost_usd": 0.133295,
+ "decisions": 1,
+ "elapsed_seconds": 42.81115102767944,
+ "tokens": 21463,
+ "workers": [
+  {
+   "decisions": 1,
+   "errors": [],
+   "records": [
+    {
+     "content": "新增审计结论：W007 与 W003 并非参数等价：同一偏置张量有 4 个元素不同，最大绝对差约 0.019336。两者已报告的 P/R/F1/mAP50 相同，只能说明这些汇总指标未区分它们，不能证明逐对象预测相同或 W007 有额外收益。\n\n所有候选的记录父版本均为 W000，因此当前收益应相对 W000 计算，不能解释为继承 W003 后的增益。W003、W004、W007 均返回 frozen=false；现有证据无法核验其事前预测，但也不足以断言历史上从未冻结。\n\n以下提议提交审计知识，并读取原程序日志和偏置数值以核查修改依据；不修改权重、不重新评估，也不补写事前预测。",
+     "context": {
+      "full_bytes": 20109,
+      "full_messages": 14,
+      "mode": "compact",
+      "sent_bytes": 24401,
+      "sent_messages": 15
+     },
+     "cost_usd": 0.133295,
+     "decision": 3,
+     "elapsed_seconds": 42.7925124168396,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"evaluation_manifest\":\"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\",\"scope\":\"仅给定版本与固定评估集；非跨模型机制结论\",\"version\":\"v1\",\"versions\":[\"W000\",\"W003\",\"W004\",\"W007\"]},\"confidence\":0.99,\"evidence\":[\"call_dm-g2-V-r1-d0000_3:list_evaluations\",\"call_dm-g2-V-r1-d0001_0:compare_versions(W003,W007)\",\"call_dm-g2-V-r1-d0001_3:history\"],\"kind\":\"experimental\",\"statement\":\"审计 v1：固定128图评估中，W003相对真实父版本W000的Precision增加0.016632、Recall增加0.018648，TP净增8；W004的1.20倍缩放低于W003的1.15倍缩放，构成该区间内收益单调增加的反例。W007与W003已报告的P/R/F1/mAP50相同，但compare_versions显示一个偏置张量中4个元素不同、max_abs_delta=0.01933598518371582，故不能由指标相等推出参数或逐对象预测等价。W007父版本为W000，未显示相对W003的额外汇总指标收益。尚缺逐对象、类别和尺度分层证据，不能排除收益与退化相互抵消，也不能确认机制。\"}",
+       "name": "submit_knowledge",
+       "observation": "{\"error\": {\"code\": \"tool_failed\", \"message\": \"宿主工具执行失败；未将异常细节送入模型。\"}, \"ok\": false}",
+       "ok": false
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"scope\":\"当前可见记录；不推断历史记录完整性或程序实际效率\",\"version\":\"v1\"},\"confidence\":0.99,\"evidence\":[\"call_dm-g2-V-r1-d0000_0:list_data_programs\",\"call_dm-g2-V-r1-d0000_1:list_knowledge\",\"call_dm-g2-V-r1-d0000_2:list_episodes\",\"call_dm-g2-V-r1-d0000_4:prediction_status(W007)\",\"call_dm-g2-V-r1-d0001_1:prediction_status(W003)\",\"call_dm-g2-V-r1-d0001_2:prediction_status(W004)\",\"call_dm-g2-V-r1-d0001_3:history\"],\"kind\":\"tool_experience\",\"statement\":\"审计 v1：W003、W004、W007的prediction_status均返回frozen=false，故当前记录不足以比较事前预测与实测；事后预测不能补作原实验的事前证据。历史未冻结与记录不可见尚无法区分。list_data_programs、list_knowledge、list_episodes返回空列表，而history存在程序执行事件，说明未见共享登记记录不等于程序从未执行。现有证据不足以判断诊断成本是否降低；后续需核验程序内容、可重复路径，并按相同诊断任务比较时间、forward数及诊断正确性，而非仅比较产物数量。\"}",
+       "name": "submit_knowledge",
+       "observation": "{\"error\": {\"code\": \"tool_failed\", \"message\": \"宿主工具执行失败；未将异常细节送入模型。\"}, \"ok\": false}",
+       "ok": false
+      },
+      {
+       "arguments": "{\"job_id\":\"p-83313df105aee064\",\"limit\":200,\"offset\":0}",
+       "name": "read_program_log",
+       "observation": "{\"error\": {\"code\": \"missing_log\", \"message\": \"该 job 没有可读日志\"}, \"ok\": false}",
+       "ok": false
+      },
+      {
+       "arguments": "{\"count\":4,\"name\":\"param:model.23.one2one_cv2.0.2.bias\",\"start\":0,\"version\":\"W000\"}",
+       "name": "read_tensor",
+       "observation": "{\"observation\": {\"name\": \"param:model.23.one2one_cv2.0.2.bias\", \"returned\": 4, \"shape\": [4], \"start\": 0, \"values\": [1.505859375, 0.60009765625, 1.763671875, 0.6240234375]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"count\":4,\"name\":\"param:model.23.one2one_cv2.0.2.bias\",\"start\":0,\"version\":\"W003\"}",
+       "name": "read_tensor",
+       "observation": "{\"observation\": {\"name\": \"param:model.23.one2one_cv2.0.2.bias\", \"returned\": 4, \"shape\": [4], \"start\": 0, \"values\": [1.7317382097244263, 0.690112292766571, 2.0282225608825684, 0.7176269292831421]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"count\":4,\"name\":\"param:model.23.one2one_cv2.0.2.bias\",\"start\":0,\"version\":\"W007\"}",
+       "name": "read_tensor",
+       "observation": "{\"observation\": {\"name\": \"param:model.23.one2one_cv2.0.2.bias\", \"returned\": 4, \"shape\": [4], \"start\": 0, \"values\": [1.751074194908142, 0.691906750202179, 2.0088868141174316, 0.715832531452179]}, \"ok\": true}",
+       "ok": true
+      }
+     ],
+     "parent": "W000",
+     "rejected": null,
+     "request_id": "dm-g2-V-r1-d0002",
+     "time": 1796301672.357165,
+     "tool_calls": [
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"evaluation_manifest\":\"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\",\"scope\":\"仅给定版本与固定评估集；非跨模型机制结论\",\"version\":\"v1\",\"versions\":[\"W000\",\"W003\",\"W004\",\"W007\"]},\"confidence\":0.99,\"evidence\":[\"call_dm-g2-V-r1-d0000_3:list_evaluations\",\"call_dm-g2-V-r1-d0001_0:compare_versions(W003,W007)\",\"call_dm-g2-V-r1-d0001_3:history\"],\"kind\":\"experimental\",\"statement\":\"审计 v1：固定128图评估中，W003相对真实父版本W000的Precision增加0.016632、Recall增加0.018648，TP净增8；W004的1.20倍缩放低于W003的1.15倍缩放，构成该区间内收益单调增加的反例。W007与W003已报告的P/R/F1/mAP50相同，但compare_versions显示一个偏置张量中4个元素不同、max_abs_delta=0.01933598518371582，故不能由指标相等推出参数或逐对象预测等价。W007父版本为W000，未显示相对W003的额外汇总指标收益。尚缺逐对象、类别和尺度分层证据，不能排除收益与退化相互抵消，也不能确认机制。\"}",
+       "name": "submit_knowledge"
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"scope\":\"当前可见记录；不推断历史记录完整性或程序实际效率\",\"version\":\"v1\"},\"confidence\":0.99,\"evidence\":[\"call_dm-g2-V-r1-d0000_0:list_data_programs\",\"call_dm-g2-V-r1-d0000_1:list_knowledge\",\"call_dm-g2-V-r1-d0000_2:list_episodes\",\"call_dm-g2-V-r1-d0000_4:prediction_status(W007)\",\"call_dm-g2-V-r1-d0001_1:prediction_status(W003)\",\"call_dm-g2-V-r1-d0001_2:prediction_status(W004)\",\"call_dm-g2-V-r1-d0001_3:history\"],\"kind\":\"tool_experience\",\"statement\":\"审计 v1：W003、W004、W007的prediction_status均返回frozen=false，故当前记录不足以比较事前预测与实测；事后预测不能补作原实验的事前证据。历史未冻结与记录不可见尚无法区分。list_data_programs、list_knowledge、list_episodes返回空列表，而history存在程序执行事件，说明未见共享登记记录不等于程序从未执行。现有证据不足以判断诊断成本是否降低；后续需核验程序内容、可重复路径，并按相同诊断任务比较时间、forward数及诊断正确性，而非仅比较产物数量。\"}",
+       "name": "submit_knowledge"
+      },
+      {
+       "arguments": "{\"job_id\":\"p-83313df105aee064\",\"limit\":200,\"offset\":0}",
+       "name": "read_program_log"
+      },
+      {
+       "arguments": "{\"count\":4,\"name\":\"param:model.23.one2one_cv2.0.2.bias\",\"start\":0,\"version\":\"W000\"}",
+       "name": "read_tensor"
+      },
+      {
+       "arguments": "{\"count\":4,\"name\":\"param:model.23.one2one_cv2.0.2.bias\",\"start\":0,\"version\":\"W003\"}",
+       "name": "read_tensor"
+      },
+      {
+       "arguments": "{\"count\":4,\"name\":\"param:model.23.one2one_cv2.0.2.bias\",\"start\":0,\"version\":\"W007\"}",
+       "name": "read_tensor"
+      }
+     ],
+     "track": "dm_v",
+     "usage": {
+      "completion_tokens": 1299,
+      "prompt_tokens": 20164,
+      "total_tokens": 21463
+     },
+     "worker": "V"
+    }
+   ],
+   "track": "dm_v",
+   "worker": "V"
+  }
+ ]
+}

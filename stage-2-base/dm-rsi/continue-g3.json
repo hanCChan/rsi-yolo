@@ -1,0 +1,109 @@
+{
+ "budget": {
+  "limits": {
+   "candidates": 100,
+   "decisions": 48,
+   "evaluations": 80,
+   "forwards": 240,
+   "programs": 100
+  },
+  "remaining": {
+   "candidates": 100,
+   "decisions": 0,
+   "evaluations": 80,
+   "forwards": 233,
+   "programs": 95
+  },
+  "used": {
+   "candidates": 0,
+   "decisions": 48,
+   "evaluations": 0,
+   "forwards": 7,
+   "programs": 5
+  }
+ },
+ "result": {
+  "budget": {
+   "limits": {
+    "candidates": 100,
+    "decisions": 48,
+    "evaluations": 80,
+    "forwards": 240,
+    "programs": 100
+   },
+   "remaining": {
+    "candidates": 100,
+    "decisions": 0,
+    "evaluations": 80,
+    "forwards": 233,
+    "programs": 95
+   },
+   "used": {
+    "candidates": 0,
+    "decisions": 48,
+    "evaluations": 0,
+    "forwards": 7,
+    "programs": 5
+   }
+  },
+  "cost_usd": 0.261695,
+  "decisions": 1,
+  "elapsed_seconds": 16.040465831756592,
+  "tokens": 50491,
+  "workers": [
+   {
+    "decisions": 1,
+    "errors": [],
+    "records": [
+     {
+      "content": "宿主最新状态显示 **decisions=0**，本轮停止新增研究动作；不提交候选、不运行干预或评价，也不声称完成新的知识登记。\n\n**当前结论**\n- W003 的 `reg_max=1`、运行时 DFL 为 Identity 已确立，但这不足以证明完整解码链及固定候选身份已核验。\n- program 10 已保存联合回归/解码观测，状态仍为 **unverified**。现有证据尚不能区分框尺寸/中心误差、上游表征不足与分类分数—定位质量排序失配，因此暂不支持具体权重替换。\n- 不沿用此前分数差超出 `1e-5` 容差的身份绑定；anchor4714 属于另一 GT，只能作独立对照，不能充当目标 GT2 的候选。\n\n**恢复后的最小下一步**：读取 program 10 的完整实际解码源码、图像坐标元信息和存储预测格式，复用已保存数组核验“四通道→距离→解码框→原图坐标”，再按既定容差检查 anchor9035 的类别、分数与唯一输出行。身份门槛不放宽，核验通过前不开展机制干预。",
+      "context": {
+       "actual_input_tokens": 50029,
+       "calibrated": true,
+       "compacted": false,
+       "context_bytes": 70984,
+       "context_window": 200000,
+       "declaration_bytes": 11791,
+       "estimated_input_tokens": 50029,
+       "full_bytes": 42473,
+       "full_messages": 2,
+       "hard_limit_tokens": 176000,
+       "max_assistant_message_bytes": 12000,
+       "max_output_tokens": 24000,
+       "max_tool_message_bytes": 12000,
+       "mode": "compact",
+       "pre_call_estimated_input_tokens": 61665,
+       "recent_messages": 8,
+       "sent_bytes": 70984,
+       "sent_messages": 3,
+       "soft_limit_tokens": 168000,
+       "tokens_per_byte": 0.35
+      },
+      "cost_usd": 0.261695,
+      "decision": 1,
+      "elapsed_seconds": 14.2240469455719,
+      "kind": "decision",
+      "observations": [],
+      "parent": "W003",
+      "rejected": null,
+      "request_id": "dm-v2-g3-U-cont-d0000",
+      "time": 1796429370.8088279,
+      "tool_calls": [],
+      "track": "dm_u",
+      "usage": {
+       "completion_tokens": 462,
+       "prompt_tokens": 50029,
+       "total_tokens": 50491
+      },
+      "worker": "U"
+     }
+    ],
+    "track": "dm_u",
+    "worker": "U"
+   }
+  ]
+ },
+ "roles": [
+  "U"
+ ]
+}

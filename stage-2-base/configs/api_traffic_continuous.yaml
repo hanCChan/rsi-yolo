@@ -1,0 +1,21 @@
+# Authorized 2026-12-05: same ledger, <=100 new calls, <=$2/call, $700 total reservations.
+schema_version: 1
+backend: ducc_cli
+model_alias: astra-max
+model: gpt-6.2-astra
+effort: max
+cli: /root/.comate/baidu-cc/bin/ducc
+username_env: RSI_DUCC_USERNAME
+timeout_seconds: 300
+max_budget_usd_per_call: 2.0
+max_calls: 500
+max_reserved_usd: 700.0
+max_attempts_per_request: 1
+max_concurrency: 4
+request_limit_bytes: 524288
+response_limit_bytes: 2097152
+state_dir: .runtime/api-rsi-v1
+local:
+  host: 127.0.0.1
+  port: 8765
+  token_env: RSI_API_TOKEN

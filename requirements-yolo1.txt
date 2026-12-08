@@ -1,0 +1,9 @@
+# Python 3.10.0, with the existing CUDA 11.8 PyTorch wheels migrated offline.
+torch==2.1.2+cu118
+torchvision==0.16.2+cu118
+numpy==1.26.4
+opencv-python==4.10.0.84
+# Match the Ultralytics version recorded in the model's training log.
+ultralytics==8.4.48
+# The remaining inference dependencies are resolved by pip.
+scipy==1.15.3

@@ -1,0 +1,198 @@
+{
+ "baseline": {
+  "eval_images": 128,
+  "eval_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+  "f1": 0.7912087912087912,
+  "fn": 69,
+  "fp": 121,
+  "ground_truth": 429,
+  "map50": 0.7700756760433498,
+  "precision": 0.7484407484407485,
+  "recall": 0.8391608391608392,
+  "tp": 360,
+  "version": "W000"
+ },
+ "budget": {
+  "limits": {
+   "candidates": 60,
+   "evaluations": 50,
+   "forwards": 120,
+   "programs": 40
+  },
+  "remaining": {
+   "candidates": 60,
+   "evaluations": 50,
+   "forwards": 120,
+   "programs": 40
+  },
+  "used": {
+   "candidates": 0,
+   "evaluations": 0,
+   "forwards": 0,
+   "programs": 0
+  }
+ },
+ "created_at": 1796284071.2540216,
+ "error_comparison": {
+  "class_fix_rule": "wrong-class box at IoU >= 0.5 -> correct TP",
+  "logic": "objects matched by image and GT index; TP/wrong-class/miss states are compared separately; FP changes use rounded boxes",
+  "raw_predictions_preserved": true,
+  "unit_test": "test_compare_candidate_errors_detects_class_and_localization_changes"
+ },
+ "evaluation_manifest": {
+  "path": "pilot-01/eval_128.json",
+  "sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2"
+ },
+ "hashes": {
+  "baseline_sha256": "aa14f198eece2de86ad932c490ac0af57a9f9876525406990f49e66f6c21eb56",
+  "eval_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+  "research_images_sha256": "d09a13e20762cde684fcc318e2561235bc88e08d50950c32521abb573eed65d4"
+ },
+ "model": {
+  "adapter": "yolo26",
+  "architecture_sha256": "7e70a790b1ada8a5d176d7a745cb1c1adde235145b18cca729b49809892b6017",
+  "buffer_tensors": 534,
+  "buffers": 70706,
+  "class": "DetectionModel",
+  "end2end": true,
+  "fused": false,
+  "head": {
+   "class": "Detect",
+   "max_det": 300,
+   "module": "model.23",
+   "nc": 20,
+   "one2many_present": true,
+   "one2one_present": true,
+   "reg_max": 1,
+   "saved_max_det": 100,
+   "stride": [
+    8.0,
+    16.0,
+    32.0
+   ]
+  },
+  "parameter_tensors": 558,
+  "parameters": 26207184,
+  "state_sha256": "5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68",
+  "state_tensors": 1092
+ },
+ "pilot": "01",
+ "pool_evidence": {
+  "by_type": {
+   "background_fp": 28,
+   "class_confusion_fn": 23,
+   "class_confusion_fp": 24,
+   "duplicate_fp": 20,
+   "localization_fn": 12,
+   "localization_fp": 17,
+   "missed_fn": 9,
+   "tp": 247
+  },
+  "cases": 380,
+  "images": 96,
+  "predictions": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/pilot-01/research_pool_evidence/predictions.jsonl",
+  "raw_predictions": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/pilot-01/research_pool_evidence/predictions_raw.jsonl"
+ },
+ "prompts": {
+  "all_required_present": true,
+  "bytes": 3380,
+  "required_capabilities_present": {
+   "arbitrary_math": true,
+   "complete_tensors": true,
+   "error_records": true,
+   "ground_truth": true,
+   "individual_parameters": true,
+   "multiple_candidates": true,
+   "multiple_layers": true,
+   "no_predefined_order": true,
+   "no_retraining": true
+  },
+  "restriction_phrases_present": [],
+  "sha256": "c2f844802394f1771f463170faab6df19bf24fcf51bc53f0dde95635c2896904"
+ },
+ "schema_version": 1,
+ "selected_evidence": {
+  "classes": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   11,
+   12,
+   15,
+   16,
+   17,
+   18
+  ],
+  "fn": 18,
+  "fp": 51,
+  "ground_truth_objects": 82,
+  "images": 24,
+  "tp": 64,
+  "types": {
+   "background_fp": 12,
+   "class_confusion_fn": 5,
+   "class_confusion_fp": 6,
+   "duplicate_fp": 8,
+   "localization_fn": 4,
+   "localization_fp": 5,
+   "missed_fn": 2,
+   "tp": 21
+  }
+ },
+ "source": {
+  "path": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/checkpoint/last.pt",
+  "sha256": "7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2"
+ },
+ "splits": {
+  "development_images": 8381,
+  "eval_images": 128,
+  "eval_subset_of_development": true,
+  "holdout_images": 2725,
+  "holdout_overlap": 0,
+  "proposal_sha256": "7d2d16db4739966ed1151d090d04ad67c0b2d8d1222a25c200064fab018a8f36",
+  "research_images": 2250,
+  "research_subset_of_research": true,
+  "selected_research": 24
+ },
+ "tools": {
+  "count": 17,
+  "error_types_tool": true,
+  "eval_images": 128,
+  "fixed_eval_manifest": true,
+  "forward_modes": [
+   "fused",
+   "raw"
+  ],
+  "names": [
+   "activate_version",
+   "compare_candidate_errors",
+   "compare_versions",
+   "evaluate_candidate",
+   "forward_capture",
+   "history",
+   "inspect_model",
+   "list_cases",
+   "list_research_images",
+   "list_state",
+   "propose_scaled_tensor",
+   "read_case",
+   "read_tensor",
+   "read_transcript",
+   "run_research_program",
+   "submit_replacements",
+   "tensor_info"
+  ],
+  "program_layer_filter": [],
+  "program_version_and_code": true,
+  "raw_predictions_file": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/pilot-01/lab/evidence/predictions_raw.jsonl",
+  "raw_predictions_preserved": true,
+  "submit_any_npz": true,
+  "transcript_tool": "read_transcript (added by ResearchSession)"
+ }
+}

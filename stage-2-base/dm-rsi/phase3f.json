@@ -1,0 +1,217 @@
+{
+ "budget": {
+  "limits": {
+   "candidates": 50,
+   "decisions": 30,
+   "evaluations": 50,
+   "forwards": 150,
+   "programs": 60
+  },
+  "remaining": {
+   "candidates": 48,
+   "decisions": 7,
+   "evaluations": 47,
+   "forwards": 140,
+   "programs": 53
+  },
+  "used": {
+   "candidates": 2,
+   "decisions": 23,
+   "evaluations": 3,
+   "forwards": 10,
+   "programs": 7
+  }
+ },
+ "cost_usd": 0.32581,
+ "decisions": 2,
+ "elapsed_seconds": 78.83085250854492,
+ "tokens": 54622,
+ "workers": [
+  {
+   "decisions": 2,
+   "errors": [],
+   "records": [
+    {
+     "content": "两次知识提交均失败，尚未确认入库；两次文件读取返回 invalid_artifact，不能据此判断文件内容或程序验证结果。\n\n已支持的结论仍是：W008 相对 W003 没有新增整体 P/R 收益；W009 丢失了父模型的整体 P/R 收益。尺寸不足的机制解释、对象级结果等价、跨类别与尺度无损，以及数据程序是否降低诊断成本，均不足以判断。\n\n以下重试精简知识提交，并核查程序的实际日志、文件索引及子候选评估记录。仅提出宿主动作，不修改权重。",
+     "context": {
+      "full_bytes": 34218,
+      "full_messages": 15,
+      "mode": "compact",
+      "sent_bytes": 38525,
+      "sent_messages": 16
+     },
+     "cost_usd": 0.187915,
+     "decision": 3,
+     "elapsed_seconds": 48.50816011428833,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"evaluation_manifest_sha256\":\"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\",\"missing_evidence\":[\"配对内部前向验证\",\"新增与丢失匹配的对象身份\",\"按图像、类别和尺度分层的副作用\"],\"scope\":\"已记录固定128图的整体P/R\"},\"confidence\":0.97,\"evidence\":[\"prediction_status W003: actual_sha256=fec50f8ec62c98cfe34fb27497a31beab6a908f7ae21fb15ac19ce63880dd99b\",\"prediction_status W008: parent=W003; actual_sha256=7236e999c3938a84e596a5193b3992ddd9e301f29e31adbd8c2e87dd4f6502e6\",\"prediction_status W009: parent=W003; actual_sha256=83e02cd50a9ff72a8d6358ef18020f0247c92e2c4573731fb63a357146d23573\"],\"kind\":\"experimental\",\"statement\":\"parent_increment_audit_v1.0.1：固定128图记录中，W003的Precision/Recall为0.7650727651/0.8578088578。父模型为W003的W008两项相同，新增整体P/R收益为零；W009两项为0.7484407484/0.8391608392，相对父模型分别下降0.0166320166/0.0186480186。不能将相对W000的旧收益计为子候选增量。结果与尺寸保留对照的解析假设相容，但不足以证明原错误由尺寸不足造成，也不能证明对象级结果等价或各类别、尺度均无损。此前提交失败，本次为重试，不宣称已经入库。\"}",
+       "name": "submit_knowledge",
+       "observation": "{\"observation\": {\"author\": \"Astra-V\", \"conditions\": {\"evaluation_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"missing_evidence\": [\"配对内部前向验证\", \"新增与丢失匹配的对象身份\", \"按图像、类别和尺度分层的副作用\"], \"scope\": \"已记录固定128图的整体P/R\"}, \"confidence\": 0.97, \"created\": 1796303732.972128, \"evidence\": [\"prediction_status W003: actual_sha256=fec50f8ec62c98cfe34fb27497a31beab6a908f7ae21fb15ac19ce63880dd99b\", \"prediction_status W008: parent=W003; actual_sha256=7236e999c3938a84e596a5193b3992ddd9e301f29e31adbd8c2e87dd4f6502e6\", \"prediction_status W009: parent=W003; actual_sha256=83e02cd50a9ff72a8d6358ef18020f0247c92e2c4573731fb63a357146d23573\"], \"hash\": \"7b6c2468681062dd3fd1806df8413bd6699c54e90c74ec55ce5422b3a2e8d1f4\", \"id\": 1, \"kind\": \"experimental\", \"statement\": \"parent_increment_audit_v1.0.1：固定128图记录中，W003的Precision/Recall为0.7650727651/0.8578088578。父模型为W003的W008两项相同，新增整体P/R收益为零；W009两项为0.7484407484/0.8391608392，相对父模型分别下降0.0166320166/0.0186480186。不能将相对W000的旧收益计为子候选增量。结果与尺寸保留对照的解析假设相容，但不足以证明原错误由尺寸不足造成，也不能证明对象级结果等价或各类别、尺度均无损。此前提交失败，本次为重试，不宣称已经入库。\", \"status\": \"active\", \"supersedes\": null}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"uncertainty\":\"工具失败原因及mAP来源差异原因均未知\",\"verification_plan\":[\"核对mAP50–95的样本清单、样本数与计算配置\",\"读取程序metadata和实际日志以定位可访问文件\",\"提交后以成功回执或共享知识读取确认入库\"]},\"confidence\":0.98,\"evidence\":[\"prediction_status W003/W008/W009: prediction.baseline及comparison/local字段\",\"list_episodes: E-g2-W003 evaluation.map50_95\",\"prediction_status W008/W009: local_baseline.map50_95_source=full_13356\",\"call_dm-g2-V-r2-d0001_0及_1: tool_failed\",\"call_dm-g2-V-r2-d0001_3及_4: invalid_artifact\"],\"kind\":\"tool_experience\",\"statement\":\"prediction_and_source_audit_v1.0.1：预测评分必须使用冻结预测明确声明的基线，候选新增收益则使用真实父模型，两者应分别报告。W008/W009声明baseline=W000，其全局P/R方向评分均为2/2；local评分使用W003，不能直接用于判定原预测失败。W003模糊方向文本产生direction_known=0，不能报告为预测命中。另，W003 episode实测mAP50–95为0.5120699658，而子候选的W003 local_baseline为0.5413281209并标记full_13356；来源尚未统一，不应据此计算同协议定位质量退化幅度。submit_knowledge失败意味着未确认持久化；invalid_artifact只证明本次文件读取失败，不证明程序产物不存在或内容错误。\"}",
+       "name": "submit_knowledge",
+       "observation": "{\"error\": {\"code\": \"tool_failed\", \"message\": \"宿主工具执行失败；未将异常细节送入模型。\"}, \"ok\": false}",
+       "ok": false
+      },
+      {
+       "arguments": "{\"program_id\":1}",
+       "name": "read_data_program",
+       "observation": "{\"observation\": {\"author\": \"Astra-D\", \"created\": 1796301379.221196, \"description\": \"W000 的 24 张批准研究图像上的版本化错误类型×类别×相对尺寸×来源 IoU 索引、GT 关联表、确定性错误/正确对照队列及模块观测查询入口。包含可重跑 Python 程序、来源哈希、metadata 和完整 validation。真实执行退出码为 0，但 validation_status=requires_review，发现大量 prediction reference mismatch；预测坐标格式和 pred_index 语义尚未验证，预测关联不得作为可信内部计算索引使用。GT 重建与计数检查应以 validation_v1.json 的逐项结果为准。可用于提出定位、类别混淆和重复检测的选样问题，不构成机制验证、因果对照或官方评价结果。原始 cases/predictions/GT 未修改；不得将失败版本视作已修复。\", \"files\": [{\"bytes\": 164313, \"name\": \"case_index_v1.jsonl\", \"sha256\": \"dce46c8e5f718048d0d4877b4d6adbffe4deab8be489c7700f7ab518d66e767d\"}, {\"bytes\": 14556, \"name\": \"case_mechanism_index_v1.py\", \"sha256\": \"6a6ffe0653c235a239492c1c86d452c6617c66ea7265344b260fd23f5f3dee25\"}, {\"bytes\": 23897, \"name\": \"error_control_pairs_v1.jsonl\", \"sha256\": \"f978488447e8d2ee505aa169cf7cae827e1e7d6ae99aa9288c1d004733970991\"}, {\"bytes\": 50637, \"name\": \"gt_object_index_v1.jsonl\", \"sha256\": \"40300b69c9edb60e373e93b6fcab3271bfe05c40f1b5ee3645c70bba51ba4651\"}, {\"bytes\": 4165, \"name\": \"metadata_v1.json\", \"sha256\": \"f006cd365575e3baa7a4223699a5da55cfc7f47fdd4a69e542110a2a300157f0\"}, {\"bytes\": 5583, \"name\": \"module_queries_v1.json\", \"sha256\": \"3de2c48e17f656311515e92edb674297d8f2567046492ce22f7b7ba7b00dccd2\"}, {\"bytes\": 10806, \"name\": \"strata_v1.json\", \"sha256\": \"7a5aa90ba76406e15a52091b6df3f90235fb8f2a6d71c68c26d525b1c0f255f7\"}, {\"bytes\": 17438, \"name\": \"validation_v1.json\", \"sha256\": \"d9c09dd91806314e3acf4ad3198a79fe81a852d52fbd73b6b59c6f8087e35d37\"}], \"hash\": \"20af7e7e12a8fa7d4b9e2a92f63f23328937bb10af1305d60c2e900926117891\", \"id\": 1, \"job_id\": \"p-0a3f1a02bac5705d\", \"name\": \"case_mechanism_index_v1.0.0_requires_review\", \"program_sha256\": \"408b6587f374db53315637066fd670d3ff51d7029de8d2bfc8dc1c2568d21be1\", \"root\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/D/sandbox/jobs/p-0a3f1a02bac5705d/out\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"job_id\":\"p-0a3f1a02bac5705d\",\"limit\":200,\"offset\":0}",
+       "name": "read_program_log",
+       "observation": "{\"error\": {\"code\": \"missing_log\", \"message\": \"该 job 没有可读日志\"}, \"ok\": false}",
+       "ok": false
+      },
+      {
+       "arguments": "{\"limit\":20,\"version\":\"W008\"}",
+       "name": "list_evaluations",
+       "observation": "{\"observation\": {\"evaluations\": []}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":20,\"version\":\"W009\"}",
+       "name": "list_evaluations",
+       "observation": "{\"observation\": {\"evaluations\": []}, \"ok\": true}",
+       "ok": true
+      }
+     ],
+     "parent": "W000",
+     "rejected": null,
+     "request_id": "dm-g2-V-r2-d0002",
+     "time": 1796303732.9911602,
+     "tool_calls": [
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"evaluation_manifest_sha256\":\"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\",\"missing_evidence\":[\"配对内部前向验证\",\"新增与丢失匹配的对象身份\",\"按图像、类别和尺度分层的副作用\"],\"scope\":\"已记录固定128图的整体P/R\"},\"confidence\":0.97,\"evidence\":[\"prediction_status W003: actual_sha256=fec50f8ec62c98cfe34fb27497a31beab6a908f7ae21fb15ac19ce63880dd99b\",\"prediction_status W008: parent=W003; actual_sha256=7236e999c3938a84e596a5193b3992ddd9e301f29e31adbd8c2e87dd4f6502e6\",\"prediction_status W009: parent=W003; actual_sha256=83e02cd50a9ff72a8d6358ef18020f0247c92e2c4573731fb63a357146d23573\"],\"kind\":\"experimental\",\"statement\":\"parent_increment_audit_v1.0.1：固定128图记录中，W003的Precision/Recall为0.7650727651/0.8578088578。父模型为W003的W008两项相同，新增整体P/R收益为零；W009两项为0.7484407484/0.8391608392，相对父模型分别下降0.0166320166/0.0186480186。不能将相对W000的旧收益计为子候选增量。结果与尺寸保留对照的解析假设相容，但不足以证明原错误由尺寸不足造成，也不能证明对象级结果等价或各类别、尺度均无损。此前提交失败，本次为重试，不宣称已经入库。\"}",
+       "name": "submit_knowledge"
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"uncertainty\":\"工具失败原因及mAP来源差异原因均未知\",\"verification_plan\":[\"核对mAP50–95的样本清单、样本数与计算配置\",\"读取程序metadata和实际日志以定位可访问文件\",\"提交后以成功回执或共享知识读取确认入库\"]},\"confidence\":0.98,\"evidence\":[\"prediction_status W003/W008/W009: prediction.baseline及comparison/local字段\",\"list_episodes: E-g2-W003 evaluation.map50_95\",\"prediction_status W008/W009: local_baseline.map50_95_source=full_13356\",\"call_dm-g2-V-r2-d0001_0及_1: tool_failed\",\"call_dm-g2-V-r2-d0001_3及_4: invalid_artifact\"],\"kind\":\"tool_experience\",\"statement\":\"prediction_and_source_audit_v1.0.1：预测评分必须使用冻结预测明确声明的基线，候选新增收益则使用真实父模型，两者应分别报告。W008/W009声明baseline=W000，其全局P/R方向评分均为2/2；local评分使用W003，不能直接用于判定原预测失败。W003模糊方向文本产生direction_known=0，不能报告为预测命中。另，W003 episode实测mAP50–95为0.5120699658，而子候选的W003 local_baseline为0.5413281209并标记full_13356；来源尚未统一，不应据此计算同协议定位质量退化幅度。submit_knowledge失败意味着未确认持久化；invalid_artifact只证明本次文件读取失败，不证明程序产物不存在或内容错误。\"}",
+       "name": "submit_knowledge"
+      },
+      {
+       "arguments": "{\"program_id\":1}",
+       "name": "read_data_program"
+      },
+      {
+       "arguments": "{\"job_id\":\"p-0a3f1a02bac5705d\",\"limit\":200,\"offset\":0}",
+       "name": "read_program_log"
+      },
+      {
+       "arguments": "{\"limit\":20,\"version\":\"W008\"}",
+       "name": "list_evaluations"
+      },
+      {
+       "arguments": "{\"limit\":20,\"version\":\"W009\"}",
+       "name": "list_evaluations"
+      }
+     ],
+     "track": "dm_v",
+     "usage": {
+      "completion_tokens": 1597,
+      "prompt_tokens": 29598,
+      "total_tokens": 31195
+     },
+     "worker": "V"
+    },
+    {
+     "content": "父模型增量审计已成功入库（知识 ID 1）；预测基线与评估来源审计仍未确认入库。\n\n程序 1 的登记信息明确标为 requires_review，并报告大量预测引用不匹配。因此，不能把其预测关联用作可信的内部计算索引；是否降低诊断成本、GT 检查是否通过，仍不足以判断。程序退出码为 0 不等于验证通过。\n\nW008/W009 的评估列表返回空，与此前 prediction_status 中存在实际指标的记录需要核对；空列表本身不能推翻已有记录。以下请求重新读取预测状态和共享研究记录，并提交限定于登记信息的数据程序审计。不修改权重，也不重新评估候选。",
+     "context": {
+      "full_bytes": 43001,
+      "full_messages": 22,
+      "mode": "compact",
+      "sent_bytes": 28165,
+      "sent_messages": 16
+     },
+     "cost_usd": 0.137895,
+     "decision": 4,
+     "elapsed_seconds": 30.275208234786987,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{\"limit\":20}",
+       "name": "list_data_programs",
+       "observation": "{\"observation\": {\"programs\": [{\"author\": \"Astra-D\", \"created\": 1796301379.221196, \"description\": \"W000 的 24 张批准研究图像上的版本化错误类型×类别×相对尺寸×来源 IoU 索引、GT 关联表、确定性错误/正确对照队列及模块观测查询入口。包含可重跑 Python 程序、来源哈希、metadata 和完整 validation。真实执行退出码为 0，但 validation_status=requires_review，发现大量 prediction reference mismatch；预测坐标格式和 pred_index 语义尚未验证，预测关联不得作为可信内部计算索引使用。GT 重建与计数检查应以 validation_v1.json 的逐项结果为准。可用于提出定位、类别混淆和重复检测的选样问题，不构成机制验证、因果对照或官方评价结果。原始 cases/predictions/GT 未修改；不得将失败版本视作已修复。\", \"files\": [{\"bytes\": 164313, \"name\": \"case_index_v1.jsonl\", \"sha256\": \"dce46c8e5f718048d0d4877b4d6adbffe4deab8be489c7700f7ab518d66e767d\"}, {\"bytes\": 14556, \"name\": \"case_mechanism_index_v1.py\", \"sha256\": \"6a6ffe0653c235a239492c1c86d452c6617c66ea7265344b260fd23f5f3dee25\"}, {\"bytes\": 23897, \"name\": \"error_control_pairs_v1.jsonl\", \"sha256\": \"f978488447e8d2ee505aa169cf7cae827e1e7d6ae99aa9288c1d004733970991\"}, {\"bytes\": 50637, \"name\": \"gt_object_index_v1.jsonl\", \"sha256\": \"40300b69c9edb60e373e93b6fcab3271bfe05c40f1b5ee3645c70bba51ba4651\"}, {\"bytes\": 4165, \"name\": \"metadata_v1.json\", \"sha256\": \"f006cd365575e3baa7a4223699a5da55cfc7f47fdd4a69e542110a2a300157f0\"}, {\"bytes\": 5583, \"name\": \"module_queries_v1.json\", \"sha256\": \"3de2c48e17f656311515e92edb674297d8f2567046492ce22f7b7ba7b00dccd2\"}, {\"bytes\": 10806, \"name\": \"strata_v1.json\", \"sha256\": \"7a5aa90ba76406e15a52091b6df3f90235fb8f2a6d71c68c26d525b1c0f255f7\"}, {\"bytes\": 17438, \"name\": \"validation_v1.json\", \"sha256\": \"d9c09dd91806314e3acf4ad3198a79fe81a852d52fbd73b6b59c6f8087e35d37\"}], \"hash\": \"20af7e7e12a8fa7d4b9e2a92f63f23328937bb10af1305d60c2e900926117891\", \"id\": 1, \"job_id\": \"p-0a3f1a02bac5705d\", \"name\": \"case_mechanism_index_v1.0.0_requires_review\", \"program_sha256\": \"408b6587f374db53315637066fd670d3ff51d7029de8d2bfc8dc1c2568d21be1\", \"root\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/D/sandbox/jobs/p-0a3f1a02bac5705d/out\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":30}",
+       "name": "list_knowledge",
+       "observation": "{\"observation\": {\"entries\": [{\"author\": \"Astra-V\", \"conditions\": {\"evaluation_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"missing_evidence\": [\"配对内部前向验证\", \"新增与丢失匹配的对象身份\", \"按图像、类别和尺度分层的副作用\"], \"scope\": \"已记录固定128图的整体P/R\"}, \"confidence\": 0.97, \"created\": 1796303732.972128, \"evidence\": [\"prediction_status W003: actual_sha256=fec50f8ec62c98cfe34fb27497a31beab6a908f7ae21fb15ac19ce63880dd99b\", \"prediction_status W008: parent=W003; actual_sha256=7236e999c3938a84e596a5193b3992ddd9e301f29e31adbd8c2e87dd4f6502e6\", \"prediction_status W009: parent=W003; actual_sha256=83e02cd50a9ff72a8d6358ef18020f0247c92e2c4573731fb63a357146d23573\"], \"hash\": \"7b6c2468681062dd3fd1806df8413bd6699c54e90c74ec55ce5422b3a2e8d1f4\", \"id\": 1, \"kind\": \"experimental\", \"statement\": \"parent_increment_audit_v1.0.1：固定128图记录中，W003的Precision/Recall为0.7650727651/0.8578088578。父模型为W003的W008两项相同，新增整体P/R收益为零；W009两项为0.7484407484/0.8391608392，相对父模型分别下降0.0166320166/0.0186480186。不能将相对W000的旧收益计为子候选增量。结果与尺寸保留对照的解析假设相容，但不足以证明原错误由尺寸不足造成，也不能证明对象级结果等价或各类别、尺度均无损。此前提交失败，本次为重试，不宣称已经入库。\", \"status\": \"active\", \"supersedes\": null}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":20}",
+       "name": "list_episodes",
+       "observation": "{\"observation\": {\"episodes\": [{\"actual\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"local_baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"map50_95_source\": \"full_13356\", \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"metrics\": {\"f1\": 0.8087912087912088, \"map50\": 0.7959683501492673, \"map50_95\": 0.5120699658072562, \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578}}, \"actual_at\": 1796301957.149586, \"comparison\": {\"direction_hits\": 0, \"direction_known\": 0, \"fields\": {}, \"local\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"map50_95_source\": \"full_13356\", \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"fields\": {}}}, \"created\": 1796302021.5352106, \"data\": {\"eval_images\": 128, \"eval_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"research_images_sha256\": \"d09a13e20762cde684fcc318e2561235bc88e08d50950c32521abb573eed65d4\"}, \"evaluation\": {\"baseline\": {\"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392, \"version\": \"W000\"}, \"delta\": {\"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"detections_sha256\": \"a01d5c7af91d5ac401884db92f72aca0870c1082366fb38f6fe2ad98cf8f849a\", \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8087912087912088, \"fn\": 61, \"fp\": 113, \"ground_truth\": 429, \"images\": 128, \"local_baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392, \"version\": \"W000\"}, \"local_delta\": {\"f1\": 0.01758241758241763, \"map50\": 0.025892674105917446, \"map50_95\": -0.08345917192442753, \"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"map50\": 0.7959683501492673, \"map50_95\": 0.5120699658072562, \"parent\": \"W000\", \"precision\": 0.7650727650727651, \"prediction_comparison\": {\"direction_hits\": 0, \"direction_known\": 0, \"fields\": {}, \"local\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"map50_95_source\": \"full_13356\", \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"fields\": {}}}, \"predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/E/evaluations/W003-128.jsonl\", \"raw_predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/E/evaluations/W003-128-raw.jsonl\", \"recall\": 0.8578088578088578, \"tp\": 368, \"version\": \"W003\", \"weights_sha256\": \"b3f5e738f1f7c0cabc5afc89bffbc0bab0e1ea1246e1388eb44794bf2f14fa3a\"}, \"generation\": 2, \"id\": \"E-g2-W003\", \"intervention\": {\"changes\": {\"buffers\": [], \"parameters\": [\"param:model.23.one2one_cv2.0.2.bias\"]}, \"metadata\": {\"adapter\": \"yolo26\", \"factor\": 1.15, \"operation\": \"scale_tensor\", \"tensor\": \"param:model.23.one2one_cv2.0.2.bias\"}, \"noop\": false}, \"knowledge_version\": 0, \"model\": {\"architecture_sha256\": \"7e70a790b1ada8a5d176d7a745cb1c1adde235145b18cca729b49809892b6017\", \"parents\": [\"W000\"], \"registry\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/pilot-01/registry\", \"state_sha256\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\"}, \"parent\": \"W000\", \"payload_sha256\": \"0f2be2109772c8b92d7ce5ed9baefc8270607ccc81f994863b4d6ef0dfcfd122\", \"prediction\": {\"baseline\": \"W000\", \"cannot_predict\": \"无法可靠预测 P/R 的数值增量、发生变化的具体对象或尺度归属；现有 FP trace 的 best_prediction 与原 FP 不同，不能作为因果机制验证。\", \"confidence\": 0.35, \"evidence\": [\"read_tensor W000: param:model.23.one2one_cv2.0.2.bias\", \"read_tensor W003: param:model.23.one2one_cv2.0.2.bias\", \"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\", \"prediction_status W003: frozen=false\"], \"expected_internal_change\": \"one-to-one stride-8 回归最终偏置变化导致未裁剪解码框宽度增加约 3.923435 输入像素、高度增加约 1.468945 输入像素，中心向右/下移动约 0.154688/0.014356 输入像素。其他尺度回归与类别分支不受该参数编辑直接影响。\", \"expected_precision_direction\": \"弱预测：略升或基本不变；也可能下降。\", \"expected_recall_direction\": \"弱预测：略升或基本不变；也可能下降。\", \"mechanism_hypothesis\": \"若部分定位错误源于框尺寸不足，扩框可能使其越过 IoU=0.5；这是待验证假设，尚无可信对象级内部关联支持。\", \"prediction_version\": \"ltrb_reference_prediction_v1.0.0\", \"side_effects_and_failure_modes\": [\"原本准确或过大的框可能因扩张而降低 IoU。\", \"裁剪、图像坐标缩放、导出数值误差和匹配规则可能改变最终表现。\", \"小目标对固定像素扩张可能更敏感；类别混淆并未被修复。\", \"类别分数虽在计算上不受直接影响，但匹配与后处理结果不保证完全不变。\"]}, \"prediction_sha256\": \"3bea3a970d9949c98fd8b1310cbc18973767ed097eaf22f22d50237d1aae7ff1\", \"prediction_version\": \"W003\", \"revisions\": [], \"version\": \"W003\", \"worker\": \"E\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"version\":\"W008\"}",
+       "name": "prediction_status",
+       "observation": "{\"observation\": {\"actual\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"local_baseline\": {\"f1\": 0.8087912087912088, \"map50\": 0.7959683501492673, \"map50_95\": 0.5413281208977685, \"map50_95_source\": \"full_13356\", \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578}, \"metrics\": {\"f1\": 0.8087912087912088, \"map50\": 0.7959683501492673, \"map50_95\": 0.5120803676997421, \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578}}, \"actual_at\": 1796302129.1941793, \"actual_sha256\": \"7236e999c3938a84e596a5193b3992ddd9e301f29e31adbd8c2e87dd4f6502e6\", \"author\": \"astra\", \"comparison\": {\"direction_hits\": 2, \"direction_known\": 2, \"fields\": {\"precision\": {\"actual_delta\": 0.016632016632016633, \"actual_direction\": \"up\", \"direction_hit\": true, \"predicted_direction\": \"up\"}, \"recall\": {\"actual_delta\": 0.018648018648018683, \"actual_direction\": \"up\", \"direction_hit\": true, \"predicted_direction\": \"up\"}}, \"local\": {\"baseline\": {\"f1\": 0.8087912087912088, \"map50\": 0.7959683501492673, \"map50_95\": 0.5413281208977685, \"map50_95_source\": \"full_13356\", \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578}, \"fields\": {\"precision\": {\"actual_delta\": 0.0, \"actual_direction\": \"flat\", \"direction_hit\": false, \"predicted_direction\": \"up\"}, \"recall\": {\"actual_delta\": 0.0, \"actual_direction\": \"flat\", \"direction_hit\": false, \"predicted_direction\": \"up\"}}}}, \"created\": 1796301908.5752635, \"eval_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"frozen\": true, \"parent\": \"W003\", \"prediction\": {\"baseline\": \"W000\", \"cannot_predict\": \"不能可靠预测具体指标增量、变化对象，或证明尺寸不足是原错误原因；内部变化目前是解析预测，尚未通过配对前向验证。\", \"confidence\": 0.35, \"construction_parent\": \"W003\", \"evidence\": [\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\", \"p-75551607833db4a7: size_only_v1.npz\", \"独立 read_tensor W000/W003: param:model.23.one2one_cv2.0.2.bias\", \"submit_replacements: W008，仅一个回归偏置张量变化\"], \"expected_internal_change\": \"相对 W000，未裁剪 stride-8 解码框宽度增加约 3.923435 输入像素、高度增加约 1.468945 输入像素，中心不变。相对构造父版本 W003，撤销约 0.154688/0.014356 输入像素的右移/下移，保留尺寸变化。类别分支和其他尺度回归没有直接参数变化。\", \"expected_precision_direction\": \"相对 W000，预测略升；低置信度。\", \"expected_recall_direction\": \"相对 W000，预测略升；低置信度。\", \"mechanism_hypothesis\": \"若 W003 的潜在收益主要来自修正框尺寸不足，W008 的 P/R 应接近 W003，而不是接近仅中心变化的 W009。尚未观察这三个版本的固定集结果。\", \"prediction_version\": \"ltrb_size_only_prediction_v1.0.0\", \"side_effects_and_failure_modes\": [\"扩框可能降低原本准确或过大框的 IoU，使 P/R 下降。\", \"撤销中心位移可能丢失个别位于匹配边界的收益。\", \"裁剪、坐标缩放、数值舍入和后处理可能使最终框变化偏离未裁剪解析值。\", \"类别混淆不会由该编辑直接修复。\"]}, \"prediction_sha256\": \"e1f7e752313c8afb2333226d3644a862da020e33f8d3d8d43d0a9195673dcc8e\", \"state_sha256\": \"9220a67ae422ae913e63b8671381a91124c1b76c3dbe37ae545d43af87e2c159\", \"version\": \"W008\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"version\":\"W009\"}",
+       "name": "prediction_status",
+       "observation": "{\"observation\": {\"actual\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"local_baseline\": {\"f1\": 0.8087912087912088, \"map50\": 0.7959683501492673, \"map50_95\": 0.5413281208977685, \"map50_95_source\": \"full_13356\", \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578}, \"metrics\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5715230351468279, \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}}, \"actual_at\": 1796302192.935127, \"actual_sha256\": \"83e02cd50a9ff72a8d6358ef18020f0247c92e2c4573731fb63a357146d23573\", \"author\": \"astra\", \"comparison\": {\"direction_hits\": 2, \"direction_known\": 2, \"fields\": {\"precision\": {\"actual_delta\": 0.0, \"actual_direction\": \"flat\", \"direction_hit\": true, \"predicted_direction\": \"flat\"}, \"recall\": {\"actual_delta\": 0.0, \"actual_direction\": \"flat\", \"direction_hit\": true, \"predicted_direction\": \"flat\"}}, \"local\": {\"baseline\": {\"f1\": 0.8087912087912088, \"map50\": 0.7959683501492673, \"map50_95\": 0.5413281208977685, \"map50_95_source\": \"full_13356\", \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578}, \"fields\": {\"precision\": {\"actual_delta\": -0.016632016632016633, \"actual_direction\": \"down\", \"direction_hit\": false, \"predicted_direction\": \"flat\"}, \"recall\": {\"actual_delta\": -0.018648018648018683, \"actual_direction\": \"down\", \"direction_hit\": false, \"predicted_direction\": \"flat\"}}}}, \"created\": 1796301911.7538576, \"eval_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"frozen\": true, \"parent\": \"W003\", \"prediction\": {\"baseline\": \"W000\", \"cannot_predict\": \"不能定位可能越过匹配阈值的对象；没有可信 FP 到内部位置的映射，也没有配对前向验证。\", \"confidence\": 0.4, \"construction_parent\": \"W003\", \"evidence\": [\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\", \"p-75551607833db4a7: center_only_v1.npz\", \"独立 read_tensor W000/W003: param:model.23.one2one_cv2.0.2.bias\", \"submit_replacements: W009，仅一个回归偏置张量变化\"], \"expected_internal_change\": \"相对 W000，未裁剪 stride-8 解码框中心右移约 0.154688 输入像素、下移约 0.014356 输入像素，宽高不变。相对构造父版本 W003，撤销约 3.923435/1.468945 输入像素的宽高增量，保留中心位移。类别分支和其他尺度回归没有直接参数变化。\", \"expected_precision_direction\": \"相对 W000，预测不变。\", \"expected_recall_direction\": \"相对 W000，预测不变。\", \"mechanism_hypothesis\": \"微小固定中心位移预计不足以改变大部分 IoU 匹配；预测固定集 TP、FP、FN 与 W000 相同。若计数改变，该严格零变化预测即被否定；不能因此单独推断中心变化具有普遍收益。\", \"prediction_version\": \"ltrb_center_only_prediction_v1.0.0\", \"side_effects_and_failure_modes\": [\"接近 IoU 阈值的对象，即使极小位移也可能改变匹配。\", \"小目标、边缘裁剪和数值舍入可能放大影响。\", \"相对 W003 撤销扩框可能丢失其潜在收益。\", \"若固定集计数相同，也不保证对象级匹配完全相同。\"]}, \"prediction_sha256\": \"0bbeb4ea6479b278f43e3a6c417e7a1da241471653c29cd7913f1320c97e2e4d\", \"state_sha256\": \"7c9dda7ddeb5efd892e1ace560b2c4da2fe4eaa6443690f03831c356f9bae270\", \"version\": \"W009\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"missing_evidence\":[\"逐项验证结果\",\"预测身份与坐标格式的独立核验\",\"同等诊断任务下有无索引的成本和准确率对照\"],\"scope\":\"仅审计程序登记信息及实际读取回执；未独立验证产物内容\",\"verification_plan\":[\"先解决产物访问问题，再核对逐项验证结果\",\"在批准研究图像上验证预测引用、坐标格式及GT关联，不把未验证索引当作真值\",\"预先固定相同诊断任务与正确性标准，比较工具调用数、耗时及关联错误率；产物数量不作为效率指标\"]},\"confidence\":0.96,\"evidence\":[\"read_data_program program_id=1: hash=20af7e7e12a8fa7d4b9e2a92f63f23328937bb10af1305d60c2e900926117891; author=Astra-D; description=requires_review\",\"read_data_program program_id=1: validation_v1.json sha256=d9c09dd91806314e3acf4ad3198a79fe81a852d52fbd73b6b59c6f8087e35d37\",\"call_dm-g2-V-r2-d0001_3及_4: invalid_artifact\",\"call_dm-g2-V-r2-d0002_3: missing_log\"],\"kind\":\"tool_experience\",\"statement\":\"data_program_validity_audit_v1.0.0：程序1的真实登记信息将case_mechanism_index_v1.0.0标记为requires_review，并报告大量prediction reference mismatch，预测坐标格式与pred_index语义尚未验证。该登记信息不支持将预测关联作为可信内部计算索引，也不支持机制验证或因果结论。退出码为0只说明程序运行结束，不能替代语义验证。当前未读到逐项validation内容，也没有同等诊断任务下的成本对照，因此GT关联可靠性及程序是否降低诊断成本均不足以判断。文件索引确实列出validation_v1.json和metadata_v1.json；此前invalid_artifact与missing_log仅证明读取失败，不能据此认定产物不存在。\"}",
+       "name": "submit_knowledge",
+       "observation": "{\"error\": {\"code\": \"tool_failed\", \"message\": \"宿主工具执行失败；未将异常细节送入模型。\"}, \"ok\": false}",
+       "ok": false
+      }
+     ],
+     "parent": "W000",
+     "rejected": null,
+     "request_id": "dm-g2-V-r2-d0003",
+     "time": 1796303763.2874846,
+     "tool_calls": [
+      {
+       "arguments": "{\"limit\":20}",
+       "name": "list_data_programs"
+      },
+      {
+       "arguments": "{\"limit\":30}",
+       "name": "list_knowledge"
+      },
+      {
+       "arguments": "{\"limit\":20}",
+       "name": "list_episodes"
+      },
+      {
+       "arguments": "{\"version\":\"W008\"}",
+       "name": "prediction_status"
+      },
+      {
+       "arguments": "{\"version\":\"W009\"}",
+       "name": "prediction_status"
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"missing_evidence\":[\"逐项验证结果\",\"预测身份与坐标格式的独立核验\",\"同等诊断任务下有无索引的成本和准确率对照\"],\"scope\":\"仅审计程序登记信息及实际读取回执；未独立验证产物内容\",\"verification_plan\":[\"先解决产物访问问题，再核对逐项验证结果\",\"在批准研究图像上验证预测引用、坐标格式及GT关联，不把未验证索引当作真值\",\"预先固定相同诊断任务与正确性标准，比较工具调用数、耗时及关联错误率；产物数量不作为效率指标\"]},\"confidence\":0.96,\"evidence\":[\"read_data_program program_id=1: hash=20af7e7e12a8fa7d4b9e2a92f63f23328937bb10af1305d60c2e900926117891; author=Astra-D; description=requires_review\",\"read_data_program program_id=1: validation_v1.json sha256=d9c09dd91806314e3acf4ad3198a79fe81a852d52fbd73b6b59c6f8087e35d37\",\"call_dm-g2-V-r2-d0001_3及_4: invalid_artifact\",\"call_dm-g2-V-r2-d0002_3: missing_log\"],\"kind\":\"tool_experience\",\"statement\":\"data_program_validity_audit_v1.0.0：程序1的真实登记信息将case_mechanism_index_v1.0.0标记为requires_review，并报告大量prediction reference mismatch，预测坐标格式与pred_index语义尚未验证。该登记信息不支持将预测关联作为可信内部计算索引，也不支持机制验证或因果结论。退出码为0只说明程序运行结束，不能替代语义验证。当前未读到逐项validation内容，也没有同等诊断任务下的成本对照，因此GT关联可靠性及程序是否降低诊断成本均不足以判断。文件索引确实列出validation_v1.json和metadata_v1.json；此前invalid_artifact与missing_log仅证明读取失败，不能据此认定产物不存在。\"}",
+       "name": "submit_knowledge"
+      }
+     ],
+     "track": "dm_v",
+     "usage": {
+      "completion_tokens": 1038,
+      "prompt_tokens": 22389,
+      "total_tokens": 23427
+     },
+     "worker": "V"
+    }
+   ],
+   "track": "dm_v",
+   "worker": "V"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+schema_version: 1
+name: rwsp-yolo26-pilot
+adapter: yolo26
+source_weights: ../checkpoint/last.pt
+source_sha256: 7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2
+images: ../datasets/images/val_coco_part_4
+labels: ../datasets/labels/val_coco_part_4
+stage1_evaluator: ../stage-1/run_baseline.py
+stage1_evaluator_sha256: 1a5834232c08221dc4e73af1308c66f4d8d1a038efe4cf2ead563b5416635432
+stage1_run: ../stage-1/runs/20261202_190950_670359
+inference:
+  imgsz: [608, 928]
+  batch: 1
+  half: false
+  rect: true
+  ap_conf: 0.001
+  report_conf: 0.2
+  nms_iou: 0.7
+  max_det: 300
+  augment: false
+  agnostic_nms: false
+selection:
+  objectives: [precision, recall]
+  minimum_improvement: 0.001
+  epsilon: 0.0
+  # Diagnostic only: F1/mAP/latency never replace the two primary objectives.
+splits:
+  seed: rwsp-pilot-20261202
+  ratios: {research: 0.2, development: 0.6, holdout: 0.2}
+  group_by: filename_prefix_before_ra
+  require_operator_freeze: true
+  # Proposal, not an independent/unseen external test set.
+runtime:
+  device: cpu
+  cpu_threads: 2
+  local_max_images: 128
+  allow_state_edit: true
+  output_limit_bytes: 536870912
+  python_timeout_seconds: 120
+  memory_limit_bytes: 10737418240
+  sandbox_required: true

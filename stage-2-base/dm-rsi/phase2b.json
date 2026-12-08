@@ -1,0 +1,157 @@
+{
+ "budget": {
+  "limits": {
+   "candidates": 50,
+   "decisions": 30,
+   "evaluations": 50,
+   "forwards": 150,
+   "programs": 60
+  },
+  "remaining": {
+   "candidates": 48,
+   "decisions": 14,
+   "evaluations": 49,
+   "forwards": 141,
+   "programs": 53
+  },
+  "used": {
+   "candidates": 2,
+   "decisions": 16,
+   "evaluations": 1,
+   "forwards": 9,
+   "programs": 7
+  }
+ },
+ "cost_usd": 0.32813000000000003,
+ "decisions": 2,
+ "elapsed_seconds": 151.56354546546936,
+ "tokens": 55162,
+ "workers": [
+  {
+   "decisions": 2,
+   "errors": [],
+   "records": [
+    {
+     "content": "宿主返回的 v1.0.1 程序成功生成两个替换档案；独立读取的 W000、W003 偏置均与程序常量完全一致，可以提交正交对照候选。\n\n相对 W000，尺寸对照保留宽/高增加约 3.9234/1.4689 输入像素并撤销中心位移；中心对照保留约 0.1547/0.0144 像素的中心位移并撤销尺寸变化。这是线性解码条件下的数学预测，不是实际前向或指标结果。\n\n本轮提交两个候选，并为尚未冻结预测的 W003 冻结参考预测；不请求评价。收到新候选版本号后，分别冻结预测，再安排固定集评价。",
+     "context": {
+      "full_bytes": 85048,
+      "full_messages": 30,
+      "mode": "compact",
+      "sent_bytes": 35095,
+      "sent_messages": 11
+     },
+     "cost_usd": 0.165325,
+     "decision": 7,
+     "elapsed_seconds": 57.98074722290039,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{\"file\":\"size_only_v1.npz\",\"job_id\":\"p-75551607833db4a7\",\"parent\":\"W003\"}",
+       "name": "submit_replacements",
+       "observation": "{\"observation\": {\"changes\": {\"buffers\": [], \"parameters\": [\"param:model.23.one2one_cv2.0.2.bias\"]}, \"job_id\": \"p-75551607833db4a7\", \"noop\": false, \"parent\": \"W003\", \"program_sha256\": \"945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373\", \"replacement_keys\": [\"param:model.23.one2one_cv2.0.2.bias\"], \"version\": \"W008\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"file\":\"center_only_v1.npz\",\"job_id\":\"p-75551607833db4a7\",\"parent\":\"W003\"}",
+       "name": "submit_replacements",
+       "observation": "{\"observation\": {\"changes\": {\"buffers\": [], \"parameters\": [\"param:model.23.one2one_cv2.0.2.bias\"]}, \"job_id\": \"p-75551607833db4a7\", \"noop\": false, \"parent\": \"W003\", \"program_sha256\": \"945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373\", \"replacement_keys\": [\"param:model.23.one2one_cv2.0.2.bias\"], \"version\": \"W009\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"prediction\":{\"baseline\":\"W000\",\"cannot_predict\":\"无法可靠预测 P/R 的数值增量、发生变化的具体对象或尺度归属；现有 FP trace 的 best_prediction 与原 FP 不同，不能作为因果机制验证。\",\"confidence\":0.35,\"evidence\":[\"read_tensor W000: param:model.23.one2one_cv2.0.2.bias\",\"read_tensor W003: param:model.23.one2one_cv2.0.2.bias\",\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\",\"prediction_status W003: frozen=false\"],\"expected_internal_change\":\"one-to-one stride-8 回归最终偏置变化导致未裁剪解码框宽度增加约 3.923435 输入像素、高度增加约 1.468945 输入像素，中心向右/下移动约 0.154688/0.014356 输入像素。其他尺度回归与类别分支不受该参数编辑直接影响。\",\"expected_precision_direction\":\"弱预测：略升或基本不变；也可能下降。\",\"expected_recall_direction\":\"弱预测：略升或基本不变；也可能下降。\",\"mechanism_hypothesis\":\"若部分定位错误源于框尺寸不足，扩框可能使其越过 IoU=0.5；这是待验证假设，尚无可信对象级内部关联支持。\",\"prediction_version\":\"ltrb_reference_prediction_v1.0.0\",\"side_effects_and_failure_modes\":[\"原本准确或过大的框可能因扩张而降低 IoU。\",\"裁剪、图像坐标缩放、导出数值误差和匹配规则可能改变最终表现。\",\"小目标对固定像素扩张可能更敏感；类别混淆并未被修复。\",\"类别分数虽在计算上不受直接影响，但匹配与后处理结果不保证完全不变。\"]},\"version\":\"W003\"}",
+       "name": "freeze_prediction",
+       "observation": "{\"observation\": {\"actual\": null, \"actual_at\": null, \"actual_sha256\": null, \"author\": \"astra\", \"comparison\": null, \"created\": 1796301863.5915802, \"eval_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"parent\": \"W000\", \"prediction\": {\"baseline\": \"W000\", \"cannot_predict\": \"无法可靠预测 P/R 的数值增量、发生变化的具体对象或尺度归属；现有 FP trace 的 best_prediction 与原 FP 不同，不能作为因果机制验证。\", \"confidence\": 0.35, \"evidence\": [\"read_tensor W000: param:model.23.one2one_cv2.0.2.bias\", \"read_tensor W003: param:model.23.one2one_cv2.0.2.bias\", \"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\", \"prediction_status W003: frozen=false\"], \"expected_internal_change\": \"one-to-one stride-8 回归最终偏置变化导致未裁剪解码框宽度增加约 3.923435 输入像素、高度增加约 1.468945 输入像素，中心向右/下移动约 0.154688/0.014356 输入像素。其他尺度回归与类别分支不受该参数编辑直接影响。\", \"expected_precision_direction\": \"弱预测：略升或基本不变；也可能下降。\", \"expected_recall_direction\": \"弱预测：略升或基本不变；也可能下降。\", \"mechanism_hypothesis\": \"若部分定位错误源于框尺寸不足，扩框可能使其越过 IoU=0.5；这是待验证假设，尚无可信对象级内部关联支持。\", \"prediction_version\": \"ltrb_reference_prediction_v1.0.0\", \"side_effects_and_failure_modes\": [\"原本准确或过大的框可能因扩张而降低 IoU。\", \"裁剪、图像坐标缩放、导出数值误差和匹配规则可能改变最终表现。\", \"小目标对固定像素扩张可能更敏感；类别混淆并未被修复。\", \"类别分数虽在计算上不受直接影响，但匹配与后处理结果不保证完全不变。\"]}, \"prediction_sha256\": \"3bea3a970d9949c98fd8b1310cbc18973767ed097eaf22f22d50237d1aae7ff1\", \"state_sha256\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\", \"version\": \"W003\"}, \"ok\": true}",
+       "ok": true
+      }
+     ],
+     "parent": "W003",
+     "rejected": null,
+     "request_id": "dm-g2-E-r1-d0006",
+     "time": 1796301863.6003838,
+     "tool_calls": [
+      {
+       "arguments": "{\"file\":\"size_only_v1.npz\",\"job_id\":\"p-75551607833db4a7\",\"parent\":\"W003\"}",
+       "name": "submit_replacements"
+      },
+      {
+       "arguments": "{\"file\":\"center_only_v1.npz\",\"job_id\":\"p-75551607833db4a7\",\"parent\":\"W003\"}",
+       "name": "submit_replacements"
+      },
+      {
+       "arguments": "{\"prediction\":{\"baseline\":\"W000\",\"cannot_predict\":\"无法可靠预测 P/R 的数值增量、发生变化的具体对象或尺度归属；现有 FP trace 的 best_prediction 与原 FP 不同，不能作为因果机制验证。\",\"confidence\":0.35,\"evidence\":[\"read_tensor W000: param:model.23.one2one_cv2.0.2.bias\",\"read_tensor W003: param:model.23.one2one_cv2.0.2.bias\",\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\",\"prediction_status W003: frozen=false\"],\"expected_internal_change\":\"one-to-one stride-8 回归最终偏置变化导致未裁剪解码框宽度增加约 3.923435 输入像素、高度增加约 1.468945 输入像素，中心向右/下移动约 0.154688/0.014356 输入像素。其他尺度回归与类别分支不受该参数编辑直接影响。\",\"expected_precision_direction\":\"弱预测：略升或基本不变；也可能下降。\",\"expected_recall_direction\":\"弱预测：略升或基本不变；也可能下降。\",\"mechanism_hypothesis\":\"若部分定位错误源于框尺寸不足，扩框可能使其越过 IoU=0.5；这是待验证假设，尚无可信对象级内部关联支持。\",\"prediction_version\":\"ltrb_reference_prediction_v1.0.0\",\"side_effects_and_failure_modes\":[\"原本准确或过大的框可能因扩张而降低 IoU。\",\"裁剪、图像坐标缩放、导出数值误差和匹配规则可能改变最终表现。\",\"小目标对固定像素扩张可能更敏感；类别混淆并未被修复。\",\"类别分数虽在计算上不受直接影响，但匹配与后处理结果不保证完全不变。\"]},\"version\":\"W003\"}",
+       "name": "freeze_prediction"
+      }
+     ],
+     "track": "dm_e",
+     "usage": {
+      "completion_tokens": 1114,
+      "prompt_tokens": 27495,
+      "total_tokens": 28609
+     },
+     "worker": "E"
+    },
+    {
+     "content": "W008（仅尺寸变化）和 W009（仅中心变化）已提交，尚无评价结果。本轮分别冻结预测；同时请求评价已冻结预测的 W003，使用完整的 128 张固定开发集。\n\n待检验假设：若 W003 有收益，尺寸扩张比微小中心位移更可能是主要贡献。该假设尚未得到指标或对象级证据支持。获得评价后须读取 prediction_status，对照原预测，不补写或改写预测。",
+     "context": {
+      "full_bytes": 90808,
+      "full_messages": 34,
+      "mode": "compact",
+      "sent_bytes": 30566,
+      "sent_messages": 12
+     },
+     "cost_usd": 0.162805,
+     "decision": 8,
+     "elapsed_seconds": 93.54144310951233,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{\"prediction\":{\"baseline\":\"W000\",\"cannot_predict\":\"不能可靠预测具体指标增量、变化对象，或证明尺寸不足是原错误原因；内部变化目前是解析预测，尚未通过配对前向验证。\",\"confidence\":0.35,\"construction_parent\":\"W003\",\"evidence\":[\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\",\"p-75551607833db4a7: size_only_v1.npz\",\"独立 read_tensor W000/W003: param:model.23.one2one_cv2.0.2.bias\",\"submit_replacements: W008，仅一个回归偏置张量变化\"],\"expected_internal_change\":\"相对 W000，未裁剪 stride-8 解码框宽度增加约 3.923435 输入像素、高度增加约 1.468945 输入像素，中心不变。相对构造父版本 W003，撤销约 0.154688/0.014356 输入像素的右移/下移，保留尺寸变化。类别分支和其他尺度回归没有直接参数变化。\",\"expected_precision_direction\":\"相对 W000，预测略升；低置信度。\",\"expected_recall_direction\":\"相对 W000，预测略升；低置信度。\",\"mechanism_hypothesis\":\"若 W003 的潜在收益主要来自修正框尺寸不足，W008 的 P/R 应接近 W003，而不是接近仅中心变化的 W009。尚未观察这三个版本的固定集结果。\",\"prediction_version\":\"ltrb_size_only_prediction_v1.0.0\",\"side_effects_and_failure_modes\":[\"扩框可能降低原本准确或过大框的 IoU，使 P/R 下降。\",\"撤销中心位移可能丢失个别位于匹配边界的收益。\",\"裁剪、坐标缩放、数值舍入和后处理可能使最终框变化偏离未裁剪解析值。\",\"类别混淆不会由该编辑直接修复。\"]},\"version\":\"W008\"}",
+       "name": "freeze_prediction",
+       "observation": "{\"observation\": {\"actual\": null, \"actual_at\": null, \"actual_sha256\": null, \"author\": \"astra\", \"comparison\": null, \"created\": 1796301908.5752635, \"eval_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"parent\": \"W003\", \"prediction\": {\"baseline\": \"W000\", \"cannot_predict\": \"不能可靠预测具体指标增量、变化对象，或证明尺寸不足是原错误原因；内部变化目前是解析预测，尚未通过配对前向验证。\", \"confidence\": 0.35, \"construction_parent\": \"W003\", \"evidence\": [\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\", \"p-75551607833db4a7: size_only_v1.npz\", \"独立 read_tensor W000/W003: param:model.23.one2one_cv2.0.2.bias\", \"submit_replacements: W008，仅一个回归偏置张量变化\"], \"expected_internal_change\": \"相对 W000，未裁剪 stride-8 解码框宽度增加约 3.923435 输入像素、高度增加约 1.468945 输入像素，中心不变。相对构造父版本 W003，撤销约 0.154688/0.014356 输入像素的右移/下移，保留尺寸变化。类别分支和其他尺度回归没有直接参数变化。\", \"expected_precision_direction\": \"相对 W000，预测略升；低置信度。\", \"expected_recall_direction\": \"相对 W000，预测略升；低置信度。\", \"mechanism_hypothesis\": \"若 W003 的潜在收益主要来自修正框尺寸不足，W008 的 P/R 应接近 W003，而不是接近仅中心变化的 W009。尚未观察这三个版本的固定集结果。\", \"prediction_version\": \"ltrb_size_only_prediction_v1.0.0\", \"side_effects_and_failure_modes\": [\"扩框可能降低原本准确或过大框的 IoU，使 P/R 下降。\", \"撤销中心位移可能丢失个别位于匹配边界的收益。\", \"裁剪、坐标缩放、数值舍入和后处理可能使最终框变化偏离未裁剪解析值。\", \"类别混淆不会由该编辑直接修复。\"]}, \"prediction_sha256\": \"e1f7e752313c8afb2333226d3644a862da020e33f8d3d8d43d0a9195673dcc8e\", \"state_sha256\": \"9220a67ae422ae913e63b8671381a91124c1b76c3dbe37ae545d43af87e2c159\", \"version\": \"W008\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"prediction\":{\"baseline\":\"W000\",\"cannot_predict\":\"不能定位可能越过匹配阈值的对象；没有可信 FP 到内部位置的映射，也没有配对前向验证。\",\"confidence\":0.4,\"construction_parent\":\"W003\",\"evidence\":[\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\",\"p-75551607833db4a7: center_only_v1.npz\",\"独立 read_tensor W000/W003: param:model.23.one2one_cv2.0.2.bias\",\"submit_replacements: W009，仅一个回归偏置张量变化\"],\"expected_internal_change\":\"相对 W000，未裁剪 stride-8 解码框中心右移约 0.154688 输入像素、下移约 0.014356 输入像素，宽高不变。相对构造父版本 W003，撤销约 3.923435/1.468945 输入像素的宽高增量，保留中心位移。类别分支和其他尺度回归没有直接参数变化。\",\"expected_precision_direction\":\"相对 W000，预测不变。\",\"expected_recall_direction\":\"相对 W000，预测不变。\",\"mechanism_hypothesis\":\"微小固定中心位移预计不足以改变大部分 IoU 匹配；预测固定集 TP、FP、FN 与 W000 相同。若计数改变，该严格零变化预测即被否定；不能因此单独推断中心变化具有普遍收益。\",\"prediction_version\":\"ltrb_center_only_prediction_v1.0.0\",\"side_effects_and_failure_modes\":[\"接近 IoU 阈值的对象，即使极小位移也可能改变匹配。\",\"小目标、边缘裁剪和数值舍入可能放大影响。\",\"相对 W003 撤销扩框可能丢失其潜在收益。\",\"若固定集计数相同，也不保证对象级匹配完全相同。\"]},\"version\":\"W009\"}",
+       "name": "freeze_prediction",
+       "observation": "{\"observation\": {\"actual\": null, \"actual_at\": null, \"actual_sha256\": null, \"author\": \"astra\", \"comparison\": null, \"created\": 1796301911.7538576, \"eval_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"parent\": \"W003\", \"prediction\": {\"baseline\": \"W000\", \"cannot_predict\": \"不能定位可能越过匹配阈值的对象；没有可信 FP 到内部位置的映射，也没有配对前向验证。\", \"confidence\": 0.4, \"construction_parent\": \"W003\", \"evidence\": [\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\", \"p-75551607833db4a7: center_only_v1.npz\", \"独立 read_tensor W000/W003: param:model.23.one2one_cv2.0.2.bias\", \"submit_replacements: W009，仅一个回归偏置张量变化\"], \"expected_internal_change\": \"相对 W000，未裁剪 stride-8 解码框中心右移约 0.154688 输入像素、下移约 0.014356 输入像素，宽高不变。相对构造父版本 W003，撤销约 3.923435/1.468945 输入像素的宽高增量，保留中心位移。类别分支和其他尺度回归没有直接参数变化。\", \"expected_precision_direction\": \"相对 W000，预测不变。\", \"expected_recall_direction\": \"相对 W000，预测不变。\", \"mechanism_hypothesis\": \"微小固定中心位移预计不足以改变大部分 IoU 匹配；预测固定集 TP、FP、FN 与 W000 相同。若计数改变，该严格零变化预测即被否定；不能因此单独推断中心变化具有普遍收益。\", \"prediction_version\": \"ltrb_center_only_prediction_v1.0.0\", \"side_effects_and_failure_modes\": [\"接近 IoU 阈值的对象，即使极小位移也可能改变匹配。\", \"小目标、边缘裁剪和数值舍入可能放大影响。\", \"相对 W003 撤销扩框可能丢失其潜在收益。\", \"若固定集计数相同，也不保证对象级匹配完全相同。\"]}, \"prediction_sha256\": \"0bbeb4ea6479b278f43e3a6c417e7a1da241471653c29cd7913f1320c97e2e4d\", \"state_sha256\": \"7c9dda7ddeb5efd892e1ace560b2c4da2fe4eaa6443690f03831c356f9bae270\", \"version\": \"W009\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":128,\"version\":\"W003\"}",
+       "name": "evaluate_candidate",
+       "observation": "{\"observation\": {\"baseline\": {\"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392, \"version\": \"W000\"}, \"delta\": {\"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"detections_sha256\": \"a01d5c7af91d5ac401884db92f72aca0870c1082366fb38f6fe2ad98cf8f849a\", \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8087912087912088, \"fn\": 61, \"fp\": 113, \"ground_truth\": 429, \"images\": 128, \"local_baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392, \"version\": \"W000\"}, \"local_delta\": {\"f1\": 0.01758241758241763, \"map50\": 0.025892674105917446, \"map50_95\": -0.08345917192442753, \"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"map50\": 0.7959683501492673, \"map50_95\": 0.5120699658072562, \"parent\": \"W000\", \"precision\": 0.7650727650727651, \"prediction_comparison\": {\"direction_hits\": 0, \"direction_known\": 0, \"fields\": {}, \"local\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"map50_95_source\": \"full_13356\", \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"fields\": {}}}, \"predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/E/evaluations/W003-128.jsonl\", \"raw_predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/E/evaluations/W003-128-raw.jsonl\", \"recall\": 0.8578088578088578, \"tp\": 368, \"version\": \"W003\", \"weights_sha256\": \"b3f5e738f1f7c0cabc5afc89bffbc0bab0e1ea1246e1388eb44794bf2f14fa3a\"}, \"ok\": true}",
+       "ok": true
+      }
+     ],
+     "parent": "W003",
+     "rejected": null,
+     "request_id": "dm-g2-E-r1-d0007",
+     "time": 1796301957.1597192,
+     "tool_calls": [
+      {
+       "arguments": "{\"prediction\":{\"baseline\":\"W000\",\"cannot_predict\":\"不能可靠预测具体指标增量、变化对象，或证明尺寸不足是原错误原因；内部变化目前是解析预测，尚未通过配对前向验证。\",\"confidence\":0.35,\"construction_parent\":\"W003\",\"evidence\":[\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\",\"p-75551607833db4a7: size_only_v1.npz\",\"独立 read_tensor W000/W003: param:model.23.one2one_cv2.0.2.bias\",\"submit_replacements: W008，仅一个回归偏置张量变化\"],\"expected_internal_change\":\"相对 W000，未裁剪 stride-8 解码框宽度增加约 3.923435 输入像素、高度增加约 1.468945 输入像素，中心不变。相对构造父版本 W003，撤销约 0.154688/0.014356 输入像素的右移/下移，保留尺寸变化。类别分支和其他尺度回归没有直接参数变化。\",\"expected_precision_direction\":\"相对 W000，预测略升；低置信度。\",\"expected_recall_direction\":\"相对 W000，预测略升；低置信度。\",\"mechanism_hypothesis\":\"若 W003 的潜在收益主要来自修正框尺寸不足，W008 的 P/R 应接近 W003，而不是接近仅中心变化的 W009。尚未观察这三个版本的固定集结果。\",\"prediction_version\":\"ltrb_size_only_prediction_v1.0.0\",\"side_effects_and_failure_modes\":[\"扩框可能降低原本准确或过大框的 IoU，使 P/R 下降。\",\"撤销中心位移可能丢失个别位于匹配边界的收益。\",\"裁剪、坐标缩放、数值舍入和后处理可能使最终框变化偏离未裁剪解析值。\",\"类别混淆不会由该编辑直接修复。\"]},\"version\":\"W008\"}",
+       "name": "freeze_prediction"
+      },
+      {
+       "arguments": "{\"prediction\":{\"baseline\":\"W000\",\"cannot_predict\":\"不能定位可能越过匹配阈值的对象；没有可信 FP 到内部位置的映射，也没有配对前向验证。\",\"confidence\":0.4,\"construction_parent\":\"W003\",\"evidence\":[\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\",\"p-75551607833db4a7: center_only_v1.npz\",\"独立 read_tensor W000/W003: param:model.23.one2one_cv2.0.2.bias\",\"submit_replacements: W009，仅一个回归偏置张量变化\"],\"expected_internal_change\":\"相对 W000，未裁剪 stride-8 解码框中心右移约 0.154688 输入像素、下移约 0.014356 输入像素，宽高不变。相对构造父版本 W003，撤销约 3.923435/1.468945 输入像素的宽高增量，保留中心位移。类别分支和其他尺度回归没有直接参数变化。\",\"expected_precision_direction\":\"相对 W000，预测不变。\",\"expected_recall_direction\":\"相对 W000，预测不变。\",\"mechanism_hypothesis\":\"微小固定中心位移预计不足以改变大部分 IoU 匹配；预测固定集 TP、FP、FN 与 W000 相同。若计数改变，该严格零变化预测即被否定；不能因此单独推断中心变化具有普遍收益。\",\"prediction_version\":\"ltrb_center_only_prediction_v1.0.0\",\"side_effects_and_failure_modes\":[\"接近 IoU 阈值的对象，即使极小位移也可能改变匹配。\",\"小目标、边缘裁剪和数值舍入可能放大影响。\",\"相对 W003 撤销扩框可能丢失其潜在收益。\",\"若固定集计数相同，也不保证对象级匹配完全相同。\"]},\"version\":\"W009\"}",
+       "name": "freeze_prediction"
+      },
+      {
+       "arguments": "{\"limit\":128,\"version\":\"W003\"}",
+       "name": "evaluate_candidate"
+      }
+     ],
+     "track": "dm_e",
+     "usage": {
+      "completion_tokens": 1502,
+      "prompt_tokens": 25051,
+      "total_tokens": 26553
+     },
+     "worker": "E"
+    }
+   ],
+   "track": "dm_e",
+   "worker": "E"
+  }
+ ]
+}

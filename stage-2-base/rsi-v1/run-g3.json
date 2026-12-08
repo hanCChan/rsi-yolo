@@ -1,0 +1,420 @@
+{
+ "budget": {
+  "limits": {
+   "candidates": 100,
+   "decisions": 48,
+   "evaluations": 80,
+   "forwards": 200,
+   "programs": 80
+  },
+  "remaining": {
+   "candidates": 100,
+   "decisions": 44,
+   "evaluations": 80,
+   "forwards": 200,
+   "programs": 80
+  },
+  "used": {
+   "candidates": 0,
+   "decisions": 4,
+   "evaluations": 0,
+   "forwards": 0,
+   "programs": 0
+  }
+ },
+ "claims": [
+  {
+   "owner": "A2",
+   "status": "open",
+   "summary": "Investigate class-confusion failures and whether one-to-many versus one-to-one classification representations contain complementary class-discriminating information. Diagnose branch computation and matched errors before selecting an analytical, non-gradient parameter intervention. Distinct from A1 regression/localization.",
+   "topic": "A2_classification_branch_information"
+  },
+  {
+   "owner": "A0",
+   "status": "open",
+   "summary": "Investigate remaining missed detections, class confusion and spurious positives using real error evidence and classification-path diagnostics. Distinguish confidence/representation failures from localization failures; select interventions only after inspecting evidence. Complement A1's regression-localization investigation.",
+   "topic": "A0_classification_error_mechanisms"
+  },
+  {
+   "owner": "A3",
+   "status": "open",
+   "summary": "Test directional and scale-specific counterfactuals of W003/W007 regression-bias improvements; separate expansion from center displacement, identify side effects, and evaluate compositions without assuming additive effects. Complement A1's hidden-representation investigation.",
+   "topic": "A3_regression_geometry_counterfactuals"
+  },
+  {
+   "owner": "A1",
+   "status": "open",
+   "summary": "Investigate measurable relationships between hidden regression-head representations and localization errors through multi-layer captures and counterfactual interventions. Establish what the existing regression-bias candidates actually changed before selecting an internal intervention.",
+   "topic": "A1_hidden_regression_localization"
+  }
+ ],
+ "cost_usd": 0.29361000000000004,
+ "decisions": 4,
+ "elapsed_seconds": 31.19638729095459,
+ "episodes_committed": 0,
+ "knowledge": [
+  {
+   "conditions": {
+    "metric": "P/R at IoU 0.5",
+    "splits": [
+     "development",
+     "holdout",
+     "full_13356"
+    ],
+    "task": "YOLO26 detection"
+   },
+   "confidence": 1.0,
+   "id": 4,
+   "kind": "experimental",
+   "statement": "Pilot-01 full validation (13,356 images, Stage-1 frozen evaluator): W003 changed P 0.749549 -> 0.754616, R 0.862844 -> 0.868677, TP/FP/FN 37425/12505/5949 -> 37678/12252/5696, but mAP50-95 fell 0.595529 -> 0.541328 (-0.054201). Holdout 2,725 showed the same direction: P +0.004150, R +0.004671, mAP50-95 -0.057529. This is a fixed conf=0.2 / IoU=0.5 boundary-calibration effect, not evidence of uniformly better localization."
+  },
+  {
+   "conditions": {
+    "split": "development-fixed-128"
+   },
+   "confidence": 1.0,
+   "id": 3,
+   "kind": "experimental",
+   "statement": "Pilot-01 plateau: W005 (1.125x) and W006 (1.175x) had identical fixed-threshold P/R (0.762994/0.855478, TP/FP/FN 367/114/62), while W003 (1.15x) was better. Treat 1.15 as a local observation, not a universal optimum."
+  },
+  {
+   "conditions": {
+    "split": "development-fixed-128",
+    "task": "YOLO26 detection"
+   },
+   "confidence": 1.0,
+   "id": 2,
+   "kind": "experimental",
+   "statement": "Pilot-01 fixed-128 observation: scaling the stride-8 one-to-one regression bias by 1.15 (W003) and a center-preserving equivalent (W007) both changed P 0.748441 -> 0.765073 and R 0.839161 -> 0.857809 on 128 development images (TP/FP/FN 360/121/69 -> 368/113/61). W007 matched W003 at the frozen threshold. This is a local subset result, not full-data evidence."
+  },
+  {
+   "conditions": {
+    "host": "rsi-yolo stage-2-base",
+    "tool": "submit_replacements"
+   },
+   "confidence": 1.0,
+   "id": 1,
+   "kind": "tool_experience",
+   "statement": "Use lab_api.save_replacements({tensor: tensor}) or kernel.state.save_archive for exact replacement archives. A plain np.savez with exact param:/buffer: keys is also accepted by the current host, but the canonical archive is preferred."
+  }
+ ],
+ "learning_prompt": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/rsi-v1/prompts/learning-g3.md",
+ "predictions": [],
+ "sessions": [
+  "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/sessions/rsi-g3-A0.json",
+  "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/sessions/rsi-g3-A1.json",
+  "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/sessions/rsi-g3-A2.json",
+  "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/sessions/rsi-g3-A3.json"
+ ],
+ "tokens": 53510,
+ "workers": [
+  {
+   "decisions": 1,
+   "errors": [],
+   "records": [
+    {
+     "content": "I will first inspect the inference path and remaining error cases, separating confidence/classification failures from localization failures before selecting an intervention. This continues A0’s existing claim; I will avoid duplicating A1’s regression and A2’s branch-comparison work.",
+     "context": {
+      "full_bytes": 11611,
+      "full_messages": 2,
+      "mode": "compact",
+      "sent_bytes": 14938,
+      "sent_messages": 3
+     },
+     "cost_usd": 0.066845,
+     "decision": 1,
+     "elapsed_seconds": 13.171749830245972,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{}",
+       "name": "inspect_model",
+       "observation": "{\"observation\": {\"adapter\": \"yolo26\", \"architecture_sha256\": \"7e70a790b1ada8a5d176d7a745cb1c1adde235145b18cca729b49809892b6017\", \"counts\": {\"buffer_tensors\": 534, \"buffers\": 70706, \"parameter_tensors\": 558, \"parameters\": 26207184}, \"end2end\": true, \"fused\": false, \"head\": {\"class\": \"Detect\", \"max_det\": 300, \"module\": \"model.23\", \"nc\": 20, \"one2many_present\": true, \"one2one_present\": true, \"reg_max\": 1, \"saved_max_det\": 100, \"stride\": [8.0, 16.0, 32.0]}, \"input\": {\"color\": \"BGR ndarray -> RGB, /255\", \"imgsz\": [608, 928], \"letterbox\": \"auto, stride 32, pad 114\"}, \"module_count\": 394, \"modules\": [{\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": null, \"name\": \"<root>\", \"type\": \"DetectionModel\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": null, \"name\": \"model\", \"type\": \"Sequential\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.0\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.1\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.2\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.3\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.4\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.5\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.6\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.7\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.8\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.9\", \"type\": \"SPPF\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.10\", \"type\": \"C2PSA\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.11\", \"type\": \"Upsample\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 6], \"name\": \"model.12\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.13\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.14\", \"type\": \"Upsample\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 4], \"name\": \"model.15\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.16\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.17\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 13], \"name\": \"model.18\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.19\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.20\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 10], \"name\": \"model.21\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.22\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [16, 19, 22], \"name\": \"model.23\", \"type\": \"Detect\"}], \"modules_omitted\": 368, \"note\": \"Top-level modules only; use list_state/tensor_info for exact names.\", \"source_sha256\": \"7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2\", \"state_count\": 1092, \"state_sha256\": \"5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":60,\"offset\":0}",
+       "name": "list_cases",
+       "observation": "{\"observation\": {\"cases\": [{\"case_id\": \"20260814600073ra00000046:tp:0\", \"confidence\": 0.972399890422821, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.9853402972221375, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:1\", \"confidence\": 0.9712174534797668, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.976484477519989, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:2\", \"confidence\": 0.8975110054016113, \"error_type\": \"tp\", \"gt_class\": 6, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.9629123210906982, \"pred_class\": 6}, {\"case_id\": \"20260814600073ra00000046:tp:3\", \"confidence\": 0.9531335234642029, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.9558476805686951, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:4\", \"confidence\": 0.9242822527885437, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.940117359161377, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:5\", \"confidence\": 0.617826521396637, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.8783390522003174, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:6\", \"confidence\": 0.6891031861305237, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.8464662432670593, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:7\", \"confidence\": 0.7533221244812012, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.8027202486991882, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:0\", \"confidence\": 0.9492093324661255, \"error_type\": \"tp\", \"gt_class\": 11, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.9643667340278625, \"pred_class\": 11}, {\"case_id\": \"20260814601059ra00000233:tp:1\", \"confidence\": 0.9391528367996216, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.9510436058044434, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:2\", \"confidence\": 0.8775632977485657, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.878933310508728, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:3\", \"confidence\": 0.8822457790374756, \"error_type\": \"tp\", \"gt_class\": 11, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.8509655594825745, \"pred_class\": 11}, {\"case_id\": \"20260814601059ra00000233:tp:4\", \"confidence\": 0.893690288066864, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.850299596786499, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:5\", \"confidence\": 0.8804534077644348, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.7742018699645996, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:0\", \"confidence\": 0.9579101800918579, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9754629731178284, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:1\", \"confidence\": 0.9502933621406555, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9617601633071899, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:2\", \"confidence\": 0.9692255258560181, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9599125385284424, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:3\", \"confidence\": 0.9658030271530151, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9573463797569275, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:4\", \"confidence\": 0.6621891856193542, \"error_type\": \"tp\", \"gt_class\": 16, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.7880058288574219, \"pred_class\": 16}, {\"case_id\": \"20260814601946ra00000253:tp:0\", \"confidence\": 0.9571582078933716, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.9575449824333191, \"pred_class\": 10}, {\"case_id\": \"20260814601946ra00000253:tp:1\", \"confidence\": 0.9408958554267883, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.934562087059021, \"pred_class\": 10}, {\"case_id\": \"20260814601946ra00000253:tp:2\", \"confidence\": 0.9387809038162231, \"error_type\": \"tp\", \"gt_class\": 3, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.9123175740242004, \"pred_class\": 3}, {\"case_id\": \"20260814601946ra00000253:tp:3\", \"confidence\": 0.9549189805984497, \"error_type\": \"tp\", \"gt_class\": 3, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.8973298072814941, \"pred_class\": 3}, {\"case_id\": \"20260814601946ra00000253:tp:4\", \"confidence\": 0.916791558265686, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.7823085188865662, \"pred_class\": 10}, {\"case_id\": \"20260814601946ra00000253:tp:5\", \"confidence\": 0.4482552409172058, \"error_type\": \"tp\", \"gt_class\": 11, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.7497098445892334, \"pred_class\": 11}, {\"case_id\": \"20260814601946ra00000253:duplicate_fp:6\", \"confidence\": 0.4027923047542572, \"error_type\": \"duplicate_fp\", \"gt_class\": null, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.7452152967453003, \"pred_class\": 11}, {\"case_id\": \"20260814597293ra00000678:tp:0\", \"confidence\": 0.8419617414474487, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.9181357622146606, \"pred_class\": 10}, {\"case_id\": \"20260814597293ra00000678:tp:1\", \"confidence\": 0.9198362827301025, \"error_type\": \"tp\", \"gt_class\": 11, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.9168418049812317, \"pred_class\": 11}, {\"case_id\": \"20260814597293ra00000678:tp:2\", \"confidence\": 0.947538435459137, \"error_type\": \"tp\", \"gt_class\": 6, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.9122011065483093, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:tp:3\", \"confidence\": 0.9201459288597107, \"error_type\": \"tp\", \"gt_class\": 17, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.8882231712341309, \"pred_class\": 17}, {\"case_id\": \"20260814597293ra00000678:tp:4\", \"confidence\": 0.8173279762268066, \"error_type\": \"tp\", \"gt_class\": 6, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.778511643409729, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:tp:5\", \"confidence\": 0.8940591216087341, \"error_type\": \"tp\", \"gt_class\": 6, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.6025128960609436, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:tp:6\", \"confidence\": 0.7658462524414062, \"error_type\": \"tp\", \"gt_class\": 6, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.5968390703201294, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:localization_fp:7\", \"confidence\": 0.6740619540214539, \"error_type\": \"localization_fp\", \"gt_class\": null, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.45109137892723083, \"pred_class\": 10}, {\"case_id\": \"20260814597293ra00000678:class_confusion_fp:8\", \"confidence\": 0.2061268538236618, \"error_type\": \"class_confusion_fp\", \"gt_class\": null, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.7150186896324158, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:missed_fn:9\", \"confidence\": null, \"error_type\": \"missed_fn\", \"gt_class\": 6, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.0, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:class_confusion_fn:10\", \"confidence\": null, \"error_type\": \"class_confusion_fn\", \"gt_class\": 0, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.7150186896324158, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:missed_fn:11\", \"confidence\": null, \"error_type\": \"missed_fn\", \"gt_class\": 0, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.0, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:localization_fn:12\", \"confidence\": null, \"error_type\": \"localization_fn\", \"gt_class\": 0, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.45109137892723083, \"pred_class\": 10}, {\"case_id\": \"20260814597293ra00000678:m",
+       "ok": true
+      },
+      {
+       "arguments": "{}",
+       "name": "list_research_images",
+       "observation": "{\"observation\": {\"evidence\": {\"by_type\": {\"background_fp\": 23, \"class_confusion_fn\": 8, \"class_confusion_fp\": 9, \"duplicate_fp\": 11, \"localization_fn\": 5, \"localization_fp\": 8, \"missed_fn\": 5, \"tp\": 64}, \"cases\": 133, \"cases_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/A0/evidence/cases.jsonl\", \"evaluator\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/evaluate_candidate.py\", \"images\": 24, \"images_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/A0/evidence/images.json\", \"note\": \"Research-set evidence only; not a holdout or an official metric.\", \"predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/A0/evidence/predictions.jsonl\", \"raw_predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/A0/evidence/predictions_raw.jsonl\", \"report_conf\": 0.2, \"state_sha256\": \"5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68\", \"version\": \"W000\", \"weights_sha256\": \"a3f929982c06fd7416cec8642c0ab9208b8232cdf578820bdee11bc63c9eb8e1\"}, \"images\": [{\"case_count\": 8, \"fn\": 0, \"fp\": 0, \"ground_truth\": 8, \"height\": 1088, \"image\": \"20260814600073ra00000046.jpg\", \"predictions\": 8, \"tp\": 8, \"width\": 1920}, {\"case_count\": 6, \"fn\": 0, \"fp\": 0, \"ground_truth\": 6, \"height\": 720, \"image\": \"20260814601059ra00000233.jpg\", \"predictions\": 6, \"tp\": 6, \"width\": 1280}, {\"case_count\": 5, \"fn\": 0, \"fp\": 0, \"ground_truth\": 5, \"height\": 720, \"image\": \"20260814600174ra00000384.jpg\", \"predictions\": 5, \"tp\": 5, \"width\": 1280}, {\"case_count\": 7, \"fn\": 0, \"fp\": 1, \"ground_truth\": 6, \"height\": 1080, \"image\": \"20260814601946ra00000253.jpg\", \"predictions\": 7, \"tp\": 6, \"width\": 1920}, {\"case_count\": 14, \"fn\": 5, \"fp\": 2, \"ground_truth\": 12, \"height\": 1080, \"image\": \"20260814597293ra00000678.jpg\", \"predictions\": 9, \"tp\": 7, \"width\": 1920}, {\"case_count\": 9, \"fn\": 2, \"fp\": 4, \"ground_truth\": 5, \"height\": 720, \"image\": \"20260814600420ra00000231.jpg\", \"predictions\": 7, \"tp\": 3, \"width\": 1280}, {\"case_count\": 10, \"fn\": 0, \"fp\": 7, \"ground_truth\": 3, \"height\": 1080, \"image\": \"20260814601527ra00000156.jpg\", \"predictions\": 10, \"tp\": 3, \"width\": 1920}, {\"case_count\": 7, \"fn\": 0, \"fp\": 5, \"ground_truth\": 2, \"height\": 720, \"image\": \"20260814601822ra00000276.jpg\", \"predictions\": 7, \"tp\": 2, \"width\": 1280}, {\"case_count\": 8, \"fn\": 5, \"fp\": 3, \"ground_truth\": 5, \"height\": 720, \"image\": \"20260814599996ra00000124.jpg\", \"predictions\": 3, \"tp\": 0, \"width\": 1280}, {\"case_count\": 6, \"fn\": 0, \"fp\": 2, \"ground_truth\": 4, \"height\": 720, \"image\": \"20260814601837ra00000151.jpg\", \"predictions\": 6, \"tp\": 4, \"width\": 1280}, {\"case_count\": 3, \"fn\": 0, \"fp\": 2, \"ground_truth\": 1, \"height\": 720, \"image\": \"20260814601915ra00000012.jpg\", \"predictions\": 3, \"tp\": 1, \"width\": 1280}, {\"case_count\": 4, \"fn\": 1, \"fp\": 3, \"ground_truth\": 1, \"height\": 720, \"image\": \"20260814602381ra00000009.jpg\", \"predictions\": 3, \"tp\": 0, \"width\": 1280}, {\"case_count\": 6, \"fn\": 1, \"fp\": 2, \"ground_truth\": 4, \"height\": 1080, \"image\": \"20260814602087ra00000084.jpg\", \"predictions\": 5, \"tp\": 3, \"width\": 1920}, {\"case_count\": 3, \"fn\": 0, \"fp\": 2, \"ground_truth\": 1, \"height\": 720, \"image\": \"20260814601808ra00000078.jpg\", \"predictions\": 3, \"tp\": 1, \"width\": 1280}, {\"case_count\": 1, \"fn\": 0, \"fp\": 0, \"ground_truth\": 1, \"height\": 1080, \"image\": \"20260814600433ra00000006.jpg\", \"predictions\": 1, \"tp\": 1, \"width\": 1920}, {\"case_count\": 7, \"fn\": 0, \"fp\": 4, \"ground_truth\": 3, \"height\": 720, \"image\": \"20260814601822ra00000203.jpg\", \"predictions\": 7, \"tp\": 3, \"width\": 1280}, {\"case_count\": 6, \"fn\": 1, \"fp\": 3, \"ground_truth\": 3, \"height\": 1080, \"image\": \"20260814601946ra00000979.jpg\", \"predictions\": 5, \"tp\": 2, \"width\": 1920}, {\"case_count\": 4, \"fn\": 0, \"fp\": 2, \"ground_truth\": 2, \"height\": 720, \"image\": \"20260814601495ra00000073.jpg\", \"predictions\": 4, \"tp\": 2, \"width\": 1280}, {\"case_count\": 2, \"fn\": 0, \"fp\": 1, \"ground_truth\": 1, \"height\": 720, \"image\": \"20260814601940ra00000009.jpg\", \"predictions\": 2, \"tp\": 1, \"width\": 1280}, {\"case_count\": 2, \"fn\": 0, \"fp\": 1, \"ground_truth\": 1, \"height\": 1080, \"image\": \"20260814600672ra00000004.jpg\", \"predictions\": 2, \"tp\": 1, \"width\": 1920}, {\"case_count\": 2, \"fn\": 0, \"fp\": 1, \"ground_truth\": 1, \"height\": 1080, \"image\": \"20260814602323ra00000101.jpg\", \"predictions\": 2, \"tp\": 1, \"width\": 1920}, {\"case_count\": 6, \"fn\": 2, \"fp\": 3, \"ground_truth\": 3, \"height\": 1080, \"image\": \"20260814602154ra00000391.jpg\", \"predictions\": 4, \"tp\": 1, \"width\": 1920}, {\"case_count\": 2, \"fn\": 1, \"fp\": 1, \"ground_truth\": 1, \"height\": 1088, \"image\": \"20260814599996ra00000325.jpg\", \"predictions\": 1, \"tp\": 0, \"width\": 1920}, {\"case_count\": 5, \"fn\": 0, \"fp\": 2, \"ground_truth\": 3, \"height\": 720, \"image\": \"20260814600174ra00000028.jpg\", \"predictions\": 5, \"tp\": 3, \"width\": 1280}], \"note\": \"Research set only; no holdout is exposed.\"}, \"ok\": true}",
+       "ok": true
+      }
+     ],
+     "parent": "W000",
+     "rejected": null,
+     "request_id": "rsi-g3-A0-d0000",
+     "time": 1796295069.9074454,
+     "tool_calls": [
+      {
+       "arguments": "{}",
+       "name": "inspect_model"
+      },
+      {
+       "arguments": "{\"limit\":60,\"offset\":0}",
+       "name": "list_cases"
+      },
+      {
+       "arguments": "{}",
+       "name": "list_research_images"
+      }
+     ],
+     "track": "open",
+     "usage": {
+      "completion_tokens": 113,
+      "prompt_tokens": 12804,
+      "total_tokens": 12917
+     },
+     "worker": "A0"
+    }
+   ],
+   "track": "open",
+   "worker": "A0"
+  },
+  {
+   "decisions": 1,
+   "errors": [],
+   "records": [
+    {
+     "content": "I’ll continue the existing A1 hidden-regression/localization investigation using W003 explicitly; the active marker is currently W000. First I’ll inspect the inference path, localization evidence, and exact W000→W003 parameter change. These observations will guide multi-layer captures and a testable internal intervention, rather than another output-bias sweep. No experiment results are assumed.",
+     "context": {
+      "full_bytes": 11789,
+      "full_messages": 2,
+      "mode": "compact",
+      "sent_bytes": 15116,
+      "sent_messages": 3
+     },
+     "cost_usd": 0.071665,
+     "decision": 1,
+     "elapsed_seconds": 20.57440972328186,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{}",
+       "name": "inspect_model",
+       "observation": "{\"observation\": {\"adapter\": \"yolo26\", \"architecture_sha256\": \"7e70a790b1ada8a5d176d7a745cb1c1adde235145b18cca729b49809892b6017\", \"counts\": {\"buffer_tensors\": 534, \"buffers\": 70706, \"parameter_tensors\": 558, \"parameters\": 26207184}, \"end2end\": true, \"fused\": false, \"head\": {\"class\": \"Detect\", \"max_det\": 300, \"module\": \"model.23\", \"nc\": 20, \"one2many_present\": true, \"one2one_present\": true, \"reg_max\": 1, \"saved_max_det\": 100, \"stride\": [8.0, 16.0, 32.0]}, \"input\": {\"color\": \"BGR ndarray -> RGB, /255\", \"imgsz\": [608, 928], \"letterbox\": \"auto, stride 32, pad 114\"}, \"module_count\": 394, \"modules\": [{\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": null, \"name\": \"<root>\", \"type\": \"DetectionModel\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": null, \"name\": \"model\", \"type\": \"Sequential\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.0\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.1\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.2\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.3\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.4\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.5\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.6\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.7\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.8\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.9\", \"type\": \"SPPF\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.10\", \"type\": \"C2PSA\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.11\", \"type\": \"Upsample\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 6], \"name\": \"model.12\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.13\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.14\", \"type\": \"Upsample\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 4], \"name\": \"model.15\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.16\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.17\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 13], \"name\": \"model.18\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.19\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.20\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 10], \"name\": \"model.21\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.22\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [16, 19, 22], \"name\": \"model.23\", \"type\": \"Detect\"}], \"modules_omitted\": 368, \"note\": \"Top-level modules only; use list_state/tensor_info for exact names.\", \"source_sha256\": \"7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2\", \"state_count\": 1092, \"state_sha256\": \"5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":24,\"offset\":0}",
+       "name": "list_cases",
+       "observation": "{\"observation\": {\"cases\": [{\"case_id\": \"20260814600073ra00000046:tp:0\", \"confidence\": 0.972399890422821, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.9853402972221375, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:1\", \"confidence\": 0.9712174534797668, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.976484477519989, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:2\", \"confidence\": 0.8975110054016113, \"error_type\": \"tp\", \"gt_class\": 6, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.9629123210906982, \"pred_class\": 6}, {\"case_id\": \"20260814600073ra00000046:tp:3\", \"confidence\": 0.9531335234642029, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.9558476805686951, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:4\", \"confidence\": 0.9242822527885437, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.940117359161377, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:5\", \"confidence\": 0.617826521396637, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.8783390522003174, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:6\", \"confidence\": 0.6891031861305237, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.8464662432670593, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:7\", \"confidence\": 0.7533221244812012, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.8027202486991882, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:0\", \"confidence\": 0.9492093324661255, \"error_type\": \"tp\", \"gt_class\": 11, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.9643667340278625, \"pred_class\": 11}, {\"case_id\": \"20260814601059ra00000233:tp:1\", \"confidence\": 0.9391528367996216, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.9510436058044434, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:2\", \"confidence\": 0.8775632977485657, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.878933310508728, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:3\", \"confidence\": 0.8822457790374756, \"error_type\": \"tp\", \"gt_class\": 11, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.8509655594825745, \"pred_class\": 11}, {\"case_id\": \"20260814601059ra00000233:tp:4\", \"confidence\": 0.893690288066864, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.850299596786499, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:5\", \"confidence\": 0.8804534077644348, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.7742018699645996, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:0\", \"confidence\": 0.9579101800918579, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9754629731178284, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:1\", \"confidence\": 0.9502933621406555, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9617601633071899, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:2\", \"confidence\": 0.9692255258560181, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9599125385284424, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:3\", \"confidence\": 0.9658030271530151, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9573463797569275, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:4\", \"confidence\": 0.6621891856193542, \"error_type\": \"tp\", \"gt_class\": 16, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.7880058288574219, \"pred_class\": 16}, {\"case_id\": \"20260814601946ra00000253:tp:0\", \"confidence\": 0.9571582078933716, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.9575449824333191, \"pred_class\": 10}, {\"case_id\": \"20260814601946ra00000253:tp:1\", \"confidence\": 0.9408958554267883, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.934562087059021, \"pred_class\": 10}, {\"case_id\": \"20260814601946ra00000253:tp:2\", \"confidence\": 0.9387809038162231, \"error_type\": \"tp\", \"gt_class\": 3, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.9123175740242004, \"pred_class\": 3}, {\"case_id\": \"20260814601946ra00000253:tp:3\", \"confidence\": 0.9549189805984497, \"error_type\": \"tp\", \"gt_class\": 3, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.8973298072814941, \"pred_class\": 3}, {\"case_id\": \"20260814601946ra00000253:tp:4\", \"confidence\": 0.916791558265686, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.7823085188865662, \"pred_class\": 10}], \"offset\": 0, \"returned\": 24, \"total\": 133}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"left\":\"W000\",\"limit\":10,\"right\":\"W003\"}",
+       "name": "compare_versions",
+       "observation": "{\"observation\": {\"changed_tensors\": 1, \"left\": \"W000\", \"right\": \"W003\", \"state_hashes\": {\"left\": \"5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68\", \"right\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\"}, \"top_changes\": [{\"changed_elements\": 4, \"max_abs_delta\": 0.26455068588256836, \"name\": \"param:model.23.one2one_cv2.0.2.bias\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":10,\"version\":\"W003\"}",
+       "name": "list_evaluations",
+       "observation": "{\"observation\": {\"evaluations\": [{\"delta\": {\"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8087912087912088, \"fn\": 61, \"fp\": 113, \"images\": 128, \"map50\": 0.7959683501492673, \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578, \"tp\": 368, \"version\": \"W003\"}]}, \"ok\": true}",
+       "ok": true
+      }
+     ],
+     "parent": "W003",
+     "rejected": null,
+     "request_id": "rsi-g3-A1-d0000",
+     "time": 1796295077.311782,
+     "tool_calls": [
+      {
+       "arguments": "{}",
+       "name": "inspect_model"
+      },
+      {
+       "arguments": "{\"limit\":24,\"offset\":0}",
+       "name": "list_cases"
+      },
+      {
+       "arguments": "{\"left\":\"W000\",\"limit\":10,\"right\":\"W003\"}",
+       "name": "compare_versions"
+      },
+      {
+       "arguments": "{\"limit\":10,\"version\":\"W003\"}",
+       "name": "list_evaluations"
+      }
+     ],
+     "track": "internal_mechanism",
+     "usage": {
+      "completion_tokens": 263,
+      "prompt_tokens": 13018,
+      "total_tokens": 13281
+     },
+     "worker": "A1"
+    }
+   ],
+   "track": "internal_mechanism",
+   "worker": "A1"
+  },
+  {
+   "decisions": 1,
+   "errors": [],
+   "records": [
+    {
+     "content": "I’ll continue A2’s branch-complementarity investigation, distinct from localization work and generic confidence calibration. First I’ll check current shared claims, knowledge, inference architecture, and error evidence. Subsequent version-specific diagnostics will explicitly request W007 rather than rely on the active W000 marker.",
+     "context": {
+      "full_bytes": 11720,
+      "full_messages": 2,
+      "mode": "compact",
+      "sent_bytes": 15047,
+      "sent_messages": 3
+     },
+     "cost_usd": 0.074215,
+     "decision": 1,
+     "elapsed_seconds": 17.12804102897644,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{\"limit\":50}",
+       "name": "list_claims",
+       "observation": "{\"observation\": {\"claims\": [{\"created\": 1796293873.7856126, \"evidence\": [], \"owner\": \"A2\", \"parent\": \"W007\", \"status\": \"open\", \"summary\": \"Investigate class-confusion failures and whether one-to-many versus one-to-one classification representations contain complementary class-discriminating information. Diagnose branch computation and matched errors before selecting an analytical, non-gradient parameter intervention. Distinct from A1 regression/localization.\", \"topic\": \"A2_classification_branch_information\", \"updated\": 1796293873.7856126}, {\"created\": 1796293350.3235412, \"evidence\": [], \"owner\": \"A0\", \"parent\": \"W000\", \"status\": \"open\", \"summary\": \"Investigate remaining missed detections, class confusion and spurious positives using real error evidence and classification-path diagnostics. Distinguish confidence/representation failures from localization failures; select interventions only after inspecting evidence. Complement A1's regression-localization investigation.\", \"topic\": \"A0_classification_error_mechanisms\", \"updated\": 1796293350.3235412}, {\"created\": 1796293350.1825218, \"evidence\": [], \"owner\": \"A3\", \"parent\": \"W000\", \"status\": \"open\", \"summary\": \"Test directional and scale-specific counterfactuals of W003/W007 regression-bias improvements; separate expansion from center displacement, identify side effects, and evaluate compositions without assuming additive effects. Complement A1's hidden-representation investigation.\", \"topic\": \"A3_regression_geometry_counterfactuals\", \"updated\": 1796293350.1825218}, {\"created\": 1796292940.2347977, \"evidence\": [], \"owner\": \"A1\", \"parent\": \"W003\", \"status\": \"open\", \"summary\": \"Investigate measurable relationships between hidden regression-head representations and localization errors through multi-layer captures and counterfactual interventions. Establish what the existing regression-bias candidates actually changed before selecting an internal intervention.\", \"topic\": \"A1_hidden_regression_localization\", \"updated\": 1796292940.2347977}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":50}",
+       "name": "list_knowledge",
+       "observation": "{\"observation\": {\"entries\": [{\"author\": \"host-pilot-record\", \"conditions\": {\"metric\": \"P/R at IoU 0.5\", \"splits\": [\"development\", \"holdout\", \"full_13356\"], \"task\": \"YOLO26 detection\"}, \"confidence\": 1.0, \"created\": 1796294809.1701314, \"evidence\": [\"W003\", \"W007\"], \"hash\": \"93b02918a4f2feef83c5bccdf189738927003cfe2be19c89fde69e83bea397cc\", \"id\": 4, \"kind\": \"experimental\", \"statement\": \"Pilot-01 full validation (13,356 images, Stage-1 frozen evaluator): W003 changed P 0.749549 -> 0.754616, R 0.862844 -> 0.868677, TP/FP/FN 37425/12505/5949 -> 37678/12252/5696, but mAP50-95 fell 0.595529 -> 0.541328 (-0.054201). Holdout 2,725 showed the same direction: P +0.004150, R +0.004671, mAP50-95 -0.057529. This is a fixed conf=0.2 / IoU=0.5 boundary-calibration effect, not evidence of uniformly better localization.\", \"status\": \"active\", \"supersedes\": null}, {\"author\": \"host-pilot-record\", \"conditions\": {\"split\": \"development-fixed-128\"}, \"confidence\": 1.0, \"created\": 1796293237.598211, \"evidence\": [\"W003\", \"W005\", \"W006\"], \"hash\": \"31272d86a0de259706615c8e090d4c856a4be7f6dfb9b110e87a21120b101ee2\", \"id\": 3, \"kind\": \"experimental\", \"statement\": \"Pilot-01 plateau: W005 (1.125x) and W006 (1.175x) had identical fixed-threshold P/R (0.762994/0.855478, TP/FP/FN 367/114/62), while W003 (1.15x) was better. Treat 1.15 as a local observation, not a universal optimum.\", \"status\": \"active\", \"supersedes\": null}, {\"author\": \"host-pilot-record\", \"conditions\": {\"split\": \"development-fixed-128\", \"task\": \"YOLO26 detection\"}, \"confidence\": 1.0, \"created\": 1796293237.5967188, \"evidence\": [\"W003\", \"W007\"], \"hash\": \"0893674d9452783bcacbba6c63a1799dfcd6e6ab31a84986f9a8af8cc96408d4\", \"id\": 2, \"kind\": \"experimental\", \"statement\": \"Pilot-01 fixed-128 observation: scaling the stride-8 one-to-one regression bias by 1.15 (W003) and a center-preserving equivalent (W007) both changed P 0.748441 -> 0.765073 and R 0.839161 -> 0.857809 on 128 development images (TP/FP/FN 360/121/69 -> 368/113/61). W007 matched W003 at the frozen threshold. This is a local subset result, not full-data evidence.\", \"status\": \"active\", \"supersedes\": null}, {\"author\": \"host-observed\", \"conditions\": {\"host\": \"rsi-yolo stage-2-base\", \"tool\": \"submit_replacements\"}, \"confidence\": 1.0, \"created\": 1796292758.4464557, \"evidence\": [\"W007\"], \"hash\": \"6316528fa3253532bb67d4701fbfb7e714d159271d40bd3ff0ef63caf21b71f0\", \"id\": 1, \"kind\": \"tool_experience\", \"statement\": \"Use lab_api.save_replacements({tensor: tensor}) or kernel.state.save_archive for exact replacement archives. A plain np.savez with exact param:/buffer: keys is also accepted by the current host, but the canonical archive is preferred.\", \"status\": \"active\", \"supersedes\": null}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{}",
+       "name": "inspect_model",
+       "observation": "{\"observation\": {\"adapter\": \"yolo26\", \"architecture_sha256\": \"7e70a790b1ada8a5d176d7a745cb1c1adde235145b18cca729b49809892b6017\", \"counts\": {\"buffer_tensors\": 534, \"buffers\": 70706, \"parameter_tensors\": 558, \"parameters\": 26207184}, \"end2end\": true, \"fused\": false, \"head\": {\"class\": \"Detect\", \"max_det\": 300, \"module\": \"model.23\", \"nc\": 20, \"one2many_present\": true, \"one2one_present\": true, \"reg_max\": 1, \"saved_max_det\": 100, \"stride\": [8.0, 16.0, 32.0]}, \"input\": {\"color\": \"BGR ndarray -> RGB, /255\", \"imgsz\": [608, 928], \"letterbox\": \"auto, stride 32, pad 114\"}, \"module_count\": 394, \"modules\": [{\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": null, \"name\": \"<root>\", \"type\": \"DetectionModel\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": null, \"name\": \"model\", \"type\": \"Sequential\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.0\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.1\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.2\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.3\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.4\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.5\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.6\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.7\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.8\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.9\", \"type\": \"SPPF\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.10\", \"type\": \"C2PSA\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.11\", \"type\": \"Upsample\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 6], \"name\": \"model.12\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.13\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.14\", \"type\": \"Upsample\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 4], \"name\": \"model.15\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.16\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.17\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 13], \"name\": \"model.18\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.19\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.20\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 10], \"name\": \"model.21\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.22\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [16, 19, 22], \"name\": \"model.23\", \"type\": \"Detect\"}], \"modules_omitted\": 368, \"note\": \"Top-level modules only; use list_state/tensor_info for exact names.\", \"source_sha256\": \"7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2\", \"state_count\": 1092, \"state_sha256\": \"5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":50,\"offset\":0}",
+       "name": "list_cases",
+       "observation": "{\"observation\": {\"cases\": [{\"case_id\": \"20260814600073ra00000046:tp:0\", \"confidence\": 0.972399890422821, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.9853402972221375, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:1\", \"confidence\": 0.9712174534797668, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.976484477519989, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:2\", \"confidence\": 0.8975110054016113, \"error_type\": \"tp\", \"gt_class\": 6, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.9629123210906982, \"pred_class\": 6}, {\"case_id\": \"20260814600073ra00000046:tp:3\", \"confidence\": 0.9531335234642029, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.9558476805686951, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:4\", \"confidence\": 0.9242822527885437, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.940117359161377, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:5\", \"confidence\": 0.617826521396637, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.8783390522003174, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:6\", \"confidence\": 0.6891031861305237, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.8464662432670593, \"pred_class\": 10}, {\"case_id\": \"20260814600073ra00000046:tp:7\", \"confidence\": 0.7533221244812012, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600073ra00000046.jpg\", \"iou\": 0.8027202486991882, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:0\", \"confidence\": 0.9492093324661255, \"error_type\": \"tp\", \"gt_class\": 11, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.9643667340278625, \"pred_class\": 11}, {\"case_id\": \"20260814601059ra00000233:tp:1\", \"confidence\": 0.9391528367996216, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.9510436058044434, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:2\", \"confidence\": 0.8775632977485657, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.878933310508728, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:3\", \"confidence\": 0.8822457790374756, \"error_type\": \"tp\", \"gt_class\": 11, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.8509655594825745, \"pred_class\": 11}, {\"case_id\": \"20260814601059ra00000233:tp:4\", \"confidence\": 0.893690288066864, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.850299596786499, \"pred_class\": 10}, {\"case_id\": \"20260814601059ra00000233:tp:5\", \"confidence\": 0.8804534077644348, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601059ra00000233.jpg\", \"iou\": 0.7742018699645996, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:0\", \"confidence\": 0.9579101800918579, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9754629731178284, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:1\", \"confidence\": 0.9502933621406555, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9617601633071899, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:2\", \"confidence\": 0.9692255258560181, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9599125385284424, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:3\", \"confidence\": 0.9658030271530151, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.9573463797569275, \"pred_class\": 10}, {\"case_id\": \"20260814600174ra00000384:tp:4\", \"confidence\": 0.6621891856193542, \"error_type\": \"tp\", \"gt_class\": 16, \"image\": \"20260814600174ra00000384.jpg\", \"iou\": 0.7880058288574219, \"pred_class\": 16}, {\"case_id\": \"20260814601946ra00000253:tp:0\", \"confidence\": 0.9571582078933716, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.9575449824333191, \"pred_class\": 10}, {\"case_id\": \"20260814601946ra00000253:tp:1\", \"confidence\": 0.9408958554267883, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.934562087059021, \"pred_class\": 10}, {\"case_id\": \"20260814601946ra00000253:tp:2\", \"confidence\": 0.9387809038162231, \"error_type\": \"tp\", \"gt_class\": 3, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.9123175740242004, \"pred_class\": 3}, {\"case_id\": \"20260814601946ra00000253:tp:3\", \"confidence\": 0.9549189805984497, \"error_type\": \"tp\", \"gt_class\": 3, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.8973298072814941, \"pred_class\": 3}, {\"case_id\": \"20260814601946ra00000253:tp:4\", \"confidence\": 0.916791558265686, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.7823085188865662, \"pred_class\": 10}, {\"case_id\": \"20260814601946ra00000253:tp:5\", \"confidence\": 0.4482552409172058, \"error_type\": \"tp\", \"gt_class\": 11, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.7497098445892334, \"pred_class\": 11}, {\"case_id\": \"20260814601946ra00000253:duplicate_fp:6\", \"confidence\": 0.4027923047542572, \"error_type\": \"duplicate_fp\", \"gt_class\": null, \"image\": \"20260814601946ra00000253.jpg\", \"iou\": 0.7452152967453003, \"pred_class\": 11}, {\"case_id\": \"20260814597293ra00000678:tp:0\", \"confidence\": 0.8419617414474487, \"error_type\": \"tp\", \"gt_class\": 10, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.9181357622146606, \"pred_class\": 10}, {\"case_id\": \"20260814597293ra00000678:tp:1\", \"confidence\": 0.9198362827301025, \"error_type\": \"tp\", \"gt_class\": 11, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.9168418049812317, \"pred_class\": 11}, {\"case_id\": \"20260814597293ra00000678:tp:2\", \"confidence\": 0.947538435459137, \"error_type\": \"tp\", \"gt_class\": 6, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.9122011065483093, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:tp:3\", \"confidence\": 0.9201459288597107, \"error_type\": \"tp\", \"gt_class\": 17, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.8882231712341309, \"pred_class\": 17}, {\"case_id\": \"20260814597293ra00000678:tp:4\", \"confidence\": 0.8173279762268066, \"error_type\": \"tp\", \"gt_class\": 6, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.778511643409729, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:tp:5\", \"confidence\": 0.8940591216087341, \"error_type\": \"tp\", \"gt_class\": 6, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.6025128960609436, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:tp:6\", \"confidence\": 0.7658462524414062, \"error_type\": \"tp\", \"gt_class\": 6, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.5968390703201294, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:localization_fp:7\", \"confidence\": 0.6740619540214539, \"error_type\": \"localization_fp\", \"gt_class\": null, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.45109137892723083, \"pred_class\": 10}, {\"case_id\": \"20260814597293ra00000678:class_confusion_fp:8\", \"confidence\": 0.2061268538236618, \"error_type\": \"class_confusion_fp\", \"gt_class\": null, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.7150186896324158, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:missed_fn:9\", \"confidence\": null, \"error_type\": \"missed_fn\", \"gt_class\": 6, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.0, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:class_confusion_fn:10\", \"confidence\": null, \"error_type\": \"class_confusion_fn\", \"gt_class\": 0, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.7150186896324158, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:missed_fn:11\", \"confidence\": null, \"error_type\": \"missed_fn\", \"gt_class\": 0, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.0, \"pred_class\": 6}, {\"case_id\": \"20260814597293ra00000678:localization_fn:12\", \"confidence\": null, \"error_type\": \"localization_fn\", \"gt_class\": 0, \"image\": \"20260814597293ra00000678.jpg\", \"iou\": 0.45109137892723083, \"pred_class\": 10}, {\"case_id\": \"20260814597293ra00000678:m",
+       "ok": true
+      }
+     ],
+     "parent": "W007",
+     "rejected": null,
+     "request_id": "rsi-g3-A2-d0000",
+     "time": 1796295073.8837483,
+     "tool_calls": [
+      {
+       "arguments": "{\"limit\":50}",
+       "name": "list_claims"
+      },
+      {
+       "arguments": "{\"limit\":50}",
+       "name": "list_knowledge"
+      },
+      {
+       "arguments": "{}",
+       "name": "inspect_model"
+      },
+      {
+       "arguments": "{\"limit\":50,\"offset\":0}",
+       "name": "list_cases"
+      }
+     ],
+     "track": "independent",
+     "usage": {
+      "completion_tokens": 352,
+      "prompt_tokens": 13083,
+      "total_tokens": 13435
+     },
+     "worker": "A2"
+    }
+   ],
+   "track": "independent",
+   "worker": "A2"
+  },
+  {
+   "decisions": 1,
+   "errors": [],
+   "records": [
+    {
+     "content": "I’ll continue the existing A3 regression-geometry counterfactual claim. First I’ll inspect the decoding path and exact W000/W007 changes, and check recent experiments to avoid duplication. These observations will guide a directional or scale-specific counterfactual, with a frozen prediction before evaluation; the reported W003/W007 metric equivalence alone does not establish identical geometry.",
+     "context": {
+      "full_bytes": 11684,
+      "full_messages": 2,
+      "mode": "compact",
+      "sent_bytes": 15011,
+      "sent_messages": 3
+     },
+     "cost_usd": 0.08088500000000001,
+     "decision": 1,
+     "elapsed_seconds": 31.168156623840332,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{}",
+       "name": "inspect_model",
+       "observation": "{\"observation\": {\"adapter\": \"yolo26\", \"architecture_sha256\": \"7e70a790b1ada8a5d176d7a745cb1c1adde235145b18cca729b49809892b6017\", \"counts\": {\"buffer_tensors\": 534, \"buffers\": 70706, \"parameter_tensors\": 558, \"parameters\": 26207184}, \"end2end\": true, \"fused\": false, \"head\": {\"class\": \"Detect\", \"max_det\": 300, \"module\": \"model.23\", \"nc\": 20, \"one2many_present\": true, \"one2one_present\": true, \"reg_max\": 1, \"saved_max_det\": 100, \"stride\": [8.0, 16.0, 32.0]}, \"input\": {\"color\": \"BGR ndarray -> RGB, /255\", \"imgsz\": [608, 928], \"letterbox\": \"auto, stride 32, pad 114\"}, \"module_count\": 394, \"modules\": [{\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": null, \"name\": \"<root>\", \"type\": \"DetectionModel\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": null, \"name\": \"model\", \"type\": \"Sequential\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.0\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.1\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.2\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.3\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.4\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.5\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.6\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.7\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.8\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.9\", \"type\": \"SPPF\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.10\", \"type\": \"C2PSA\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.11\", \"type\": \"Upsample\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 6], \"name\": \"model.12\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.13\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.14\", \"type\": \"Upsample\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 4], \"name\": \"model.15\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.16\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.17\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 13], \"name\": \"model.18\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.19\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.20\", \"type\": \"Conv\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [-1, 10], \"name\": \"model.21\", \"type\": \"Concat\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": -1, \"name\": \"model.22\", \"type\": \"C3k2\"}, {\"direct_buffers\": 0, \"direct_parameters\": 0, \"from\": [16, 19, 22], \"name\": \"model.23\", \"type\": \"Detect\"}], \"modules_omitted\": 368, \"note\": \"Top-level modules only; use list_state/tensor_info for exact names.\", \"source_sha256\": \"7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2\", \"state_count\": 1092, \"state_sha256\": \"5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"count\":4,\"name\":\"param:model.23.one2one_cv2.0.2.bias\",\"start\":0,\"version\":\"W000\"}",
+       "name": "read_tensor",
+       "observation": "{\"observation\": {\"name\": \"param:model.23.one2one_cv2.0.2.bias\", \"returned\": 4, \"shape\": [4], \"start\": 0, \"values\": [1.505859375, 0.60009765625, 1.763671875, 0.6240234375]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"count\":4,\"name\":\"param:model.23.one2one_cv2.0.2.bias\",\"start\":0,\"version\":\"W007\"}",
+       "name": "read_tensor",
+       "observation": "{\"observation\": {\"name\": \"param:model.23.one2one_cv2.0.2.bias\", \"returned\": 4, \"shape\": [4], \"start\": 0, \"values\": [1.751074194908142, 0.691906750202179, 2.0088868141174316, 0.715832531452179]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"left\":\"W003\",\"limit\":10,\"right\":\"W007\"}",
+       "name": "compare_versions",
+       "observation": "{\"observation\": {\"changed_tensors\": 1, \"left\": \"W003\", \"right\": \"W007\", \"state_hashes\": {\"left\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\", \"right\": \"4360a650a27df2017730bedaca6b05212b3ce034f01f01843c62a701cb673cbb\"}, \"top_changes\": [{\"changed_elements\": 4, \"max_abs_delta\": 0.01933598518371582, \"name\": \"param:model.23.one2one_cv2.0.2.bias\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":8}",
+       "name": "list_episodes",
+       "observation": "{\"observation\": {\"episodes\": []}, \"ok\": true}",
+       "ok": true
+      }
+     ],
+     "parent": "W000",
+     "rejected": null,
+     "request_id": "rsi-g3-A3-d0000",
+     "time": 1796295087.9268327,
+     "tool_calls": [
+      {
+       "arguments": "{}",
+       "name": "inspect_model"
+      },
+      {
+       "arguments": "{\"count\":4,\"name\":\"param:model.23.one2one_cv2.0.2.bias\",\"start\":0,\"version\":\"W000\"}",
+       "name": "read_tensor"
+      },
+      {
+       "arguments": "{\"count\":4,\"name\":\"param:model.23.one2one_cv2.0.2.bias\",\"start\":0,\"version\":\"W007\"}",
+       "name": "read_tensor"
+      },
+      {
+       "arguments": "{\"left\":\"W003\",\"limit\":10,\"right\":\"W007\"}",
+       "name": "compare_versions"
+      },
+      {
+       "arguments": "{\"limit\":8}",
+       "name": "list_episodes"
+      }
+     ],
+     "track": "counterfactual",
+     "usage": {
+      "completion_tokens": 575,
+      "prompt_tokens": 13302,
+      "total_tokens": 13877
+     },
+     "worker": "A3"
+    }
+   ],
+   "track": "counterfactual",
+   "worker": "A3"
+  }
+ ]
+}

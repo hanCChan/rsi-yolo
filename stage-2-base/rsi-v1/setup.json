@@ -1,0 +1,181 @@
+{
+ "baseline": {
+  "f1": 0.7912087912087912,
+  "fn": 69,
+  "fp": 121,
+  "images": 128,
+  "map50": 0.7700756760433498,
+  "precision": 0.7484407484407485,
+  "recall": 0.8391608391608392,
+  "tp": 360,
+  "version": "W000"
+ },
+ "baseline_sha256": "aa14f198eece2de86ad932c490ac0af57a9f9876525406990f49e66f6c21eb56",
+ "config": {
+  "baseline": "pilot-01/w000_eval_128.json",
+  "budget": {
+   "candidates": 100,
+   "decisions": 48,
+   "evaluations": 80,
+   "forwards": 200,
+   "programs": 80
+  },
+  "data_view": 1,
+  "eval_manifest": "pilot-01/eval_128.json",
+  "generation": 5,
+  "max_decisions": 48,
+  "parents": [
+   "W000",
+   "W007",
+   "W002",
+   "W003"
+  ],
+  "plan": {
+   "created": 1796298211.1765673,
+   "data_view": 1,
+   "generation": 5,
+   "parents": [
+    "W000",
+    "W007",
+    "W002",
+    "W003"
+   ],
+   "rationale": "The four entries are ordered A0, A1, A2, A3. Every parent has recorded evaluation evidence. Each researcher uses its corresponding cohort in data view 1, g5_paired_error_geometry_and_branch_diagnostics_v1.\n\nA0 — W000, open. Continue A0_duplicate_and_selection_competition: investigate whether candidate competition or duplicate retention explains missed objects and spurious detections independently of regression geometry. W000 provides an unmodified computation and prediction control; only this researcher returns to baseline. W003/W007 improved fixed-threshold P/R but regressed mAP50-95, so those improvements do not resolve selection-related errors. The A0 data-view cohort exposes baseline overlapping/competing predictions and missed objects, paired with W003/W007 transitions, retaining unmatched predictions separately. Inspect recorded errors and actual inference computation before attributing failures to suppression or proposing an intervention.\n\nA1 — W007, internal_mechanism. Continue A1_hidden_regression_localization: investigate associations between hidden regression representations and residual localization errors under the center-preserving intervention. W007 matches W003 on development-fixed-128 P/R (0.765073/0.857809), yet its recorded mAP50-95 is 0.541236 versus W000's 0.595529. Equal fixed-threshold metrics and center preservation do not establish uniformly better localization or an identical internal mechanism. The A1 cohort groups W007 residual errors by localization quality with paired W000/W003 controls and links existing intermediate records where available. Missing captures remain missing; future captures and causal interventions must be declared rather than inferred from metric agreement.\n\nA2 — W002, independent. Continue A2_classification_branch_information: investigate whether residual class-confusion or confidence failures reveal complementary class-discriminating information in one-to-many and one-to-one branches. W002 improves development-fixed-128 P/R over W000 to 0.760915/0.853147 and offers an evaluated improved parent without another search around the locally best bias factor. Its mAP50-95 is unreported, not evidence of localization safety. The A2 cohort exposes residual misses, class confusions and spurious positives paired with W000, separating documented localization failures and linking existing classification records where available. Diagnose branch computation before selecting an analytical, non-gradient intervention; complementarity remains an open hypothesis.\n\nA3 — W003, counterfactual. Continue A3_regression_geometry_counterfactuals: separate expansion from center displacement and investigate directional, object-size and head-scale dependence without assuming additive effects. Knowledge 2 records identical W003/W007 fixed-128 P/R despite distinct interventions; knowledge 4 records W003 full-validation P/R gains alongside a 0.054201 mAP50-95 loss. Knowledge 3's nonmonotonic plateau also prevents treating 1.15 as a universal optimum. The A3 cohort pairs W000/W003/W007 cases by fixed-threshold match transitions and available center/extent and higher-IoU changes, including successes, regressions, unchanged and ambiguous cases.\n\nShared evidence safeguards: preserve ground truth, original predictions, experiment facts and cohort denominators. Use development-fixed-128 as the primary recorded source; keep full-validation and holdout evidence explicitly labeled by split and protocol. The exposed Pilot-01 holdout is diagnostic only, never an independent final blind set; future final validation requires fresh authorized data. View creation does not establish that unavailable case records or intermediate captures exist. This plan performs no new candidate search. Future candidate interventions require frozen public predictions before evaluation, followed by comparison with actual outcomes and revision of knowledge.",
+   "tracks": [
+    "open",
+    "internal_mechanism",
+    "independent",
+    "counterfactual"
+   ],
+   "workers": 4
+  },
+  "recent_messages": 8,
+  "registry_root": ".runtime/model/pilot-01/registry",
+  "research_size": 24,
+  "resources": {
+   "evaluation_slots": 1,
+   "gpu_slots": 1,
+   "program_slots": 2
+  },
+  "schema_version": 1,
+  "steps_per_worker": 12,
+  "tracks": [
+   "open",
+   "internal_mechanism",
+   "independent",
+   "counterfactual"
+  ],
+  "workers": 4
+ },
+ "created_at": 1796298474.473242,
+ "eval_manifest": "pilot-01/eval_128.json",
+ "eval_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+ "pilot": {
+  "baseline": {
+   "f1": 0.7912087912087912,
+   "fn": 69,
+   "fp": 121,
+   "images": 128,
+   "map50": 0.7700756760433498,
+   "precision": 0.7484407484407485,
+   "recall": 0.8391608391608392,
+   "tp": 360,
+   "version": "W000"
+  },
+  "baseline_sha256": "aa14f198eece2de86ad932c490ac0af57a9f9876525406990f49e66f6c21eb56",
+  "eval_images": 128,
+  "eval_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+  "research_images": [
+   "20260814600073ra00000046.jpg",
+   "20260814601059ra00000233.jpg",
+   "20260814600174ra00000384.jpg",
+   "20260814601946ra00000253.jpg",
+   "20260814597293ra00000678.jpg",
+   "20260814600420ra00000231.jpg",
+   "20260814601527ra00000156.jpg",
+   "20260814601822ra00000276.jpg",
+   "20260814599996ra00000124.jpg",
+   "20260814601837ra00000151.jpg",
+   "20260814601915ra00000012.jpg",
+   "20260814602381ra00000009.jpg",
+   "20260814602087ra00000084.jpg",
+   "20260814601808ra00000078.jpg",
+   "20260814600433ra00000006.jpg",
+   "20260814601822ra00000203.jpg",
+   "20260814601946ra00000979.jpg",
+   "20260814601495ra00000073.jpg",
+   "20260814601940ra00000009.jpg",
+   "20260814600672ra00000004.jpg",
+   "20260814602323ra00000101.jpg",
+   "20260814602154ra00000391.jpg",
+   "20260814599996ra00000325.jpg",
+   "20260814600174ra00000028.jpg"
+  ],
+  "research_sha256": "d09a13e20762cde684fcc318e2561235bc88e08d50950c32521abb573eed65d4"
+ },
+ "plan": {
+  "created": 1796298211.1765673,
+  "data_view": 1,
+  "generation": 5,
+  "parents": [
+   "W000",
+   "W007",
+   "W002",
+   "W003"
+  ],
+  "rationale": "The four entries are ordered A0, A1, A2, A3. Every parent has recorded evaluation evidence. Each researcher uses its corresponding cohort in data view 1, g5_paired_error_geometry_and_branch_diagnostics_v1.\n\nA0 — W000, open. Continue A0_duplicate_and_selection_competition: investigate whether candidate competition or duplicate retention explains missed objects and spurious detections independently of regression geometry. W000 provides an unmodified computation and prediction control; only this researcher returns to baseline. W003/W007 improved fixed-threshold P/R but regressed mAP50-95, so those improvements do not resolve selection-related errors. The A0 data-view cohort exposes baseline overlapping/competing predictions and missed objects, paired with W003/W007 transitions, retaining unmatched predictions separately. Inspect recorded errors and actual inference computation before attributing failures to suppression or proposing an intervention.\n\nA1 — W007, internal_mechanism. Continue A1_hidden_regression_localization: investigate associations between hidden regression representations and residual localization errors under the center-preserving intervention. W007 matches W003 on development-fixed-128 P/R (0.765073/0.857809), yet its recorded mAP50-95 is 0.541236 versus W000's 0.595529. Equal fixed-threshold metrics and center preservation do not establish uniformly better localization or an identical internal mechanism. The A1 cohort groups W007 residual errors by localization quality with paired W000/W003 controls and links existing intermediate records where available. Missing captures remain missing; future captures and causal interventions must be declared rather than inferred from metric agreement.\n\nA2 — W002, independent. Continue A2_classification_branch_information: investigate whether residual class-confusion or confidence failures reveal complementary class-discriminating information in one-to-many and one-to-one branches. W002 improves development-fixed-128 P/R over W000 to 0.760915/0.853147 and offers an evaluated improved parent without another search around the locally best bias factor. Its mAP50-95 is unreported, not evidence of localization safety. The A2 cohort exposes residual misses, class confusions and spurious positives paired with W000, separating documented localization failures and linking existing classification records where available. Diagnose branch computation before selecting an analytical, non-gradient intervention; complementarity remains an open hypothesis.\n\nA3 — W003, counterfactual. Continue A3_regression_geometry_counterfactuals: separate expansion from center displacement and investigate directional, object-size and head-scale dependence without assuming additive effects. Knowledge 2 records identical W003/W007 fixed-128 P/R despite distinct interventions; knowledge 4 records W003 full-validation P/R gains alongside a 0.054201 mAP50-95 loss. Knowledge 3's nonmonotonic plateau also prevents treating 1.15 as a universal optimum. The A3 cohort pairs W000/W003/W007 cases by fixed-threshold match transitions and available center/extent and higher-IoU changes, including successes, regressions, unchanged and ambiguous cases.\n\nShared evidence safeguards: preserve ground truth, original predictions, experiment facts and cohort denominators. Use development-fixed-128 as the primary recorded source; keep full-validation and holdout evidence explicitly labeled by split and protocol. The exposed Pilot-01 holdout is diagnostic only, never an independent final blind set; future final validation requires fresh authorized data. View creation does not establish that unavailable case records or intermediate captures exist. This plan performs no new candidate search. Future candidate interventions require frozen public predictions before evaluation, followed by comparison with actual outcomes and revision of knowledge.",
+  "tracks": [
+   "open",
+   "internal_mechanism",
+   "independent",
+   "counterfactual"
+  ],
+  "workers": 4
+ },
+ "prompt_hashes": {
+  "A0": {
+   "system": "9b06cbf218c9f70888b80d9bc24f14d7f79245b61900cb6729e3c582689c121d",
+   "task": "3b72960bf4a556239cbdc2d126aa064cdc9624a6ea45f926bd2526bda1c7c3e4"
+  },
+  "A1": {
+   "system": "9b06cbf218c9f70888b80d9bc24f14d7f79245b61900cb6729e3c582689c121d",
+   "task": "90ee16097f057c201983af9918a151dc5d0839f6e1170afdd521f119727b85c2"
+  },
+  "A2": {
+   "system": "9b06cbf218c9f70888b80d9bc24f14d7f79245b61900cb6729e3c582689c121d",
+   "task": "cdccb69289a0b1130bb01e64b30ccc5bd376e680ee155f9c7b5321040bcb4645"
+  },
+  "A3": {
+   "system": "9b06cbf218c9f70888b80d9bc24f14d7f79245b61900cb6729e3c582689c121d",
+   "task": "d48ba736bfe4541db2640c5c2121779b5b6315a5a22aca2e70a933b57c95682d"
+  }
+ },
+ "research_images": [
+  "20260814600073ra00000046.jpg",
+  "20260814601059ra00000233.jpg",
+  "20260814600174ra00000384.jpg",
+  "20260814601946ra00000253.jpg",
+  "20260814597293ra00000678.jpg",
+  "20260814600420ra00000231.jpg",
+  "20260814601527ra00000156.jpg",
+  "20260814601822ra00000276.jpg",
+  "20260814599996ra00000124.jpg",
+  "20260814601837ra00000151.jpg",
+  "20260814601915ra00000012.jpg",
+  "20260814602381ra00000009.jpg",
+  "20260814602087ra00000084.jpg",
+  "20260814601808ra00000078.jpg",
+  "20260814600433ra00000006.jpg",
+  "20260814601822ra00000203.jpg",
+  "20260814601946ra00000979.jpg",
+  "20260814601495ra00000073.jpg",
+  "20260814601940ra00000009.jpg",
+  "20260814600672ra00000004.jpg",
+  "20260814602323ra00000101.jpg",
+  "20260814602154ra00000391.jpg",
+  "20260814599996ra00000325.jpg",
+  "20260814600174ra00000028.jpg"
+ ],
+ "research_images_sha256": "d09a13e20762cde684fcc318e2561235bc88e08d50950c32521abb573eed65d4",
+ "schema_version": 1
+}

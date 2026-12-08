@@ -1,0 +1,216 @@
+{
+ "budget": {
+  "limits": {
+   "candidates": 100,
+   "decisions": 48,
+   "evaluations": 80,
+   "forwards": 240,
+   "programs": 100
+  },
+  "remaining": {
+   "candidates": 100,
+   "decisions": 13,
+   "evaluations": 80,
+   "forwards": 234,
+   "programs": 96
+  },
+  "used": {
+   "candidates": 0,
+   "decisions": 35,
+   "evaluations": 0,
+   "forwards": 6,
+   "programs": 4
+  }
+ },
+ "closure": {
+  "budget": {
+   "limits": {
+    "candidates": 100,
+    "decisions": 48,
+    "evaluations": 80,
+    "forwards": 240,
+    "programs": 100
+   },
+   "remaining": {
+    "candidates": 100,
+    "decisions": 13,
+    "evaluations": 80,
+    "forwards": 234,
+    "programs": 96
+   },
+   "used": {
+    "candidates": 0,
+    "decisions": 35,
+    "evaluations": 0,
+    "forwards": 6,
+    "programs": 4
+   }
+  },
+  "cost_usd": 0,
+  "decisions": 0,
+  "elapsed_seconds": 65.46985340118408,
+  "tokens": 0,
+  "workers": [
+   {
+    "decisions": 0,
+    "errors": [
+     {
+      "error": "APIError",
+      "message": "公司 CLI 未返回要求的结构化结果。",
+      "request_id": "dm-v2-g3-D-d0009",
+      "time": 1796401693.7406955,
+      "track": "dm_d",
+      "worker": "D"
+     }
+    ],
+    "records": [],
+    "track": "dm_d",
+    "worker": "D"
+   },
+   {
+    "decisions": 0,
+    "errors": [
+     {
+      "error": "APIError",
+      "message": "公司 CLI 未返回要求的结构化结果。",
+      "request_id": "dm-v2-g3-U-d0011",
+      "time": 1796401735.6322799,
+      "track": "dm_u",
+      "worker": "U"
+     }
+    ],
+    "records": [],
+    "track": "dm_u",
+    "worker": "U"
+   },
+   {
+    "decisions": 0,
+    "errors": [
+     {
+      "error": "APIError",
+      "message": "公司 CLI 未返回要求的结构化结果。",
+      "request_id": "dm-v2-g3-E-d0005",
+      "time": 1796401693.1640446,
+      "track": "dm_e",
+      "worker": "E"
+     }
+    ],
+    "records": [],
+    "track": "dm_e",
+    "worker": "E"
+   },
+   {
+    "decisions": 0,
+    "errors": [
+     {
+      "error": "APIError",
+      "message": "公司 CLI 未返回要求的结构化结果。",
+      "request_id": "dm-v2-g3-V-d0006",
+      "time": 1796401706.6191769,
+      "track": "dm_v",
+      "worker": "V"
+     }
+    ],
+    "records": [],
+    "track": "dm_v",
+    "worker": "V"
+   }
+  ]
+ },
+ "decisions": 0,
+ "explore": {
+  "budget": {
+   "limits": {
+    "candidates": 100,
+    "decisions": 48,
+    "evaluations": 80,
+    "forwards": 240,
+    "programs": 100
+   },
+   "remaining": {
+    "candidates": 100,
+    "decisions": 17,
+    "evaluations": 80,
+    "forwards": 234,
+    "programs": 96
+   },
+   "used": {
+    "candidates": 0,
+    "decisions": 31,
+    "evaluations": 0,
+    "forwards": 6,
+    "programs": 4
+   }
+  },
+  "cost_usd": 0,
+  "decisions": 0,
+  "elapsed_seconds": 67.23551058769226,
+  "tokens": 0,
+  "workers": [
+   {
+    "decisions": 0,
+    "errors": [
+     {
+      "error": "APIError",
+      "message": "公司 CLI 未返回要求的结构化结果。",
+      "request_id": "dm-v2-g3-D-d0008",
+      "time": 1796401628.2426326,
+      "track": "dm_d",
+      "worker": "D"
+     }
+    ],
+    "records": [],
+    "track": "dm_d",
+    "worker": "D"
+   },
+   {
+    "decisions": 0,
+    "errors": [
+     {
+      "error": "APIError",
+      "message": "公司 CLI 未返回要求的结构化结果。",
+      "request_id": "dm-v2-g3-U-d0010",
+      "time": 1796401669.80111,
+      "track": "dm_u",
+      "worker": "U"
+     }
+    ],
+    "records": [],
+    "track": "dm_u",
+    "worker": "U"
+   },
+   {
+    "decisions": 0,
+    "errors": [
+     {
+      "error": "APIError",
+      "message": "公司 CLI 未返回要求的结构化结果。",
+      "request_id": "dm-v2-g3-E-d0004",
+      "time": 1796401627.9650872,
+      "track": "dm_e",
+      "worker": "E"
+     }
+    ],
+    "records": [],
+    "track": "dm_e",
+    "worker": "E"
+   },
+   {
+    "decisions": 0,
+    "errors": [
+     {
+      "error": "APIError",
+      "message": "公司 CLI 未返回要求的结构化结果。",
+      "request_id": "dm-v2-g3-V-d0005",
+      "time": 1796401631.7571604,
+      "track": "dm_v",
+      "worker": "V"
+     }
+    ],
+    "records": [],
+    "track": "dm_v",
+    "worker": "V"
+   }
+  ]
+ }
+}

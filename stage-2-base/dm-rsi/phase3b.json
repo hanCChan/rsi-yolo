@@ -1,0 +1,158 @@
+{
+ "budget": {
+  "limits": {
+   "candidates": 50,
+   "decisions": 30,
+   "evaluations": 50,
+   "forwards": 150,
+   "programs": 60
+  },
+  "remaining": {
+   "candidates": 48,
+   "decisions": 13,
+   "evaluations": 49,
+   "forwards": 141,
+   "programs": 53
+  },
+  "used": {
+   "candidates": 2,
+   "decisions": 17,
+   "evaluations": 1,
+   "forwards": 9,
+   "programs": 7
+  }
+ },
+ "cost_usd": 0.133445,
+ "decisions": 1,
+ "elapsed_seconds": 54.27391839027405,
+ "tokens": 21681,
+ "workers": [
+  {
+   "decisions": 1,
+   "errors": [],
+   "records": [
+    {
+     "content": "本轮只读证据支持以下修正：\n\n- 两次 submit_knowledge 均失败，不能声称审计结论已入库；W007 的程序日志不可读，修改依据和程序可复现性仍不足以判断。\n- W007−W003 的偏置差约为 [0.019336, 0.00179446, −0.0193357, −0.00179440]。这是近似成对反向的调整，而非继续统一缩放；四项总和约为 2.98×10⁻⁷。该数值关系不能证明解码后框中心、尺度或逐对象预测保持不变。\n- 新状态记录显示 W008、W009 的父版本为 W003。应核查其相对 W003 的真实增量，而不是将相对 W000 的累计收益算作新增收益。当前尚无足够证据判断这两个候选是否改善或存在分层退化。\n\n以下提议重试提交一条精简审计记录，并读取已有评估、预测状态及参数差异；不修改权重，不触发新评估，也不补写事前预测。",
+     "context": {
+      "full_bytes": 25462,
+      "full_messages": 21,
+      "mode": "compact",
+      "sent_bytes": 25359,
+      "sent_messages": 16
+     },
+     "cost_usd": 0.133445,
+     "decision": 4,
+     "elapsed_seconds": 54.25382137298584,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"scope\":\"仅W003/W007的已读取偏置数值；不推断解码语义或跨模型规律\",\"version\":\"v2\"},\"confidence\":0.99,\"evidence\":[\"call_dm-g2-V-r1-d0001_0:compare_versions(W003,W007)\",\"call_dm-g2-V-r1-d0002_4:read_tensor(W003)\",\"call_dm-g2-V-r1-d0002_5:read_tensor(W007)\",\"call_dm-g2-V-r1-d0002_2:read_program_log\"],\"kind\":\"experimental\",\"statement\":\"偏置审计 v2：W007与W003在param:model.23.one2one_cv2.0.2.bias的四个元素上不同，差值约为[0.0193359852,0.0017944574,-0.0193357468,-0.0017943978]，总和约2.98e-7。因此两版本参数不等价，W007相对W003并非继续统一缩放。近似成对反向调整不足以证明解码后框中心或尺度不变，也不足以证明逐对象预测等价；机制和分层副作用不足以判断。原程序日志返回missing_log，当前不能核验修改依据与可复现路径。\"}",
+       "name": "submit_knowledge",
+       "observation": "{\"error\": {\"code\": \"tool_failed\", \"message\": \"宿主工具执行失败；未将异常细节送入模型。\"}, \"ok\": false}",
+       "ok": false
+      },
+      {
+       "arguments": "{\"limit\":100,\"version\":\"W003\"}",
+       "name": "list_evaluations",
+       "observation": "{\"observation\": {\"evaluations\": [{\"delta\": {\"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8087912087912088, \"fn\": 61, \"fp\": 113, \"images\": 128, \"map50\": 0.7959683501492673, \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578, \"tp\": 368, \"version\": \"W003\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":100,\"version\":\"W007\"}",
+       "name": "list_evaluations",
+       "observation": "{\"observation\": {\"evaluations\": [{\"delta\": {\"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8087912087912088, \"fn\": 61, \"fp\": 113, \"images\": 128, \"map50\": 0.7959683501492673, \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578, \"tp\": 368, \"version\": \"W007\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":100,\"version\":\"W008\"}",
+       "name": "list_evaluations",
+       "observation": "{\"observation\": {\"evaluations\": []}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":100,\"version\":\"W009\"}",
+       "name": "list_evaluations",
+       "observation": "{\"observation\": {\"evaluations\": []}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"version\":\"W008\"}",
+       "name": "prediction_status",
+       "observation": "{\"observation\": {\"actual\": null, \"actual_at\": null, \"actual_sha256\": null, \"author\": \"astra\", \"comparison\": null, \"created\": 1796301908.5752635, \"eval_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"frozen\": true, \"parent\": \"W003\", \"prediction\": {\"baseline\": \"W000\", \"cannot_predict\": \"不能可靠预测具体指标增量、变化对象，或证明尺寸不足是原错误原因；内部变化目前是解析预测，尚未通过配对前向验证。\", \"confidence\": 0.35, \"construction_parent\": \"W003\", \"evidence\": [\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\", \"p-75551607833db4a7: size_only_v1.npz\", \"独立 read_tensor W000/W003: param:model.23.one2one_cv2.0.2.bias\", \"submit_replacements: W008，仅一个回归偏置张量变化\"], \"expected_internal_change\": \"相对 W000，未裁剪 stride-8 解码框宽度增加约 3.923435 输入像素、高度增加约 1.468945 输入像素，中心不变。相对构造父版本 W003，撤销约 0.154688/0.014356 输入像素的右移/下移，保留尺寸变化。类别分支和其他尺度回归没有直接参数变化。\", \"expected_precision_direction\": \"相对 W000，预测略升；低置信度。\", \"expected_recall_direction\": \"相对 W000，预测略升；低置信度。\", \"mechanism_hypothesis\": \"若 W003 的潜在收益主要来自修正框尺寸不足，W008 的 P/R 应接近 W003，而不是接近仅中心变化的 W009。尚未观察这三个版本的固定集结果。\", \"prediction_version\": \"ltrb_size_only_prediction_v1.0.0\", \"side_effects_and_failure_modes\": [\"扩框可能降低原本准确或过大框的 IoU，使 P/R 下降。\", \"撤销中心位移可能丢失个别位于匹配边界的收益。\", \"裁剪、坐标缩放、数值舍入和后处理可能使最终框变化偏离未裁剪解析值。\", \"类别混淆不会由该编辑直接修复。\"]}, \"prediction_sha256\": \"e1f7e752313c8afb2333226d3644a862da020e33f8d3d8d43d0a9195673dcc8e\", \"state_sha256\": \"9220a67ae422ae913e63b8671381a91124c1b76c3dbe37ae545d43af87e2c159\", \"version\": \"W008\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"version\":\"W009\"}",
+       "name": "prediction_status",
+       "observation": "{\"observation\": {\"actual\": null, \"actual_at\": null, \"actual_sha256\": null, \"author\": \"astra\", \"comparison\": null, \"created\": 1796301911.7538576, \"eval_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"frozen\": true, \"parent\": \"W003\", \"prediction\": {\"baseline\": \"W000\", \"cannot_predict\": \"不能定位可能越过匹配阈值的对象；没有可信 FP 到内部位置的映射，也没有配对前向验证。\", \"confidence\": 0.4, \"construction_parent\": \"W003\", \"evidence\": [\"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\", \"p-75551607833db4a7: center_only_v1.npz\", \"独立 read_tensor W000/W003: param:model.23.one2one_cv2.0.2.bias\", \"submit_replacements: W009，仅一个回归偏置张量变化\"], \"expected_internal_change\": \"相对 W000，未裁剪 stride-8 解码框中心右移约 0.154688 输入像素、下移约 0.014356 输入像素，宽高不变。相对构造父版本 W003，撤销约 3.923435/1.468945 输入像素的宽高增量，保留中心位移。类别分支和其他尺度回归没有直接参数变化。\", \"expected_precision_direction\": \"相对 W000，预测不变。\", \"expected_recall_direction\": \"相对 W000，预测不变。\", \"mechanism_hypothesis\": \"微小固定中心位移预计不足以改变大部分 IoU 匹配；预测固定集 TP、FP、FN 与 W000 相同。若计数改变，该严格零变化预测即被否定；不能因此单独推断中心变化具有普遍收益。\", \"prediction_version\": \"ltrb_center_only_prediction_v1.0.0\", \"side_effects_and_failure_modes\": [\"接近 IoU 阈值的对象，即使极小位移也可能改变匹配。\", \"小目标、边缘裁剪和数值舍入可能放大影响。\", \"相对 W003 撤销扩框可能丢失其潜在收益。\", \"若固定集计数相同，也不保证对象级匹配完全相同。\"]}, \"prediction_sha256\": \"0bbeb4ea6479b278f43e3a6c417e7a1da241471653c29cd7913f1320c97e2e4d\", \"state_sha256\": \"7c9dda7ddeb5efd892e1ace560b2c4da2fe4eaa6443690f03831c356f9bae270\", \"version\": \"W009\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"left\":\"W003\",\"limit\":50,\"right\":\"W008\"}",
+       "name": "compare_versions",
+       "observation": "{\"observation\": {\"changed_tensors\": 1, \"left\": \"W003\", \"right\": \"W008\", \"state_hashes\": {\"left\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\", \"right\": \"9220a67ae422ae913e63b8671381a91124c1b76c3dbe37ae545d43af87e2c159\"}, \"top_changes\": [{\"changed_elements\": 4, \"max_abs_delta\": 0.01933598518371582, \"name\": \"param:model.23.one2one_cv2.0.2.bias\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"left\":\"W003\",\"limit\":50,\"right\":\"W009\"}",
+       "name": "compare_versions",
+       "observation": "{\"observation\": {\"changed_tensors\": 1, \"left\": \"W003\", \"right\": \"W009\", \"state_hashes\": {\"left\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\", \"right\": \"7c9dda7ddeb5efd892e1ace560b2c4da2fe4eaa6443690f03831c356f9bae270\"}, \"top_changes\": [{\"changed_elements\": 4, \"max_abs_delta\": 0.2452148199081421, \"name\": \"param:model.23.one2one_cv2.0.2.bias\"}]}, \"ok\": true}",
+       "ok": true
+      }
+     ],
+     "parent": "W000",
+     "rejected": null,
+     "request_id": "dm-g2-V-r1-d0003",
+     "time": 1796302016.9491026,
+     "tool_calls": [
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"scope\":\"仅W003/W007的已读取偏置数值；不推断解码语义或跨模型规律\",\"version\":\"v2\"},\"confidence\":0.99,\"evidence\":[\"call_dm-g2-V-r1-d0001_0:compare_versions(W003,W007)\",\"call_dm-g2-V-r1-d0002_4:read_tensor(W003)\",\"call_dm-g2-V-r1-d0002_5:read_tensor(W007)\",\"call_dm-g2-V-r1-d0002_2:read_program_log\"],\"kind\":\"experimental\",\"statement\":\"偏置审计 v2：W007与W003在param:model.23.one2one_cv2.0.2.bias的四个元素上不同，差值约为[0.0193359852,0.0017944574,-0.0193357468,-0.0017943978]，总和约2.98e-7。因此两版本参数不等价，W007相对W003并非继续统一缩放。近似成对反向调整不足以证明解码后框中心或尺度不变，也不足以证明逐对象预测等价；机制和分层副作用不足以判断。原程序日志返回missing_log，当前不能核验修改依据与可复现路径。\"}",
+       "name": "submit_knowledge"
+      },
+      {
+       "arguments": "{\"limit\":100,\"version\":\"W003\"}",
+       "name": "list_evaluations"
+      },
+      {
+       "arguments": "{\"limit\":100,\"version\":\"W007\"}",
+       "name": "list_evaluations"
+      },
+      {
+       "arguments": "{\"limit\":100,\"version\":\"W008\"}",
+       "name": "list_evaluations"
+      },
+      {
+       "arguments": "{\"limit\":100,\"version\":\"W009\"}",
+       "name": "list_evaluations"
+      },
+      {
+       "arguments": "{\"version\":\"W008\"}",
+       "name": "prediction_status"
+      },
+      {
+       "arguments": "{\"version\":\"W009\"}",
+       "name": "prediction_status"
+      },
+      {
+       "arguments": "{\"left\":\"W003\",\"limit\":50,\"right\":\"W008\"}",
+       "name": "compare_versions"
+      },
+      {
+       "arguments": "{\"left\":\"W003\",\"limit\":50,\"right\":\"W009\"}",
+       "name": "compare_versions"
+      }
+     ],
+     "track": "dm_v",
+     "usage": {
+      "completion_tokens": 1252,
+      "prompt_tokens": 20429,
+      "total_tokens": 21681
+     },
+     "worker": "V"
+    }
+   ],
+   "track": "dm_v",
+   "worker": "V"
+  }
+ ]
+}

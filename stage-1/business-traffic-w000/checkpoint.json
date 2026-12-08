@@ -1,0 +1,29 @@
+{
+  "forward_executed": false,
+  "names": {
+    "0": "other",
+    "1": "windshield_occlusion",
+    "10": "straight",
+    "11": "straight_or_right_turn",
+    "12": "straight_or_left_turn",
+    "13": "straight_or_left_or_right_turn",
+    "14": "straight_or_left_turn_or_u_turn",
+    "15": "straight_or_u_turn",
+    "16": "vehicle_occlusion",
+    "17": "biaopai",
+    "18": "solo_biaopai",
+    "19": "u_turn",
+    "2": "forward_right_arrow",
+    "3": "right_turn",
+    "4": "forward_left_arrow",
+    "5": "left_u_turn",
+    "6": "left_turn",
+    "7": "left_or_right_turn",
+    "8": "left_turn_or_u_turn",
+    "9": "u_turn_or_right_turn"
+  },
+  "state_hash_source": "CPU unfused FP32 named parameters/buffers; kernel.state.state_hash",
+  "state_sha256": "5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68",
+  "weights": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/checkpoint/last.pt",
+  "weights_sha256": "7ceea62dfe159baab6236e41e004295380408afc5397542c7b93d98553682ce2"
+}

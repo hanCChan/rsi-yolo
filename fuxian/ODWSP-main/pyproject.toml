@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odwsp"
+version = "0.1.2"
+description = "Reparameterizing Your Object Detectors, Instance Segmenters & Pose Estimators for Weight Space Programming (IR-ODWSP, IR-ISWSP & IR-PEWSP)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Chien-Yao Wang"}
+]
+dependencies = [
+    "torch>=2.4.0",
+    "torchvision>=0.19.0",
+    "numpy>=1.26.0",
+    "Pillow>=10.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["odwsp*", "iswsp*", "pewsp*"]
+
+[tool.setuptools.package-data]
+odwsp = ["*.json"]
+iswsp = ["*.json"]
+pewsp = ["*.json"]

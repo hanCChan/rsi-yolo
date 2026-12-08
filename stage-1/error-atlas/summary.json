@@ -1,0 +1,176 @@
+{
+ "schema_version": 1,
+ "version": "W000",
+ "population": "development8381",
+ "images": 8381,
+ "metric_scope": "business/user_thresholds@IoU.3",
+ "matching": "confidence_first_greedy",
+ "matching_iou": 0.3,
+ "source": {
+  "cases_sha256": "02884ff468d94a5f80f1734e72d25d03ec80bde6381626e55358d0abfda3533f",
+  "report_sha256": "399a76d2a88224a3750bf9fd88713617f5083a989b1a917910a2b240bf9d3589",
+  "profile_sha256": "f510d7ebcef1f8a30bced8de706ff9ab11005397b106126028dccecb722c4b80"
+ },
+ "tp": 21297,
+ "fp": 1496,
+ "fn": 6090,
+ "precision": 0.934365814065722,
+ "recall": 0.7776317230802936,
+ "f1": 0.8488242327620568,
+ "atlas_types": {
+  "E01": "正确类别置信度不足",
+  "E02": "类别混淆",
+  "E03": "定位不准确",
+  "E04": "候选竞争或过滤",
+  "E05": "重复检测",
+  "E06": "背景误检",
+  "E07": "严重特征缺失",
+  "E08": "现有缓存无法确定"
+ },
+ "fn_by_type": {
+  "E01": 5900,
+  "E02": 90,
+  "E03": 24,
+  "E04": 31,
+  "E08": 45
+ },
+ "fp_by_type": {
+  "E02": 655,
+  "E03": 110,
+  "E05": 175,
+  "E06": 556
+ },
+ "stage1_types": {
+  "tp": 21297,
+  "low_confidence_fn": 5900,
+  "no_returned_candidate_fn": 45,
+  "localization_fn": 24,
+  "overlap_fp": 11,
+  "duplicate_fp": 164,
+  "class_confusion_fp": 655,
+  "background_fp": 556,
+  "wrong_class_returned_candidate_fn": 38,
+  "class_confusion_fn": 52,
+  "occupied_candidate_fn": 31,
+  "localization_fp": 110
+ },
+ "e01_gap": {
+  "count": 5900,
+  "min": 2.9242038726784436e-05,
+  "p10": 0.0346566617488861,
+  "p50": 0.22812972545623778,
+  "p90": 0.49882182804867625,
+  "max": 0.7989570408361033
+ },
+ "e01_gap_buckets": {
+  "0.05-0.1": 647,
+  ">=0.5": 581,
+  "0.2-0.3": 1218,
+  "<0.05": 840,
+  "0.1-0.2": 1134,
+  "0.3-0.5": 1480
+ },
+ "top_error_groups": [
+  {
+   "group_id": "fn:E01:c10",
+   "atlas_type_zh": "正确类别置信度不足",
+   "class_name": "直行",
+   "count": 1527
+  },
+  {
+   "group_id": "fn:E01:c0",
+   "atlas_type_zh": "正确类别置信度不足",
+   "class_name": "其他",
+   "count": 1138
+  },
+  {
+   "group_id": "fn:E01:c16",
+   "atlas_type_zh": "正确类别置信度不足",
+   "class_name": "车辆遮挡",
+   "count": 1105
+  },
+  {
+   "group_id": "fn:E01:c1",
+   "atlas_type_zh": "正确类别置信度不足",
+   "class_name": "前挡玻璃遮挡",
+   "count": 741
+  },
+  {
+   "group_id": "fn:E01:c11",
+   "atlas_type_zh": "正确类别置信度不足",
+   "class_name": "直行或右转",
+   "count": 408
+  },
+  {
+   "group_id": "fp:E02:c10",
+   "atlas_type_zh": "类别混淆",
+   "class_name": "直行",
+   "count": 285
+  },
+  {
+   "group_id": "fn:E01:c6",
+   "atlas_type_zh": "正确类别置信度不足",
+   "class_name": "左转",
+   "count": 275
+  },
+  {
+   "group_id": "fn:E01:c3",
+   "atlas_type_zh": "正确类别置信度不足",
+   "class_name": "右转",
+   "count": 224
+  },
+  {
+   "group_id": "fp:E06:c16",
+   "atlas_type_zh": "背景误检",
+   "class_name": "车辆遮挡",
+   "count": 158
+  },
+  {
+   "group_id": "fp:E05:c16",
+   "atlas_type_zh": "重复检测",
+   "class_name": "车辆遮挡",
+   "count": 121
+  },
+  {
+   "group_id": "fn:E01:c12",
+   "atlas_type_zh": "正确类别置信度不足",
+   "class_name": "直行或左转",
+   "count": 113
+  },
+  {
+   "group_id": "fp:E06:c17",
+   "atlas_type_zh": "背景误检",
+   "class_name": "车信标牌",
+   "count": 111
+  },
+  {
+   "group_id": "fp:E02:c16",
+   "atlas_type_zh": "类别混淆",
+   "class_name": "车辆遮挡",
+   "count": 96
+  },
+  {
+   "group_id": "fp:E06:c10",
+   "atlas_type_zh": "背景误检",
+   "class_name": "直行",
+   "count": 89
+  },
+  {
+   "group_id": "fn:E01:c8",
+   "atlas_type_zh": "正确类别置信度不足",
+   "class_name": "左转或掉头",
+   "count": 79
+  }
+ ],
+ "targets": {
+  "recall_plus_1pp_net_tp": 274,
+  "precision_floor": 0.934365814065722
+ },
+ "notes": [
+  "每个业务FN/FP只有一个主类型；附加信息放在tags，不重复计数。",
+  "E01仅表示返回缓存中有未占用的正确类低分框；不代表只需提高分类分数即可修复。",
+  "E08为返回缓存(post-TopK, conf>=0.001, max_det=300)不能判断的漏检，需要针对性内部forward；未据此推断E07。",
+  "尺寸按原图像素sqrt(area)分桶；缓存没有尺度/anchor身份。",
+  "confusion.json来自Stage-1评价器的独立class-agnostic矩阵，与class-aware指标口径不同。"
+ ]
+}

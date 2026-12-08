@@ -1,0 +1,172 @@
+{
+ "best_new": null,
+ "best_new_for_diagnostics": null,
+ "candidates": [
+  {
+   "duplicate_distance": null,
+   "duplicate_of": null,
+   "eligible": false,
+   "eligible_via": null,
+   "global_improved": false,
+   "global_improved_dev": false,
+   "global_not_regressing": true,
+   "independent_before_actual": [],
+   "independent_verified": false,
+   "metadata": {
+    "adapter": "yolo26",
+    "continuation": true,
+    "dm_generation": 6,
+    "expert": "E",
+    "job_id": "p-b2bcef005e2844b5",
+    "layout_conversions": {
+     "param:model.23.one2one_cv3.1.2.weight": {
+      "from": [
+       20,
+       256
+      ],
+      "mode": "restore_1x1",
+      "to": [
+       20,
+       256,
+       1,
+       1
+      ]
+     }
+    },
+    "operation": "research_program",
+    "program_sha256": "2856dbf6aca8ce85b7fb454e380166c5247bea7ac07fa7a26c28263a2f337fb0",
+    "replacement_keys": [
+     "param:model.23.one2one_cv3.1.2.weight"
+    ],
+    "target": "W010",
+    "track": "T1"
+   },
+   "metrics": {
+    "f1": 0.8087912087912088,
+    "map50": 0.7960369452807395,
+    "map50_95_128": 0.5121142776897517,
+    "map50_95_128_source": "fixed_128",
+    "precision": 0.7650727650727651,
+    "recall": 0.8578088578088578
+   },
+   "noop": false,
+   "parent": "W003",
+   "parent_improved": false,
+   "parent_improved_dev": false,
+   "parent_metrics": {
+    "f1": 0.8087912087912088,
+    "map50": 0.7959683501492673,
+    "map50_95": 0.5413281208977685,
+    "map50_95_128": 0.5120699658072562,
+    "map50_95_128_source": "fixed_128",
+    "map50_95_source": "full_13356",
+    "precision": 0.7650727650727651,
+    "recall": 0.8578088578088578
+   },
+   "parent_not_regressing": true,
+   "rejection_reasons": [
+    "does_not_dominate_parent",
+    "does_not_dominate_global_best",
+    "no_independent_prediction_before_actual"
+   ],
+   "score": 0.0,
+   "status": "evaluated",
+   "version": "W012",
+   "vs_global": {
+    "f1": 0.0,
+    "map50": 6.859513147228213e-05,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "vs_global_dev": {},
+   "vs_parent": {
+    "f1": 0.0,
+    "map50": 6.859513147228213e-05,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "vs_parent_dev": {},
+   "vs_w000": {
+    "f1": 0.01758241758241763,
+    "map50": 0.025961269237389728,
+    "precision": 0.016632016632016633,
+    "recall": 0.018648018648018683
+   },
+   "w000_metrics": {
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "map50_95": 0.5955291377316837,
+    "map50_95_source": "full_13356",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392
+   }
+  }
+ ],
+ "fingerprint": "{\"best_new\":null,\"global_best\":\"W003\",\"promoted\":null}",
+ "generation": 6,
+ "global_best": "W003",
+ "global_best_metrics": {
+  "f1": 0.8087912087912088,
+  "map50": 0.7959683501492673,
+  "map50_95": 0.5413281208977685,
+  "map50_95_128": 0.5120699658072562,
+  "map50_95_128_source": "fixed_128",
+  "map50_95_source": "full_13356",
+  "precision": 0.7650727650727651,
+  "recall": 0.8578088578088578
+ },
+ "input_fingerprint": "0a1bd4bd100bcfd4fc08efaa539bd7ac73a435e93f0ae64ff2f21e93f692c633",
+ "plan": {
+  "assignments": {
+   "D": "T0",
+   "E": "T1",
+   "U": "T0",
+   "V": "T1"
+  },
+  "created": 1796444045.9622505,
+  "generation": 6,
+  "mode": "pairs",
+  "rationale": "Focused single-E candidate probe. Reuses the G5 T1 W010 track for a 12-decision intervention test; it is not a new full generation and does not re-plan D/U/V.",
+  "schema_version": 1,
+  "tracks": [
+   {
+    "control": false,
+    "data_view": null,
+    "focus": "检验同一 GT 的高质量低分候选与低质量高分候选，是否具有可由内部计算干预改变的跨尺度分类—定位响应关系。以知识41和program10/11中GT2的level0高IoU低类别16响应、level1候选几何不足为起点，复用program4覆盖完整的FN、单检、重复及不同GT邻近队列，但不把该单图当作总体规律。先核验状态、预处理、坐标、固定level/anchor/class身份及正式筛选规则；随后沿实际计算图比较共享neck/backbone表示、分类和回归分支输入输出，定位高IoU候选响应在哪里发生变化。根据实测关系选择局部特征反事实或解析参数编辑，区分边界误差、分类响应不足与最终选择效应；检验能否改善高IoU几何或高质量候选的保留，同时避免破坏邻近真实对象及W003已有P/R收益。不预设责任层，不重复回归bias倍率扫描。",
+    "id": "T0",
+    "mode": "A",
+    "rationale": "W003是当前已评测champion，P/R为0.7650727651/0.8578088578；其高IoU端问题尚未解决。登记mAP50–95为0.5413281209，W000为0.5955291377，表面差约−0.0542；先核验W000指标集合和协议来源，再解释同协议差距，不能用W003全量值减固定128图候选值。知识41提供高几何质量与低分类响应并存的局部观察，不证明上游或末层根因；知识40表明中心/尺寸偏差可由同一边界误差耦合产生。D与U共同完成机制发现、反事实预测与真实干预核验，允许跨层修改但须遵守授权和无梯度训练边界。W000仅作必要的历史只读对照，不是本track起点；若后续新增以W000为target的研究分支，须单独登记control。所有失败身份继续隔离，尤其类别8历史pred_index4不得绑定anchor9188。",
+    "target": "W003"
+   },
+   {
+    "control": false,
+    "data_view": null,
+    "focus": "检验W010分类末层编辑从参数到logit、候选选择再到对象匹配的作用链，解释为什么解析目标响应不等于固定工作点收益。首先对W010与真实父模型W003核验修复后归档、实际tensor形状、被编辑元素及其他行/偏置不变性；在相同配置和固定候选身份下做配对前向，比较实际Δlogit与存储特征内积预测，随后检查目标FP、保护TP、邻域及最终选出行和匹配。复用program5–8及知识39/42，但不重复已完成的存储数组算术。继承V的开放claim，申请未参与方向、保护约束和响应代价构造的新授权研究样本，先冻结不相交manifest与同level类别11 TP/FP、类别16 TP及邻近对象对照规则，再观察响应；独立样本不能按响应大小筛选。检验当前方向是否具备独立选择性，以及任务无变化发生在内部响应、置信度筛选、截断还是匹配阶段；选择性不足时允许否定该方向并转向其他类别或内部表示，不默认继续幅值扫描。",
+    "id": "T1",
+    "mode": "A",
+    "rationale": "W010是已登记并评测的W003子版本，固定128图P/R与父模型相同，原precision up预测未实现；这是有研究价值的零增量起点，而非新champion。知识42明确区分技术修复、真实计算核验和任务效果；知识39显示原24图全部参与构造，保护位置近零变化不能证明独立TP/FP选择性。E负责作用链诊断与必要的解析构造，V负责独立对照、反例检验和评价覆盖，两人均有完整研究权限并可互换职责。W010相对W000的旧收益不得计为该编辑收益；约0.0000412的固定128图mAP50–95差异不宣称稳健改善。本track同时核查E3开发面板是否真实存在及授权接口；不存在时只提交建设/授权请求，不把evaluate_on_dev当特征采集接口。W011目前提供的population记录缺少P/R，置信度0.20–0.254尾部盲区及TP/FP响应重叠的更强结论须补读原始Episode、manifest、计数与作用链证据；核验前保留为待检验问题。",
+    "target": "W010"
+   }
+  ],
+  "workers": 4
+ },
+ "promoted": null,
+ "rejected": [
+  {
+   "reasons": [
+    "does_not_dominate_parent",
+    "does_not_dominate_global_best",
+    "no_independent_prediction_before_actual"
+   ],
+   "version": "W012"
+  }
+ ],
+ "revision": 1,
+ "rule": "promotion requires Pareto improvement over the real parent and global best via either: (a) the fixed 128-image P/R protocol, or (b) dev_8381 P/R while 128-image metrics do not regress.  No duplicate.  Independent prediction frozen before evaluation.  Formal activation confirmed by promotion_gate on dev_8381.",
+ "schema_version": 1,
+ "status": "no_improvement",
+ "supersedes": null,
+ "unevaluated": [],
+ "written_at": 1796450460.549057,
+ "written_reason": "continuation"
+}

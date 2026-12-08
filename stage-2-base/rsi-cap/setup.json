@@ -1,0 +1,25 @@
+{
+ "baseline": {
+  "f1": 0.8087912087912088,
+  "images": 128,
+  "map50": 0.7958948603386545,
+  "map50_95": 0.512062445226084,
+  "precision": 0.7650727650727651,
+  "recall": 0.8578088578088578,
+  "version": "W000"
+ },
+ "created_at": 1796439375.0996196,
+ "eval_manifest": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/pilot-01/eval_128.json",
+ "eval_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2",
+ "ground_truth": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/rsi-cap/ground_truth.json",
+ "live_run_authorized": false,
+ "playbook": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/rsi-cap/playbook.json",
+ "playbook_entries": 6,
+ "playbook_hash": "3b81f3420a7c883a43dbb82d956a3fbca1050f98d75327f25ab77195d76ac0e3",
+ "schema_version": 1,
+ "source_registry": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/pilot-01/registry",
+ "source_version": "W003",
+ "task_count": 6,
+ "task_suite_hash": "4b1de5f34d54620a8086c560021e4068b7b6b61ce687f3e48cd7426136a693ed",
+ "tasks": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/rsi-cap/tasks.json"
+}

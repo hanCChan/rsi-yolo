@@ -1,0 +1,67 @@
+{"decision": 1, "content": "建议采用 pairs：两路均从已评测 champion W003 出发，分别研究同 anchor 类别竞争与不同 anchor 的重复响应／漏检机制，共享身份校验程序并交叉冻结独立预测。以下仅为宿主行动提案，尚未执行或获准。", "tools": ["propose_dm_plan"], "context": {"mode": "compact", "full_messages": 2, "sent_messages": 3, "full_bytes": 58415, "sent_bytes": 58708}}
+{"decision": 2, "content": "宿主已接受并保存 generation 2 计划，采用 **pairs** 协作，两路均从已评测 champion **W003** 出发。\n\n| 研究线 | 成员 | 核心问题 |\n|---|---|---|\n| T0 | E、U | 同 anchor 跨类别竞争：区分类别特征、最终投影与候选选择路径的影响，继承 E 的开放 claim。 |\n| T1 | D、V | 不同 anchor 的重复响应与漏检：检验分类分数、定位质量及空间／跨尺度特征之间的关系。 |\n\n两路共享经过适用范围核验的数据关联程序，并交叉提供独立事前预测。每个候选评价前冻结预测，评价后读取 `prediction_status`；新增收益相对真实父模型 W003、按同一冻结协议核算，不重复旧 bias 消融，也不把局部观察当作机制证明。\n\n计划保存于 `dm-rsi/plans/generation-2.json`。**本次完成的是规划提交，尚未执行新实验或产生新候选。**", "tools": [], "context": {"mode": "compact", "full_messages": 4, "sent_messages": 5, "full_bytes": 68780, "sent_bytes": 69469}}
+{
+  "generation": 2,
+  "records": [
+    {
+      "decision": 1,
+      "content": "建议采用 pairs：两路均从已评测 champion W003 出发，分别研究同 anchor 类别竞争与不同 anchor 的重复响应／漏检机制，共享身份校验程序并交叉冻结独立预测。以下仅为宿主行动提案，尚未执行或获准。",
+      "tools": [
+        "propose_dm_plan"
+      ],
+      "context": {
+        "mode": "compact",
+        "full_messages": 2,
+        "sent_messages": 3,
+        "full_bytes": 58415,
+        "sent_bytes": 58708
+      }
+    },
+    {
+      "decision": 2,
+      "content": "宿主已接受并保存 generation 2 计划，采用 **pairs** 协作，两路均从已评测 champion **W003** 出发。\n\n| 研究线 | 成员 | 核心问题 |\n|---|---|---|\n| T0 | E、U | 同 anchor 跨类别竞争：区分类别特征、最终投影与候选选择路径的影响，继承 E 的开放 claim。 |\n| T1 | D、V | 不同 anchor 的重复响应与漏检：检验分类分数、定位质量及空间／跨尺度特征之间的关系。 |\n\n两路共享经过适用范围核验的数据关联程序，并交叉提供独立事前预测。每个候选评价前冻结预测，评价后读取 `prediction_status`；新增收益相对真实父模型 W003、按同一冻结协议核算，不重复旧 bias 消融，也不把局部观察当作机制证明。\n\n计划保存于 `dm-rsi/plans/generation-2.json`。**本次完成的是规划提交，尚未执行新实验或产生新候选。**",
+      "tools": [],
+      "context": {
+        "mode": "compact",
+        "full_messages": 4,
+        "sent_messages": 5,
+        "full_bytes": 68780,
+        "sent_bytes": 69469
+      }
+    }
+  ],
+  "plan": {
+    "assignments": {
+      "D": "T1",
+      "E": "T0",
+      "U": "T0",
+      "V": "T1"
+    },
+    "created": 1796365841.6103303,
+    "generation": 2,
+    "mode": "pairs",
+    "rationale": "generation 1没有新候选晋升，W008相对W003的P/R不变、W009下降；本代保留W003为两路真实父模型，转向尚未验证的类别竞争和空间候选机制，不再重复旧输出bias实验。两路并行但共享版本化身份关联程序：program 2可作为W003已存储预测的入口，其本地passed不等于宿主verified、原始GT或raw anchor已验证；来源改变必须重新核验。当前无真实data view，均使用null，只读取授权研究证据；不依赖未实现的C workspace。前期尽快形成一项可反驳的机制预测和最小干预，身份无法对应时记录阻塞并换用可验证案例，不无限重复审计。重要干预在结果揭示前冻结内部变化、P/R方向、对象级副作用、置信度和未知项；每个候选的freeze_prediction明确构造父模型W003、同协议指标参照与manifest，并在evaluate_candidate或compare_candidate_errors之前由另一研究线成员独立冻结预测。结果后读取prediction_status，分别核验计算变化、对象身份和指标，不以方向命中证明机制。正式晋升仍须满足对真实父模型及当前global best的固定128图P/R Pareto规则、去重和独立事前预测；不同集合mAP不得混减。所有程序与候选保存版本、来源哈希、入口、job/program标识及真实证据；只进行授权解析修改和干预，不做常规梯度训练，结构修改须另获授权。按可验证机制、反例覆盖及同任务诊断正确率／成本衡量研究进展，允许无新champion，失败与null结果仍保存为有适用条件的知识。",
+    "schema_version": 1,
+    "tracks": [
+      {
+        "control": false,
+        "data_view": null,
+        "focus": "研究同 anchor 跨类别输出的分数竞争：正确类别落后于错误类别，究竟对应分类输入特征不可分、最终分类投影方向不合适，还是实际候选选择路径的多类别输出效应？继承 E 的开放 claim，先核实真实检测头实现、运行时分支和下游筛选，将存储 pred_index 与同次前向的 level/anchor/class、框及分数逐项关联，禁止以自动 best_prediction 替代原预测。以已记录 anchor 9142 的类别11 FP与类别16 TP为反例起点，补充正确类别领先的对照及其他批准图像，检查类别 logit 差与分类输入特征、上游共享特征和回归质量的关系。若实际末层为线性投影，推导并验证特征差到 logit 差的计算关系；否则按真实计算重新推导。在授权范围内用局部特征干预、通道或投影编辑检验假设，并检查未编辑类别与邻近候选的副作用。不将每 anchor argmax 或分数整体缩放作为默认修复。",
+        "id": "T0",
+        "mode": "A",
+        "rationale": "W003保留当前真实P/R优势；knowledge 5、6、17提供同anchor竞争及错误类别分数更高的局部证据，knowledge 11仅提供参考源码关系，尚缺真实运行分支和分类表征因果验证。由 E、U 共同承接既有 claim，避免重新立项重复审计；身份核验服务于可检验的内部机制与编辑，而不是把局部观察当作总体规律。",
+        "target": "W003"
+      },
+      {
+        "control": false,
+        "data_view": null,
+        "focus": "研究不同 anchor 同类别重复与漏检之间的内部计算关系：邻近候选的分类响应是否与定位质量失配，或上游空间／跨尺度特征是否无法区分同一对象与相邻独立对象？从已记录类别8的 anchor 9246与9188及批准研究图像中的FN、正确单检和真实相邻对象对照开始，先补齐GT身份和正式匹配，核验实际候选选择规则，再读取固定 level/anchor/class 的分类输出、回归输出及其共享与分支输入特征。区分同对象多候选、不同对象相近框、类别错误和IoU阈值跨越；检验局部特征相似度、空间响应形状与类别分数／定位质量排序的关系。如观察到候选容量竞争，另行检验其是否实际排挤正确候选，不预设该机制存在。根据真实证据选择上游、多层或分支联合的解析编辑／计算干预，设置未编辑候选及相邻真实对象的阴性对照，预测重复FP、恢复FN与broken TP的对象级变化；不退化为几何过滤、阈值扫描或旧尺寸／中心bias消融。",
+        "id": "T1",
+        "mode": "A",
+        "rationale": "knowledge 5、6、18已反驳所有重复均为同anchor跨类别输出的解释，因此需要独立研究空间候选竞争。W003作为实际父模型可直接衡量新增收益。D、V共同承担数据关联、机制发现和干预验证，选样同时包含重复、漏检和正确对照，防止将定向选择的少量重复案例外推为总体根因。",
+        "target": "W003"
+      }
+    ],
+    "workers": 4
+  }
+}

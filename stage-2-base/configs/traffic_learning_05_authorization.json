@@ -1,0 +1,30 @@
+{
+  "session_id": "traffic-learning-05",
+  "authorized_date": "2026-12-06",
+  "reason": "用户要求重新预算，在满足Astra足够学习的范围先开展实验，专注实验并及时汇报结果。",
+  "ledger": ".runtime/api-rsi-v1/ducc_cli/requests.sqlite3",
+  "start_attempts": 473,
+  "start_reserved_usd": 563,
+  "max_new_attempts": 120,
+  "attempt_ceiling": 593,
+  "max_call_usd": 2,
+  "additional_worst_case_reserved_usd": 240,
+  "global_max_reserved_usd": 803,
+  "successful_decision_target": 108,
+  "wall_seconds": 43200,
+  "experiment_limits": {
+    "forwards": 320,
+    "evaluations": 96,
+    "candidates": 96,
+    "programs": 120
+  },
+  "transfer_scope": {
+    "images": 8,
+    "groups": 6,
+    "interpretation": "有限新问题检验，不满足原8组协议；Validation仍封闭"
+  },
+  "asset_session": "traffic-w000-01",
+  "inherit_from": "traffic-research-04",
+  "activate_candidate": false,
+  "reset_ledger": false
+}

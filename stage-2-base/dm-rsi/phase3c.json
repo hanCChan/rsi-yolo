@@ -1,0 +1,207 @@
+{
+ "budget": {
+  "limits": {
+   "candidates": 50,
+   "decisions": 30,
+   "evaluations": 50,
+   "forwards": 150,
+   "programs": 60
+  },
+  "remaining": {
+   "candidates": 48,
+   "decisions": 11,
+   "evaluations": 47,
+   "forwards": 140,
+   "programs": 53
+  },
+  "used": {
+   "candidates": 2,
+   "decisions": 19,
+   "evaluations": 3,
+   "forwards": 10,
+   "programs": 7
+  }
+ },
+ "cost_usd": 0.2623,
+ "decisions": 2,
+ "elapsed_seconds": 106.23734164237976,
+ "tokens": 42168,
+ "workers": [
+  {
+   "decisions": 2,
+   "errors": [],
+   "records": [
+    {
+     "content": "本轮证据支持以下审计结论：\n\n- **W003 与 W007 的已记录汇总指标完全相同**：Precision 0.765073、Recall 0.857809，TP/FP/FN 为 368/113/61，mAP50 为 0.795968。相对 W000，两者分别提高约 1.6632、1.8648 个百分点；但 W007 相对 W003 的这些指标差为零，不能把相对 W000 的收益算成超越 W003 的新增收益。汇总相同不证明逐对象预测相同，也不证明机制等价。\n- **W008、W009 尚无已记录评估结果**。两者已有冻结预测，但 actual、comparison 均为空。预测主要以 W000 为指标基线，而构造父版本是 W003；后续必须同时报告相对 W003 的增量，才能判断继承编辑是否真正改善。\n- 参数比较仅确认 W008、W009 各有一个偏置张量、四个元素相对 W003 改变，不能据此验证“仅尺寸变化／仅中心变化”的解码解释或跨样本副作用。目前不足以判断。\n- 本次知识提交再次失败，仍不能声称审计结论已入库。\n\n下面仅提议补读共享记录、W003/W007 的预测核验状态，并检查 W007 与 W008 是否参数等价；将新观察提交为限定范围的审计记录。不修改权重、不触发评估、不补写事前预测。",
+     "context": {
+      "full_bytes": 35329,
+      "full_messages": 31,
+      "mode": "compact",
+      "sent_bytes": 20810,
+      "sent_messages": 13
+     },
+     "cost_usd": 0.12237500000000001,
+     "decision": 5,
+     "elapsed_seconds": 44.64228844642639,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{\"limit\":100}",
+       "name": "list_data_programs",
+       "observation": "{\"observation\": {\"programs\": [{\"author\": \"Astra-D\", \"created\": 1796301379.221196, \"description\": \"W000 的 24 张批准研究图像上的版本化错误类型×类别×相对尺寸×来源 IoU 索引、GT 关联表、确定性错误/正确对照队列及模块观测查询入口。包含可重跑 Python 程序、来源哈希、metadata 和完整 validation。真实执行退出码为 0，但 validation_status=requires_review，发现大量 prediction reference mismatch；预测坐标格式和 pred_index 语义尚未验证，预测关联不得作为可信内部计算索引使用。GT 重建与计数检查应以 validation_v1.json 的逐项结果为准。可用于提出定位、类别混淆和重复检测的选样问题，不构成机制验证、因果对照或官方评价结果。原始 cases/predictions/GT 未修改；不得将失败版本视作已修复。\", \"files\": [{\"bytes\": 164313, \"name\": \"case_index_v1.jsonl\", \"sha256\": \"dce46c8e5f718048d0d4877b4d6adbffe4deab8be489c7700f7ab518d66e767d\"}, {\"bytes\": 14556, \"name\": \"case_mechanism_index_v1.py\", \"sha256\": \"6a6ffe0653c235a239492c1c86d452c6617c66ea7265344b260fd23f5f3dee25\"}, {\"bytes\": 23897, \"name\": \"error_control_pairs_v1.jsonl\", \"sha256\": \"f978488447e8d2ee505aa169cf7cae827e1e7d6ae99aa9288c1d004733970991\"}, {\"bytes\": 50637, \"name\": \"gt_object_index_v1.jsonl\", \"sha256\": \"40300b69c9edb60e373e93b6fcab3271bfe05c40f1b5ee3645c70bba51ba4651\"}, {\"bytes\": 4165, \"name\": \"metadata_v1.json\", \"sha256\": \"f006cd365575e3baa7a4223699a5da55cfc7f47fdd4a69e542110a2a300157f0\"}, {\"bytes\": 5583, \"name\": \"module_queries_v1.json\", \"sha256\": \"3de2c48e17f656311515e92edb674297d8f2567046492ce22f7b7ba7b00dccd2\"}, {\"bytes\": 10806, \"name\": \"strata_v1.json\", \"sha256\": \"7a5aa90ba76406e15a52091b6df3f90235fb8f2a6d71c68c26d525b1c0f255f7\"}, {\"bytes\": 17438, \"name\": \"validation_v1.json\", \"sha256\": \"d9c09dd91806314e3acf4ad3198a79fe81a852d52fbd73b6b59c6f8087e35d37\"}], \"hash\": \"20af7e7e12a8fa7d4b9e2a92f63f23328937bb10af1305d60c2e900926117891\", \"id\": 1, \"job_id\": \"p-0a3f1a02bac5705d\", \"name\": \"case_mechanism_index_v1.0.0_requires_review\", \"program_sha256\": \"408b6587f374db53315637066fd670d3ff51d7029de8d2bfc8dc1c2568d21be1\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":100}",
+       "name": "list_knowledge",
+       "observation": "{\"observation\": {\"entries\": []}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":100}",
+       "name": "list_episodes",
+       "observation": "{\"observation\": {\"episodes\": [{\"actual\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"local_baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"map50_95_source\": \"full_13356\", \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"metrics\": {\"f1\": 0.8087912087912088, \"map50\": 0.7959683501492673, \"map50_95\": 0.5120699658072562, \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578}}, \"actual_at\": 1796301957.149586, \"comparison\": {\"direction_hits\": 0, \"direction_known\": 0, \"fields\": {}, \"local\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"map50_95_source\": \"full_13356\", \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"fields\": {}}}, \"created\": 1796302021.5352106, \"data\": {\"eval_images\": 128, \"eval_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"research_images_sha256\": \"d09a13e20762cde684fcc318e2561235bc88e08d50950c32521abb573eed65d4\"}, \"evaluation\": {\"baseline\": {\"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392, \"version\": \"W000\"}, \"delta\": {\"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"detections_sha256\": \"a01d5c7af91d5ac401884db92f72aca0870c1082366fb38f6fe2ad98cf8f849a\", \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8087912087912088, \"fn\": 61, \"fp\": 113, \"ground_truth\": 429, \"images\": 128, \"local_baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392, \"version\": \"W000\"}, \"local_delta\": {\"f1\": 0.01758241758241763, \"map50\": 0.025892674105917446, \"map50_95\": -0.08345917192442753, \"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"map50\": 0.7959683501492673, \"map50_95\": 0.5120699658072562, \"parent\": \"W000\", \"precision\": 0.7650727650727651, \"prediction_comparison\": {\"direction_hits\": 0, \"direction_known\": 0, \"fields\": {}, \"local\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"map50_95_source\": \"full_13356\", \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"fields\": {}}}, \"predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/E/evaluations/W003-128.jsonl\", \"raw_predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/E/evaluations/W003-128-raw.jsonl\", \"recall\": 0.8578088578088578, \"tp\": 368, \"version\": \"W003\", \"weights_sha256\": \"b3f5e738f1f7c0cabc5afc89bffbc0bab0e1ea1246e1388eb44794bf2f14fa3a\"}, \"generation\": 2, \"id\": \"E-g2-W003\", \"intervention\": {\"changes\": {\"buffers\": [], \"parameters\": [\"param:model.23.one2one_cv2.0.2.bias\"]}, \"metadata\": {\"adapter\": \"yolo26\", \"factor\": 1.15, \"operation\": \"scale_tensor\", \"tensor\": \"param:model.23.one2one_cv2.0.2.bias\"}, \"noop\": false}, \"knowledge_version\": 0, \"model\": {\"architecture_sha256\": \"7e70a790b1ada8a5d176d7a745cb1c1adde235145b18cca729b49809892b6017\", \"parents\": [\"W000\"], \"registry\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/pilot-01/registry\", \"state_sha256\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\"}, \"parent\": \"W000\", \"payload_sha256\": \"0f2be2109772c8b92d7ce5ed9baefc8270607ccc81f994863b4d6ef0dfcfd122\", \"prediction\": {\"baseline\": \"W000\", \"cannot_predict\": \"无法可靠预测 P/R 的数值增量、发生变化的具体对象或尺度归属；现有 FP trace 的 best_prediction 与原 FP 不同，不能作为因果机制验证。\", \"confidence\": 0.35, \"evidence\": [\"read_tensor W000: param:model.23.one2one_cv2.0.2.bias\", \"read_tensor W003: param:model.23.one2one_cv2.0.2.bias\", \"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\", \"prediction_status W003: frozen=false\"], \"expected_internal_change\": \"one-to-one stride-8 回归最终偏置变化导致未裁剪解码框宽度增加约 3.923435 输入像素、高度增加约 1.468945 输入像素，中心向右/下移动约 0.154688/0.014356 输入像素。其他尺度回归与类别分支不受该参数编辑直接影响。\", \"expected_precision_direction\": \"弱预测：略升或基本不变；也可能下降。\", \"expected_recall_direction\": \"弱预测：略升或基本不变；也可能下降。\", \"mechanism_hypothesis\": \"若部分定位错误源于框尺寸不足，扩框可能使其越过 IoU=0.5；这是待验证假设，尚无可信对象级内部关联支持。\", \"prediction_version\": \"ltrb_reference_prediction_v1.0.0\", \"side_effects_and_failure_modes\": [\"原本准确或过大的框可能因扩张而降低 IoU。\", \"裁剪、图像坐标缩放、导出数值误差和匹配规则可能改变最终表现。\", \"小目标对固定像素扩张可能更敏感；类别混淆并未被修复。\", \"类别分数虽在计算上不受直接影响，但匹配与后处理结果不保证完全不变。\"]}, \"prediction_sha256\": \"3bea3a970d9949c98fd8b1310cbc18973767ed097eaf22f22d50237d1aae7ff1\", \"prediction_version\": \"W003\", \"revisions\": [], \"version\": \"W003\", \"worker\": \"E\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"version\":\"W003\"}",
+       "name": "prediction_status",
+       "observation": "{\"observation\": {\"actual\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"local_baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"map50_95_source\": \"full_13356\", \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"metrics\": {\"f1\": 0.8087912087912088, \"map50\": 0.7959683501492673, \"map50_95\": 0.5120699658072562, \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578}}, \"actual_at\": 1796301957.149586, \"actual_sha256\": \"fec50f8ec62c98cfe34fb27497a31beab6a908f7ae21fb15ac19ce63880dd99b\", \"author\": \"astra\", \"comparison\": {\"direction_hits\": 0, \"direction_known\": 0, \"fields\": {}, \"local\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"map50_95_source\": \"full_13356\", \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"fields\": {}}}, \"created\": 1796301863.5915802, \"eval_manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\", \"frozen\": true, \"parent\": \"W000\", \"prediction\": {\"baseline\": \"W000\", \"cannot_predict\": \"无法可靠预测 P/R 的数值增量、发生变化的具体对象或尺度归属；现有 FP trace 的 best_prediction 与原 FP 不同，不能作为因果机制验证。\", \"confidence\": 0.35, \"evidence\": [\"read_tensor W000: param:model.23.one2one_cv2.0.2.bias\", \"read_tensor W003: param:model.23.one2one_cv2.0.2.bias\", \"p-75551607833db4a7: orthogonal_controls_v1_0_1.json\", \"prediction_status W003: frozen=false\"], \"expected_internal_change\": \"one-to-one stride-8 回归最终偏置变化导致未裁剪解码框宽度增加约 3.923435 输入像素、高度增加约 1.468945 输入像素，中心向右/下移动约 0.154688/0.014356 输入像素。其他尺度回归与类别分支不受该参数编辑直接影响。\", \"expected_precision_direction\": \"弱预测：略升或基本不变；也可能下降。\", \"expected_recall_direction\": \"弱预测：略升或基本不变；也可能下降。\", \"mechanism_hypothesis\": \"若部分定位错误源于框尺寸不足，扩框可能使其越过 IoU=0.5；这是待验证假设，尚无可信对象级内部关联支持。\", \"prediction_version\": \"ltrb_reference_prediction_v1.0.0\", \"side_effects_and_failure_modes\": [\"原本准确或过大的框可能因扩张而降低 IoU。\", \"裁剪、图像坐标缩放、导出数值误差和匹配规则可能改变最终表现。\", \"小目标对固定像素扩张可能更敏感；类别混淆并未被修复。\", \"类别分数虽在计算上不受直接影响，但匹配与后处理结果不保证完全不变。\"]}, \"prediction_sha256\": \"3bea3a970d9949c98fd8b1310cbc18973767ed097eaf22f22d50237d1aae7ff1\", \"state_sha256\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\", \"version\": \"W003\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"version\":\"W007\"}",
+       "name": "prediction_status",
+       "observation": "{\"observation\": {\"frozen\": false, \"version\": \"W007\"}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"left\":\"W007\",\"limit\":50,\"right\":\"W008\"}",
+       "name": "compare_versions",
+       "observation": "{\"observation\": {\"changed_tensors\": 1, \"left\": \"W007\", \"right\": \"W008\", \"state_hashes\": {\"left\": \"4360a650a27df2017730bedaca6b05212b3ce034f01f01843c62a701cb673cbb\", \"right\": \"9220a67ae422ae913e63b8671381a91124c1b76c3dbe37ae545d43af87e2c159\"}, \"top_changes\": [{\"changed_elements\": 4, \"max_abs_delta\": 2.384185791015625e-07, \"name\": \"param:model.23.one2one_cv2.0.2.bias\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"scope\":\"仅限已读取的固定128图评估、版本关系和预测状态；不推断对象级一致性、跨模型规律或解码机制\",\"version\":\"aggregate_parent_audit_v1.0.0\"},\"confidence\":0.99,\"evidence\":[\"call_dm-g2-V-r1-d0003_1:list_evaluations(W003)\",\"call_dm-g2-V-r1-d0003_2:list_evaluations(W007)\",\"call_dm-g2-V-r1-d0003_3:list_evaluations(W008)\",\"call_dm-g2-V-r1-d0003_4:list_evaluations(W009)\",\"call_dm-g2-V-r1-d0003_5:prediction_status(W008)\",\"call_dm-g2-V-r1-d0003_6:prediction_status(W009)\"],\"kind\":\"experimental\",\"statement\":\"固定集汇总审计 v1：W003与W007已记录的P/R/F1、TP/FP/FN及mAP50完全相同，分别为0.7650727651/0.8578088578/0.8087912088、368/113/61及0.7959683501。W007相对W003的这些指标差为零；相对W000的累计收益不能作为超越W003的新增收益。汇总相同不证明对象级匹配或参数机制等价。W008/W009的评估列表为空，冻结预测actual/comparison为空，当前不足以判断效果。两者构造父版本为W003，而冻结指标方向以W000为基线；后续应同时核验相对W003和W000的指标差，并检查按类别、尺度及对象分层的得失。现有证据不足以确认尺寸/中心解耦的内部解释，也不足以判断数据程序是否降低诊断成本。\"}",
+       "name": "submit_knowledge",
+       "observation": "{\"error\": {\"code\": \"tool_failed\", \"message\": \"宿主工具执行失败；未将异常细节送入模型。\"}, \"ok\": false}",
+       "ok": false
+      }
+     ],
+     "parent": "W000",
+     "rejected": null,
+     "request_id": "dm-g2-V-r1-d0004",
+     "time": 1796303340.8694181,
+     "tool_calls": [
+      {
+       "arguments": "{\"limit\":100}",
+       "name": "list_data_programs"
+      },
+      {
+       "arguments": "{\"limit\":100}",
+       "name": "list_knowledge"
+      },
+      {
+       "arguments": "{\"limit\":100}",
+       "name": "list_episodes"
+      },
+      {
+       "arguments": "{\"version\":\"W003\"}",
+       "name": "prediction_status"
+      },
+      {
+       "arguments": "{\"version\":\"W007\"}",
+       "name": "prediction_status"
+      },
+      {
+       "arguments": "{\"left\":\"W007\",\"limit\":50,\"right\":\"W008\"}",
+       "name": "compare_versions"
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"scope\":\"仅限已读取的固定128图评估、版本关系和预测状态；不推断对象级一致性、跨模型规律或解码机制\",\"version\":\"aggregate_parent_audit_v1.0.0\"},\"confidence\":0.99,\"evidence\":[\"call_dm-g2-V-r1-d0003_1:list_evaluations(W003)\",\"call_dm-g2-V-r1-d0003_2:list_evaluations(W007)\",\"call_dm-g2-V-r1-d0003_3:list_evaluations(W008)\",\"call_dm-g2-V-r1-d0003_4:list_evaluations(W009)\",\"call_dm-g2-V-r1-d0003_5:prediction_status(W008)\",\"call_dm-g2-V-r1-d0003_6:prediction_status(W009)\"],\"kind\":\"experimental\",\"statement\":\"固定集汇总审计 v1：W003与W007已记录的P/R/F1、TP/FP/FN及mAP50完全相同，分别为0.7650727651/0.8578088578/0.8087912088、368/113/61及0.7959683501。W007相对W003的这些指标差为零；相对W000的累计收益不能作为超越W003的新增收益。汇总相同不证明对象级匹配或参数机制等价。W008/W009的评估列表为空，冻结预测actual/comparison为空，当前不足以判断效果。两者构造父版本为W003，而冻结指标方向以W000为基线；后续应同时核验相对W003和W000的指标差，并检查按类别、尺度及对象分层的得失。现有证据不足以确认尺寸/中心解耦的内部解释，也不足以判断数据程序是否降低诊断成本。\"}",
+       "name": "submit_knowledge"
+      }
+     ],
+     "track": "dm_v",
+     "usage": {
+      "completion_tokens": 1308,
+      "prompt_tokens": 17935,
+      "total_tokens": 19243
+     },
+     "worker": "V"
+    },
+    {
+     "content": "新增审计结论：\n\n1. **W003 的指标提升不等于预测机制已获验证。** 冻结预测同时允许 P/R 上升、不变或下降；核验记录为 direction_known=0、direction_hits=0，不能解释为预测命中。框尺寸与中心变化的数值预测仍缺少对应的内部观测验证。\n2. **W007 的评估门禁记录存在待核对的不一致。** 此前读取过其评估结果，但本次 prediction_status 返回 frozen=false。应核对工作者命名空间和事件时间线；目前不足以认定违反门禁，不应事后补冻预测。\n3. **W007 与 W008 不严格参数等价。** 一个偏置张量的四个元素存在差异，最大绝对差为 2.3841858×10⁻⁷。差异很小，但不能直接断言输出或评估指标相同，尤其在匹配边界附近。\n4. **不能据当前记录认定高 IoU 定位指标退化。** W003 的 mAP50–95 为 0.512070，基线字段为 0.595529，但基线来源标为 full_13356，而候选评估为固定 128 图；配对口径未确认，不能把所列负差作为可信退化证据。\n5. **数据程序尚未证明降低诊断成本。** 已登记程序仍为 requires_review，预测关联存在大量 reference mismatch；运行退出码为零不代表索引有效，也没有诊断时间、查询成本或有效关联率的对照证据。\n\n上一轮知识提交失败，不能声称这些结论已入库。以下仅提议读取核验材料并提交限定范围的审计记录；不修改权重、不触发评估。",
+     "context": {
+      "full_bytes": 50595,
+      "full_messages": 39,
+      "mode": "compact",
+      "sent_bytes": 26333,
+      "sent_messages": 11
+     },
+     "cost_usd": 0.139925,
+     "decision": 6,
+     "elapsed_seconds": 61.55491781234741,
+     "kind": "decision",
+     "observations": [
+      {
+       "arguments": "{\"file\":\"validation_v1.json\",\"limit\":250,\"offset\":0,\"program_id\":1}",
+       "name": "read_data_artifact",
+       "observation": "{\"error\": {\"code\": \"invalid_artifact\", \"message\": \"Unknown artifact file\"}, \"ok\": false}",
+       "ok": false
+      },
+      {
+       "arguments": "{\"limit\":100}",
+       "name": "history",
+       "observation": "{\"observation\": {\"active\": \"W000\", \"recent_events\": [{\"kind\": \"program\", \"observation\": {\"analysis_version\": \"W000\", \"exit_code\": 0, \"job_id\": \"p-1c881ebd9b29cd98\", \"program_sha256\": \"727e55465e85a7c43a0f3a1bd06d240b3113bcc69563ff623289b7b782878f4c\", \"state_sha256\": \"5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68\", \"timed_out\": false}, \"time\": 1796301225.8821716}, {\"kind\": \"trace_case\", \"observation\": {\"case_id\": \"20260814600073ra00000046:tp:6\", \"modules\": [\"model.23.one2one_cv2.0.2\", \"model.23.one2one_cv3.0\", \"model.23\"], \"version\": \"W007\"}, \"time\": 1796301249.976068}, {\"kind\": \"program\", \"observation\": {\"analysis_version\": \"W000\", \"exit_code\": 0, \"job_id\": \"p-0a3f1a02bac5705d\", \"program_sha256\": \"408b6587f374db53315637066fd670d3ff51d7029de8d2bfc8dc1c2568d21be1\", \"state_sha256\": \"5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68\", \"timed_out\": false}, \"time\": 1796301317.821936}, {\"kind\": \"program\", \"observation\": {\"analysis_version\": \"W000\", \"exit_code\": 0, \"job_id\": \"p-328296b0cc6cdc96\", \"program_sha256\": \"c4a1469b449814bf1ff04e2351e465531efd0af5b5143709f61bb8956c004826\", \"state_sha256\": \"5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68\", \"timed_out\": false}, \"time\": 1796301382.5181763}, {\"kind\": \"program\", \"observation\": {\"analysis_version\": \"W003\", \"exit_code\": 0, \"job_id\": \"p-45d9430260a320ef\", \"program_sha256\": \"1059b26c61807f8e4d116bcdaef0b3e2f90e6a3abf77e5cff513070b04a42e05\", \"state_sha256\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\", \"timed_out\": false}, \"time\": 1796301445.3509853}, {\"kind\": \"program\", \"observation\": {\"analysis_version\": \"W003\", \"exit_code\": 0, \"job_id\": \"p-81c4b77aa9e8d3ba\", \"program_sha256\": \"eccccb590c2e25caacc99cb684c550450d6a1b64ae05171747e6031e05dc8fdf\", \"state_sha256\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\", \"timed_out\": false}, \"time\": 1796301483.62164}, {\"kind\": \"program\", \"observation\": {\"analysis_version\": \"W003\", \"exit_code\": 1, \"job_id\": \"p-734d35dd3850b3ca\", \"program_sha256\": \"a8f1c1654b096d4b949bad161832b8ce3d23f17b2bec4ea926267658d3526f0a\", \"state_sha256\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\", \"timed_out\": false}, \"time\": 1796301571.7655563}, {\"kind\": \"trace_case\", \"observation\": {\"case_id\": \"20260814600420ra00000231:localization_fp:4\", \"modules\": [\"model.23.one2one_cv2.0.2\", \"model.23.one2one_cv2.1.2\", \"model.23.one2one_cv2.2.2\", \"model.23\"], \"version\": \"W003\"}, \"time\": 1796301572.8932793}, {\"kind\": \"program\", \"observation\": {\"analysis_version\": \"W003\", \"exit_code\": 0, \"job_id\": \"p-75551607833db4a7\", \"program_sha256\": \"945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373\", \"state_sha256\": \"96e45fab5c7dce784fc6706a514b8ec843bb6c3f3ed108d752cd408cd201b3c7\", \"timed_out\": false}, \"time\": 1796301624.3178358}, {\"kind\": \"candidate\", \"observation\": {\"job_id\": \"p-75551607833db4a7\", \"noop\": false, \"parent\": \"W003\", \"program_sha256\": \"945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373\", \"version\": \"W008\"}, \"time\": 1796301852.0489953}, {\"kind\": \"candidate\", \"observation\": {\"job_id\": \"p-75551607833db4a7\", \"noop\": false, \"parent\": \"W003\", \"program_sha256\": \"945ee274422d5c9d76aed60b450d75cab4bf95101341b169c9fe65aad3540373\", \"version\": \"W009\"}, \"time\": 1796301861.1101305}, {\"kind\": \"prediction_frozen\", \"observation\": {\"prediction_sha256\": \"3bea3a970d9949c98fd8b1310cbc18973767ed097eaf22f22d50237d1aae7ff1\", \"version\": \"W003\"}, \"time\": 1796301863.5928853}, {\"kind\": \"prediction_frozen\", \"observation\": {\"prediction_sha256\": \"e1f7e752313c8afb2333226d3644a862da020e33f8d3d8d43d0a9195673dcc8e\", \"version\": \"W008\"}, \"time\": 1796301908.5764513}, {\"kind\": \"prediction_frozen\", \"observation\": {\"prediction_sha256\": \"0bbeb4ea6479b278f43e3a6c417e7a1da241471653c29cd7913f1320c97e2e4d\", \"version\": \"W009\"}, \"time\": 1796301911.7552502}, {\"kind\": \"evaluation\", \"observation\": {\"baseline\": {\"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392, \"version\": \"W000\"}, \"delta\": {\"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"detections_sha256\": \"a01d5c7af91d5ac401884db92f72aca0870c1082366fb38f6fe2ad98cf8f849a\", \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8087912087912088, \"fn\": 61, \"fp\": 113, \"ground_truth\": 429, \"images\": 128, \"local_baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392, \"version\": \"W000\"}, \"local_delta\": {\"f1\": 0.01758241758241763, \"map50\": 0.025892674105917446, \"map50_95\": -0.08345917192442753, \"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"map50\": 0.7959683501492673, \"map50_95\": 0.5120699658072562, \"parent\": \"W000\", \"precision\": 0.7650727650727651, \"prediction_comparison\": {\"direction_hits\": 0, \"direction_known\": 0, \"fields\": {}, \"local\": {\"baseline\": {\"f1\": 0.7912087912087912, \"map50\": 0.7700756760433498, \"map50_95\": 0.5955291377316837, \"map50_95_source\": \"full_13356\", \"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392}, \"fields\": {}}}, \"predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/E/evaluations/W003-128.jsonl\", \"raw_predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/E/evaluations/W003-128-raw.jsonl\", \"recall\": 0.8578088578088578, \"tp\": 368, \"version\": \"W003\", \"weights_sha256\": \"b3f5e738f1f7c0cabc5afc89bffbc0bab0e1ea1246e1388eb44794bf2f14fa3a\"}, \"time\": 1796301957.15098}, {\"kind\": \"evaluation\", \"observation\": {\"baseline\": {\"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392, \"version\": \"W000\"}, \"delta\": {\"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"detections_sha256\": \"facb3c6f71567d4ae525ebb751b4971492f70ba6a109d663f969f127940d94c2\", \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8087912087912088, \"fn\": 61, \"fp\": 113, \"ground_truth\": 429, \"images\": 128, \"local_baseline\": {\"f1\": 0.8087912087912088, \"map50\": 0.7959683501492673, \"map50_95\": 0.5413281208977685, \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578, \"version\": \"W003\"}, \"local_delta\": {\"f1\": 0.0, \"map50\": 0.0, \"map50_95\": -0.029247753198026416, \"precision\": 0.0, \"recall\": 0.0}, \"map50\": 0.7959683501492673, \"map50_95\": 0.5120803676997421, \"parent\": \"W003\", \"precision\": 0.7650727650727651, \"prediction_comparison\": {\"direction_hits\": 0, \"direction_known\": 0, \"fields\": {}, \"local\": {\"baseline\": {\"f1\": 0.8087912087912088, \"map50\": 0.7959683501492673, \"map50_95\": 0.5413281208977685, \"map50_95_source\": \"full_13356\", \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578}, \"fields\": {}}}, \"predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/E/evaluations/W008-128.jsonl\", \"raw_predictions_file\": \"/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/rsi-v1/workers/E/evaluations/W008-128-raw.jsonl\", \"recall\": 0.8578088578088578, \"tp\": 368, \"version\": \"W008\", \"weights_sha256\": \"6399b60b123a3b850a8a15eb99a3a591408968bc1639c7d5fb196a37388684d2\"}, \"time\": 1796302129.1956208}, {\"kind\": \"evaluation\", \"observation\": {\"baseline\": {\"precision\": 0.7484407484407485, \"recall\": 0.8391608391608392, \"version\": \"W000\"}, \"delta\": {\"precision\": 0.0, \"recall\": 0.0}, \"detections_sha256\": \"088673179f3e4521a185d8b4b9ea649da6d2cfddf9535c70f73fd09ad5f82603\", \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.7912087912087912, \"fn\": 69, \"fp\": 121, \"ground_truth\": 429, \"images\": 128, \"local_baseline\": {\"f1\": 0.8087912087912088, \"map50\": 0.7959683501492673, \"map50_95\": 0.5413281208977685, \"precision\": 0.7650727",
+       "ok": true
+      },
+      {
+       "arguments": "{\"limit\":100,\"version\":\"W007\"}",
+       "name": "list_evaluations",
+       "observation": "{\"observation\": {\"evaluations\": [{\"delta\": {\"precision\": 0.016632016632016633, \"recall\": 0.018648018648018683}, \"evaluation_set\": {\"fixed\": true, \"images\": 128, \"manifest_sha256\": \"2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2\"}, \"f1\": 0.8087912087912088, \"fn\": 61, \"fp\": 113, \"images\": 128, \"map50\": 0.7959683501492673, \"precision\": 0.7650727650727651, \"recall\": 0.8578088578088578, \"tp\": 368, \"version\": \"W007\"}]}, \"ok\": true}",
+       "ok": true
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"scope\":\"仅审计已读取记录；不推断门禁违规、参数机制、输出等价或跨样本规律\",\"verification_plan\":[\"核对W007评估与冻结预测的工作者命名空间和时间线\",\"确认mAP50_95基线与候选的评估清单及协议一致后再比较\",\"修复并独立验证预测关联，再以有效关联率及诊断成本对照评估数据程序\",\"后续继承候选同时报告相对构造父版本和W000的增量，并检查类别与尺度分层副作用\"],\"version\":\"scientific_audit_v1.1.0\"},\"confidence\":0.98,\"evidence\":[\"call_dm-g2-V-r1-d0004_0:list_data_programs\",\"call_dm-g2-V-r1-d0004_2:list_episodes:E-g2-W003\",\"call_dm-g2-V-r1-d0004_3:prediction_status(W003)\",\"call_dm-g2-V-r1-d0004_4:prediction_status(W007)\",\"call_dm-g2-V-r1-d0004_5:compare_versions(W007,W008)\"],\"kind\":\"experimental\",\"statement\":\"科学审计 v1.1.0：W003冻结预测允许P/R升、不变或降，核验记录direction_known=0、direction_hits=0，不能视为预测命中或解码机制验证。W007本次prediction_status显示frozen=false，与此前已读取的评估记录需核对工作者命名空间及时间线；现有证据不足以判定门禁违规，不应事后补冻预测。W007与W008并非严格参数等价：一个偏置张量四个元素改变，max_abs_delta=2.384185791015625e-07；不能由近似参数相等推出预测或任务指标相等。W003记录的mAP50_95基线来源标为full_13356，候选评估为固定128图；口径一致性未确认，所列负差不能作为已确认的高IoU性能退化。数据程序1为requires_review，预测关联有reference mismatch；未提供诊断成本的受控对照，当前不足以判断诊断效率收益。\"}",
+       "name": "submit_knowledge",
+       "observation": "{\"error\": {\"code\": \"tool_failed\", \"message\": \"宿主工具执行失败；未将异常细节送入模型。\"}, \"ok\": false}",
+       "ok": false
+      }
+     ],
+     "parent": "W000",
+     "rejected": null,
+     "request_id": "dm-g2-V-r1-d0005",
+     "time": 1796303402.4440868,
+     "tool_calls": [
+      {
+       "arguments": "{\"file\":\"validation_v1.json\",\"limit\":250,\"offset\":0,\"program_id\":1}",
+       "name": "read_data_artifact"
+      },
+      {
+       "arguments": "{\"limit\":100}",
+       "name": "history"
+      },
+      {
+       "arguments": "{\"limit\":100,\"version\":\"W007\"}",
+       "name": "list_evaluations"
+      },
+      {
+       "arguments": "{\"author\":\"Astra-V\",\"conditions\":{\"scope\":\"仅审计已读取记录；不推断门禁违规、参数机制、输出等价或跨样本规律\",\"verification_plan\":[\"核对W007评估与冻结预测的工作者命名空间和时间线\",\"确认mAP50_95基线与候选的评估清单及协议一致后再比较\",\"修复并独立验证预测关联，再以有效关联率及诊断成本对照评估数据程序\",\"后续继承候选同时报告相对构造父版本和W000的增量，并检查类别与尺度分层副作用\"],\"version\":\"scientific_audit_v1.1.0\"},\"confidence\":0.98,\"evidence\":[\"call_dm-g2-V-r1-d0004_0:list_data_programs\",\"call_dm-g2-V-r1-d0004_2:list_episodes:E-g2-W003\",\"call_dm-g2-V-r1-d0004_3:prediction_status(W003)\",\"call_dm-g2-V-r1-d0004_4:prediction_status(W007)\",\"call_dm-g2-V-r1-d0004_5:compare_versions(W007,W008)\"],\"kind\":\"experimental\",\"statement\":\"科学审计 v1.1.0：W003冻结预测允许P/R升、不变或降，核验记录direction_known=0、direction_hits=0，不能视为预测命中或解码机制验证。W007本次prediction_status显示frozen=false，与此前已读取的评估记录需核对工作者命名空间及时间线；现有证据不足以判定门禁违规，不应事后补冻预测。W007与W008并非严格参数等价：一个偏置张量四个元素改变，max_abs_delta=2.384185791015625e-07；不能由近似参数相等推出预测或任务指标相等。W003记录的mAP50_95基线来源标为full_13356，候选评估为固定128图；口径一致性未确认，所列负差不能作为已确认的高IoU性能退化。数据程序1为requires_review，预测关联有reference mismatch；未提供诊断成本的受控对照，当前不足以判断诊断效率收益。\"}",
+       "name": "submit_knowledge"
+      }
+     ],
+     "track": "dm_v",
+     "usage": {
+      "completion_tokens": 1265,
+      "prompt_tokens": 21660,
+      "total_tokens": 22925
+     },
+     "worker": "V"
+    }
+   ],
+   "track": "dm_v",
+   "worker": "V"
+  }
+ ]
+}

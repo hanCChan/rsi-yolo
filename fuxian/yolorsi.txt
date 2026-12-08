@@ -1,0 +1,2186 @@
+===== PDF PAGE 1 =====
+Reparameterizing Your Object Detectors for Weight Space Programming
+Chien-Yao Wang
+Institute of Information Science, Academia Sinica, Taiwan
+kinyiu@iis.sinica.edu.tw
+Figure 1. Inverse Reparameterization unlocks Weight-Space Programming (IR-ODWSP) for object detection. (a) Direct editing of
+coupled detector weights W0 collapses or stalls (∆ ≈ 0), whereas IR-ODWSP lifts W0 via E, applies closed-form local edits ∆˜θ⋆, and
+folds back via C into W ⋆ at zero extra overhead. (b) At 1.00× cost, IR-ODWSP improves all 26/26 MS COCO [19] settings and all 4/4
+family means on zero-shot COCO-O [22]. (c) Real YOLO26-S [15] inference (val2017): Official emits a duplicate (FP = 1) and binary
+WSP [30] collapses (FP = 299), whereas IR-ODWSP achieves TP = 3/3, FP = 0.
+Abstract
+Weight-Space Programming (WSP) edits network weights
+without backpropagation, yet directly editing converged ob-
+ject detectors stalls or collapses because set prediction
+penalizes duplicate boxes as false positives while com-
+pact parameterizations trap weights in an isotropic Eu-
+clidean minimum. We propose Inverse-Reparameterized
+Object-Detection WSP (IR-ODWSP), lifting detector layers
+via exact function-preserving operators (E,C) into decou-
+pled moment, 2D-DCT, PCA, and Stiefel-Procrustes sub-
+spaces. Solving winner-exclusive updates and folding back
+(∆Params=0%, ∆FLOPs=0%) induces an anisotropic Rie-
+mannian metric, improving all 26/26 MS COCO settings
+across 17 YOLO26, EdgeCrafter, and RF-DETR detectors
+(up to +0.31 APs), +1.42 mAP cross-basin COCO-O, zero-
+image repair (+2.95 mAP), and label-free weather adap-
+tation (+2.79 AP). Without retraining, IR-ODWSP sup-
+ports −100% to +100% latency budgets across bridged con-
+traction, 1.00× folding, dynamic (IR-ODWSP-DYN), and
+static (IR-ODWSP-SG) graphs: −10% retains 51.62 AP
+/ 33.48 mAP, while positive budgets scale monotonically
+(+0.30 AP at +10%, +1.12 on RF-DETR-N; 54.83 AP
+at +100%; 55.91 AP / 35.44 mAP in IR-ODWSP+).
+Source code is released at https://github.com/
+WongKinYiu/ODWSP.
+1. Introduction
+Deep neural network weights have historically been treated
+as opaque numerical artifacts produced exclusively through
+iterative stochastic gradient descent (SGD). Recently, Weight-
+Space Programming (WSP) [30] demonstrated an intrigu-
+ing alternative: neural network parameters can be directly
+inspected, diagnosed, and algebraically edited to repair inter-
+nal defects, steer behaviors, or adapt representations without
+backpropagation or even without training data. Coupled
+with advances in task arithmetic [14], model soups [37], and
+closed-form model editing [23], gradient-free weight manip-
+ulation promises rapid post-training customization on edge
+hardware or restricted deployment pipelines where full auto-
+grad fine-tuning is prohibitively expensive or unavailable.
+Despite promise across language models, control policies,
+and classifiers [14, 30, 37], naive WSP fails to improve—and
+frequently destroys—modern object detectors such as NMS-
+free YOLO26 [15], hybrid ViT-DETR EdgeCrafter [21], and
+DINOv2-backed RF-DETR [26]. As illustrated in Fig. 1(a),
+two fundamental obstacles arise when transferring standard
+WSP primitives to object detection:
+1. Set-Prediction Duplicate Collapse: Modern end-to-end
+detectors formulate detection as one-to-one set predic-
+tion [4, 34], where COCO Average Precision (AP) pe-
+nalizes any secondary box on the same object as a false
+positive. Applying naive WSP closed-form regression
+1
+arXiv:2611.29882v1  [cs.CV]  23 Nov 2026
+
+===== PDF PAGE 2 =====
+with pooled binary targets (IoU ≥ 0.50) encourages
+neighboring anchors or queries to fire simultaneously
+(e.g., val2017 000000012748.jpg at conf ≥ 0.25
+in Fig. 1(c), where binary WSP explodes to 299 duplicate
+FPs vs. IR-ODWSP’s FP = 0), collapsing YOLO26-
+S/M accuracy by −39.7 to −43.7 AP.
+2. The Euclidean Stationary Trap: Off-the-shelf detec-
+tors are already heavily optimized in a compact native
+parameter space. Isotropic spectral truncation or Eu-
+clidean ridge updates (G = IP ) treat high-SNR semantic
+directions, dominant coarse-stride activations, and low-
+variance small-object channels identically, yielding nega-
+tive average returns (−0.020 AP across 17 models under
+Vanilla WSP).
+Addressing the first obstacle requires reformulating WSP
+around set-prediction axioms: enforcing task-aligned top-
+1 winner exclusivity with sibling-ignore masking, Focal-
+curvature Hessians, soft quality targets (q = IoUγ), and
+4 × 4 box debiasing with supercategory shrinkage. Because
+deployed detectors routinely face style, sketch, and weather
+shifts [22] where gradient fine-tuning is infeasible, detec-
+tor WSP must also support zero-shot generalization and
+label-free adaptation directly via moment and frequency re-
+calibration.
+To escape compact Euclidean curvature, we introduce
+Inverse-Reparameterized Object-Detection WSP (IR-
+ODWSP). Inverting structural reparameterization [7, 8, 33]
+at post-training time, IR-ODWSP applies exact function-
+preserving lifts (E) to split converged layers into decoupled
+moment, 2D-DCT frequency, PCA covariance, and Stiefel-
+Procrustes subspaces, solves closed-form set-prediction
+updates, and algebraically folds back (C) with zero ex-
+tra parameters, FLOPs, or latency. Crucially, with-
+out retraining new weights, IR-ODWSP allows prac-
+titioners to specify any customizable latency budget
+(β ∈ [−100%, +100%], up to IR-ODWSP+) to deter-
+mine the optimal zero-NMS deployed model: we co-
+design both a Dual-Stream Fork-Join Dynamic-Graph
+algorithm (IR-ODWSP-DYN) and a Monolithic Single-
+Engine Static-Graph algorithm (IR-ODWSP-SG) with
+custom Tensor-Core GEMM and SRAM warp-consensus
+TensorRT 11.4 IPluginV3 operators, strictly preserv-
+ing official hardware speedup ratios (ρb ≥ 1 − ϵ at B=1, 8)
+and scaling monotonically across diverse architectures and
+scales.
+Across 17 pretrained checkpoints (26 settings), 1.00× IR-
+ODWSP achieves 26/26 (100%) positive blind MS COCO
+gains (up to +0.160 AP and +0.310 APs), lifts zero-shot
+COCO-O on 20/26 settings (up to +1.42 mAP cross-basin),
+repairs corrupted weights with zero images (+2.95 mAP),
+and gains +2.50– + 2.79 AP under night-and-fog shift. Our
+contributions are:
+• Set-Prediction WSP, Stationary Law & Zero-Image /
+Label-Free Repair: Explaining why binary WSP triggers
+duplicate-box avalanches on end-to-end detectors, and for-
+mulating winner-exclusive quality-aligned normal equa-
+tions, 4 × 4 box debiasing, an algebraic zero-parameter
+collision gate, zero-image weight repair (+2.95 mAP),
+and label-free domain adaptation (Secs. 3, 4 and 6).
+• Inverse Reparameterization as Anisotropic Rieman-
+nian Preconditioning: Designing exact function-
+preserving lifts and folds (E,C) across moment, 2D-
+DCT, PCA, and BoxAffine subspaces, and proving al-
+gebraically and via Haar-O(P ) controls (< 2× 10−9) that
+expand-edit-collapse induces a curvature-aligned metric
+GE = (JCJ ⊤ C )−1 ̸∝ IP (Proposition 1, Sec. A).
+• Cross-Basin Symmetry Law & Large-Scale Fine-
+Tuning Drift: Unifying single-model dormant-branch ex-
+traction and cross-checkpoint WSP via Stiefel Orthogonal
+Procrustes transport, uncovering severe continuous rota-
+tional basin drift under detector fine-tuning (cos = 0.35)
+and rescuing −21.8– − 52.4 AP naive interpolation col-
+lapses (Secs. C.2 and 4.4).
+• Training-Free Customizable Budgeted Deployment
+(IR-ODWSP-DYN & IR-ODWSP-SG): Enabling prac-
+titioners to customize bidirectional latency budgets (β ∈
+[−100%, +100%] to IR-ODWSP+) to determine the op-
+timal deployed inference model (closed-form bridged sub-
+graph contraction, 1.00× folded, dual-stream dynamic IR-
+ODWSP-DYN, or single-engine static IR-ODWSP-SG)
+without retraining new weights or external NMS; evalu-
+ated across all 3 architectures and 17 scales, IR-ODWSP
+retains 51.62 AP at ≤ −10% while scaling monotonically
+across positive budgets to 54.83 AP at ≤ +100% (3.74 ms
+TRT B=1) and 55.91 AP (+2.14 AP) in IR-ODWSP+
+(Secs. C.3, C.5, 4.5 and 6).
+2. Related Work
+Weight-Space Programming and Gradient-Free Model
+Editing. Weight-Space Programming (WSP) [30] recently
+introduced the paradigm of directly inspecting and alge-
+braically editing network parameters without backpropaga-
+tion. Related post-training works include associative weight
+insertion in language models (e.g., ROME [23]), linear
+weight interpolation (e.g., WiSE-FT [38], Model Soups [37],
+and Task Arithmetic [14]), and permutation/variance align-
+ment (e.g., Git Re-Basin [1] and REPAIR [16]), yet all target
+single-label or token prediction. Applied to modern NMS-
+free CNNs [15, 34] and query-based DETRs [4, 21, 25, 26,
+39, 40], naive WSP faces three barriers: query competi-
+tion triggers duplicate-box avalanches, compact heads sit
+in narrow Euclidean minima, and detector fine-tuning in-
+duces continuous orthogonal rotations. We resolve these
+via set-prediction WSP, Riemannian inverse reparameteriza-
+tion, Orthogonal Procrustes alignment [27], and hardware-
+co-designed bidirectional budgeted deployment.
+2
+
+===== PDF PAGE 3 =====
+Structural Reparameterization. Structural reparameteri-
+zation decouples training-time optimization geometry from
+inference-time execution graphs. Classic designs such
+as ACNet [6], RepVGG [8], DBB [7], OREPA [13],
+and YOLOv7 [35] train parallel multi-scale and auxiliary
+branches with SGD before folding them into single operators,
+while RepLKNet [9], MobileOne [32], RepViT [33], UniRe-
+pLKNet [10], and YOLOv9 PGI [36] extend this paradigm
+to ViT-style mobile CNNs, large kernels, and prunable super-
+vision. Crucially, all prior methods operate in the forward
+training-to-inference direction and require end-to-end gradi-
+ent training. In contrast, we introduce post-training inverse
+reparameterization for gradient-free editing: starting from
+a converged single-branch detector, we algebraically invert
+compact layers into exact function-preserving factorizations
+that decouple normalization moments [18], 2D spatial fre-
+quencies, PCA covariances, and cross-basin subspaces, en-
+abling targeted closed-form WSP updates before folding
+back with zero overhead.
+3. Problem Formulation
+3.1. Mapping Weight-Space Programming to Ob-
+ject Detection
+Let f(· ; W0) : X → Yset denote a pretrained detector with
+native weights W0 ∈ W ⊆ RP . For an input image x ∈ X ,
+f emits M candidate predictions
+f(x; W ) =
+{
+( ˆpi(x; W ), ˆbi(x; W )) }M i=1, (1)
+where ˆpi = σ(zi) ∈ (0, 1)C are class probabilities from
+terminal features hi ∈ Rd via zi = Wclshi + bcls, and ˆbi ∈ R4 are decoded boxes parameterized by (Wbox, bbox).
+Here M indexes multi-stride anchors (P3–P5) in NMS-free
+CNNs [15] or object queries across L decoder layers in
+DETRs [21, 26].
+Zero-Gradient Detector WSP. Given W0, an optional
+auxiliary prior Waux (e.g., Objects365 [28] pretraining, or ∅
+in the single-model setting), and a forward-only stream Dcal
+of size N ≥ 0 (including data-free N = 0 and unlabeled
+target stream Du target), a WSP operator AWSP computes W ⋆ =
+AWSP(W0, Waux,Dcal) under strict zero gradients (∇WL ≡
+0) to maximize set-level Average Precision across ID and
+OOD test distributions Ptest:
+max
+W∈W
+E(x,G)∼Ptest
+[
+AP0.50:0.95
+(
+f(x; W ), G
+)]
+, (2)
+with ground-truth set G = {(cg, bg)}|G| g=1. Unlike per-
+sample classification loss ∑ i ℓ( ˆpi, yi), AP in Eq. (2) is
+non-decomposable across queries: any secondary candidate
+overlapping bg (IoU ≥ τ) is penalized as a false positive,
+requiring the WSP surrogate ˆLOD(W ) to enforce one-to-one
+winner exclusivity and continuous localization quality.
+3.2. Mapping Inverse Reparameterization to De-
+coupled Editable Spaces
+Optimizing ˆLOD(W0 + ∆W ) + λ 2 ∥∆W∥2 2 directly in com-
+pact space W confines updates to an isotropic Euclidean
+ball, entangling illumination moments, spatial frequencies,
+high-variance background channels, and low-variance small-
+object cues. To decouple these factors at zero deployment
+cost, we define an exact inverse-reparameterization pair
+(E,C):
+E : W → ~Θ ⊆ R ~P ( ~P ≥ P ), C : ~Θ → W, (3)
+satisfying function-preserving axioms for all x ∈ X :
+(Pre-Edit) ˜θ0 = E(W0) =⇒ ˜f(x; ˜θ0) ≡ f(x; W0),
+(4)
+(Post-Edit) ∀˜θ ∈ ~Θ, f ( x;C(˜θ) ) ≡ ˜f(x; ˜θ), (5)
+with C(E(W0)) = W0, where ˜θ =
+(˜θmom, ˜θfreq, ˜θcov, ˜θproc, ˜θbox) separates statistical mo-
+ments, spatial frequencies, principal covariances, orthogonal
+auxiliary bases, and box affine heads. Proposition 1
+establishes why expand-edit-collapse outperforms native
+Euclidean editing (proof in Sec. A).
+Proposition 1 (Inverse Reparameterization as Riemannian
+Metric Preconditioning). Let C(˜θ0 + ∆˜θ) = W0 + JC∆˜θ
+(exact for affine C, or to first order) have full-row-rank Ja-
+cobian JC ∈ RP× ~P (rank(JC) = P ), and let λ > 0. Solv-
+ing ∆˜θ⋆ = arg min∆˜θ { ˆLOD(W0 + JC∆˜θ) + λ 2 ∥∆˜θ∥2 2 }
+and folding ∆W ⋆ = JC∆˜θ⋆ is algebraically identical to
+solving a Riemannian-preconditioned problem in W with
+GE = (JCJ ⊤ C )−1 ≻ 0:
+∆W ⋆ = arg min
+∆W∈W
+{
+ˆLOD(W0 + ∆W ) + λ 2 ∆W ⊤GE∆W } .
+(6)
+Whenever JCJ ⊤ C = IP (e.g., JC ∈ O(P )), GE = IP and
+∆W ⋆ is unchanged; across λ > 0, gains require anisotropic
+curvature GE ̸∝ IP [2].
+Latency-Budget-Aware Deployment Without Retraining.
+Beyond β = 0% (1.00× collapse C), deployments range
+from ultra-low-latency edge streaming to high-throughput
+cloud serving. Given a detector with native baseline latency
+T0 and customizable budget β ∈ [−100%, +100%], our
+goal is to synthesize an optimal zero-NMS deployed model
+g⋆(β) directly from the WSP-calibrated subspaces without
+retraining new weights, strictly respecting T (g) ≤ (1+β)T0
+while preserving the detector’s official hardware compilation
+speedup ratio (Sec. 4.5).
+3
+
+===== PDF PAGE 4 =====
+Figure 2. Four-stage architecture of IR-ODWSP. Converged layers (dormant co-trained branches or cross-model priors aligned
+via Procrustes [27] Q⋆ ∈ O(d)) are lifted via E into four decoupled subspaces (IR-AdaNorm moments [18], IR-DCT frequencies,
+IR-PCA+Procrustes covariances, and IR-BoxAffine box coordinates), edited in closed form under winner-exclusive targets [12, 34]
+and Empirical-Bayes [11] / LOSO priors, and deployed without retraining weights under any latency budget β ∈ [−100%, +100%]:
+contracted for β < 0%, collapsed via C at β=0% (1.00×), or compiled into dual-stream dynamic (IR-ODWSP-DYN) or single-engine
+static (IR-ODWSP-SG) inference models.
+4. Methodology: IR-ODWSP
+4.1. Overview
+Figure 2 summarizes the four stages of IR-ODWSP. Given
+a converged detector W0 (and optional prior WO365), Stage I
+extracts dormant co-trained branches or aligns cross-basin
+symmetries via Stiefel Procrustes (Sec. 4.4). Stage II lifts
+layers via exact inverse reparameterization E into decoupled
+statistical subspaces (Sec. 4.3). Stage III solves closed-form
+set-prediction normal equations (OD-WSP) over forward-
+only statistics (Sec. 4.2). Stage IV determines the optimal
+deployed model without retraining weights under any budget
+β ∈ [−100%, +100%]: contracting for β < 0%, folding all
+edits via C into W ⋆ ∈ W at β=0% (1.00×, Algorithm 1),
+or instantiating speedup-aligned zero-NMS graphs via dual-
+stream dynamic routing (IR-ODWSP-DYN, Algorithm 2) or
+single-engine TensorRT+CUDAGraph (IR-ODWSP-SG,
+Algorithm 3) for β > 0% (Sec. 4.5).
+4.2. Object-Detection Set-Prediction WSP
+To prevent duplicate-box collapse while operating strictly
+without gradients, we formulate a closed-form second-
+order quadratic approximation of the set-prediction objective
+around pre-activation logits zi = Wclshi + bcls and box
+coordinates ˆbi.
+Step 1: Winner-Exclusive Assignment & Sibling-Ignore
+Masking. For each calibration image x with ground-truth
+objects G = {(cg, bg)}, we compute the task-aligned match-
+ing score [12, 34] ti,g = ˆpαta i,cg · IoU(ˆbi, bg)βta (setting
+αta = 0.5, βta = 6.0) and greedily assign each ground
+truth a unique top-1 winner i⋆(g) = arg maxi ti,g. Cru-
+cially, any non-winning sibling candidate i ̸= i⋆(g) that
+still overlaps bg with IoU(ˆbi, bg) ≥ τsib (τsib = 0.40) lies
+on the ambiguous boundary between positive object parts
+and duplicate detections; forcing it to 1 causes duplicate col-
+lapse, whereas forcing it to 0 suppresses recall. We therefore
+define a sibling-ignore mask mi,c ∈ {0, 1} that masks non-
+winning overlapping siblings (mi,cg = 0) while retaining
+background negatives (mi,c = 1, qi,c = 0) and assigning the
+unique winner i⋆(g) (mi⋆(g),cg = 1) a soft quality target:
+qi⋆(g), cg = IoU (ˆbi⋆(g), bg )γ , γ ∈ [0.75, 0.90]. (7)
+Step 2: Per-Class Focal Curvature Sufficient Statistics.
+Expanding focal-reweighted soft binary cross-entropy [12,
+17, 20] (with focal modulator frozen at ˆpi = σ(z0 i )) to
+second order around z0 i yields non-negative IRLS curvature
+weights ωi,c = mi,c
+⏐⏐qi,c − ˆpi,c ⏐⏐γf ˆpi,c(1 − ˆpi,c) ≥ 0 (γf =
+2.0). Across all NM candidates in Dcal, one forward pass
+accumulates Hc ∈ R(d+1)×(d+1) and gc ∈ Rd+1:
+Hc =
+∑
+i
+ωi,c¯hi¯h⊤ i ,
+gc =
+∑
+i
+mi,c
+⏐⏐qi,c − ˆpi,c ⏐⏐γf (qi,c − ˆpi,c)¯hi, (8)
+where ¯hi = [h⊤ i , 1]⊤ ∈ Rd+1 augments terminal features
+with a bias coordinate.
+Step 3: Empirical-Bayes Supercategory Shrinkage &
+4 × 4 Box Debiasing. Rare COCO categories (e.g., hair
+drier, toaster) exhibit noisy sample Hessians. Partitioning
+C = 80 classes into S = 12 MS COCO supercategories
+{Gs}12 s=1 with counts nc (¯ngeom = (∏ c nc)1/C), we apply
+James-Stein (JS) Empirical-Bayes shrinkage [11] to bias
+shifts ∆bc toward precision-weighted group means ¯µs(c):
+∆bJS c = (1 − κc)∆bc + κc¯µs(c), κc = κ0 ¯ngeom nc + ¯ngeom .
+(9)
+4
+
+===== PDF PAGE 5 =====
+Simultaneously, on winners i⋆(g) with clamped inverse-
+sigmoid boxes ui, ug ∈ R4, IR-BoxAffine solves
+(M ⋆ dist, d⋆ dist) = arg minM,d ∑ g IoU2 g ∥Mui⋆(g) + d −
+ug∥2 2 + λbox∥M − I4∥2 F and folds into (W ⋆ box, b⋆ box).
+Step 4: Zero-Parameter Pre-Postprocess Collision Gate.
+Detectors co-train auxiliary branches discarded at test time:
+YOLO26 co-trains a one-to-many (o2m) head alongside
+one-to-one (o2o), while EdgeCrafter/RF-DETR co-train
+decoder/Group-DETR [5] heads. On YOLO26, blending
+o2m into o2o re-introduces duplicates; instead, before top-
+Kdet selection (si = maxc σ(zo2o i,c )), we compute max higher-
+score overlap ρi = maxj:sj>si IoU(ˆbi, ˆbj) (max ∅ ≜ 0)
+and 3×3 peak indicator δi ∈ {0, 1}, gating asymmetrically:
+zgate i,c = zo2o i,c + γdn min ( 0, ∆zi,c )
++ γupI(ρi < τiou) δi max
+(
+0, ∆zi,c
+)
+,
+(10)
+where ∆zi,c = zaux i,c − zo2o i,c . Downward disagreement
+(∆zi,c < 0) unconditionally suppresses false positives,
+whereas upward rescue (∆zi,c > 0) fires only on isolated
+local peaks free of cross-object collisions (ρi < τiou), re-
+quiring zero trainable parameters and zero changes to stock
+post-processing.
+4.3. Inverse Reparameterization for Decoupled
+WSP
+To escape the Euclidean trap (G = IP ), IR-ODWSP lifts
+layers via four exact operators (Ek,Ck) (three below plus
+IR-BoxAffine; proofs in Sec. A):
+1. Moment-Decoupled Normalization (IR-AdaNorm)
+& Domain Adaptation. Extending AdaBN [18] to
+BatchNorm2d and LayerNorm (z = Norm(x; γ0, β0)),
+Enorm appends identity-initialized residual moments (µδ =
+0, σδ = 1 > 0):
+˜z = Norm(x; γ0, β0) − µδ
+σδ
+Cnorm
+−−−→ γ⋆ = γ0
+σδ
+, β⋆ = β0 − µδ
+σδ
+.
+(11)
+Given unlabeled target activations with channel mean ˆµ
+and variance ˆσ2, Empirical-Bayes shrinkage (ηbn ≪ 1) sets
+µδ = ηbn ˆµ and σδ =
+√
+(1 − ηbn)1 + ηbnclip(ˆσ2, 1 4, 4),
+enabling zero-label, zero-gradient adaptation folded into
+(γ⋆, β⋆).
+2. Spatial-Frequency Kernel Decoupling (IR-DCT). A
+K×K (K ≥ 3) kernel Wconv ∈ RCout×Cin×K×K entangles
+DC offsets, contours, and high-frequency noise. Using the
+orthonormal 2D-DCT basis {Φu,v}K−1 u,v=0 (⟨Φu,v, Φu′,v′⟩ =
+Algorithm 1 1.00× Folded IR-ODWSP (β = 0%)
+Require: Pretrained W0, optional prior Waux, calibration set Dcal,
+disjoint holdout Dhold; autograd off (∇ ≡ 0).
+Ensure: Edited native detector W ⋆ ∈ W (∆Params =
+0%, ∆FLOPs = 0%), calibrated subspace bank B, and gate
+ψ⋆.
+1: if Waux ̸= ∅ then ▷ Stage I: Cross-model symmetry alignment
+2: Align trunk & ontology heads of Waux to W0 via Procrustes
+SVD Q⋆ = UV ⊤ and row-RMS matching (Eq. (15)).
+3: end if
+4: Extract orthonormal basis Qproc from dormant co-trained heads
+(o2m / decoder / Group-DETR) and/or aligned Waux.
+5: Lift normalization, conv, readout, and box heads via ˜θ0 =
+E(W0) (Eqs. (11) to (13)). ▷ Stage II
+6: Run one forward pass on Dcal: assign Top-1 winners i⋆(g),
+build sibling-ignore mask mi,c and quality qi,c = IoUγ
+(Eq. (7)), and accumulate (Hc, gc, Σh) (Eq. (8)). ▷ Stage III
+7: for candidate (λ, η, κ0) in Leave-One-Scale-Out (LOSO) grid
+do
+8: Solve lifted ridge equations ∆˜θ⋆ c = ( ˜Hc + λI)−1˜gc; ap-
+ply 12-supercategory JS shrinkage (Eq. (9)) and 4 × 4 box
+debiasing.
+9: Collapse Wcand = C(˜θ0 + η∆˜θ⋆) (Eqs. (11), (12) and (14))
+and evaluate AP on Dhold (fallback W0). ▷ Stage IV
+10: end for
+11: Calibrate pre-postprocess collision gate ψ⋆ = (γdn, γup, τiou)
+(Eq. (10)) on Dhold; retain aligned Stiefel/group bank B; return
+(W ⋆,B, ψ⋆).
+δuu′δvv′), Edct splits Wconv into K2 frequency branches (4D
+outer product ⊗):
+Wconv =
+K−1∑
+u=0
+K−1∑
+v=0
+Au,v ⊗ Φu,v,
+Au,v = ⟨Wconv, Φu,v⟩ ∈ RCout×Cin.
+(12)
+Band-specific penalties λu,v (preserving DC (0, 0), amplify-
+ing mid-band shapes, damping Nyquist noise (K−1, K−1))
+induce Gdct E = ∑ u,v λu,v λ vec(Φu,v)vec(Φu,v)⊤ under
+Cdct({A⋆ u,v}) = ∑ u,v A⋆ u,v ⊗ Φu,v.
+3. Covariance-Preconditioned & Auxiliary Subspace Lift-
+ing (IR-PCA). Let Σh = 1 NM ∑ i hih⊤ i = UhΛhU ⊤ h
+be the feature covariance (W ⊤ cls,0Wcls,0 if N = 0). With
+1 ≤ r, rp ≤ d, Epca splits (Wcls,0, b0) into a core branch,
+top-r PCA branch, and orthonormal branch Qproc ∈ Rrp×d
+(QprocQ⊤ proc = Irp):
+˜z(h) = (Wcoreh + b0) + Wpca(Ppcah) + Bproc(Qproch),
+(13)
+with Wcore = Wcls,0, Wpca = 0, Bproc = 0, and Ppca =
+(˜Λh,r + ϵIr)1/2U ⊤ h,r (˜Λh,r = Λh,r/med(Λh,r)). With ¯JC =
+blkdiag(JC, 1), ˜Hc = ¯J ⊤ C Hc ¯JC, and ˜gc = ¯J ⊤ C gc (Eq. (8)),
+5
+
+===== PDF PAGE 6 =====
+solving in ∆˜θc = [∆Wcore,c, ∆Wpca,c, ∆Bproc,c, ∆bc]⊤ and
+collapsing b⋆ = b0 + ∆bJS and
+W ⋆ cls = Cpca(˜θ⋆) = W ⋆ core + W ⋆ pcaPpca + B⋆ procQproc (14)
+yields JCJ ⊤ C = Id + Uh,r(˜Λh,r + ϵIr)U ⊤ h,r + Q⊤ procQproc,
+amplifying high-SNR semantic and dormant subspaces while
+damping noise.
+4.4. Full IR-ODWSP Algorithm
+Single-Model WSP. When only W0 is available
+(Waux = ∅), Qproc in Eq. (13) is constructed by SVD-
+orthonormalizing the row space of W0’s dormant co-trained
+heads (o2m towers in YOLO26; decoder 0 . . . L−2 or 12
+Group-DETR encoder heads in EdgeCrafter/RF-DETR)
+aligned onto the primary readout via orthogonal Procrustes.
+Cross-Model Orthogonal Procrustes WSP. Given prior
+WO365, naive interpolation (1 − α)WO365 + αW0 [38] fails
+when channels differ by Q ∈ O(din) across disjoint/drifted
+basins (Sec. C.2). Reshaping shared layers as M0, M1 ∈
+Rdout×din, we align M0 (WO365) to M1 (W0) over O(din) via
+Procrustes [27] (M ⊤ 0 M1 = UΣV ⊤) and row-RMS match-
+ing:
+Q⋆ = arg min
+Q∈O(din)
+∥M0Q − M1∥F = UV ⊤,
+ˆM0 = diagi
+( ∥(M1)i,:∥2
+∥(M0Q⋆)i,:∥2 + ϵ
+)
+M0Q⋆,
+(15)
+interpolating Mmix(α) = diagi
+(
+∥(M1)i,:∥2/(∥~M(α)i,:∥2 +
+ϵ)
+)~M(α) with ~M(α) = (1 − α)ˆM0 + αM1, while matched
+365-to-80 ontology rows define Qproc in Eq. (13).
+4.5. Latency-Budget-Aware Graph-Expansion In-
+ference
+While β = 0% algebraic collapse C (Algorithm 1)
+preserves bit-identical 1.00× native latency T0, practi-
+cal deployments specify customizable latency budgets
+β ∈ [−100%, +100%]—either expanding bounded compute
+(β > 0%, up to unconstrained IR-ODWSP+) for higher ac-
+curacy or contracting compute (β < 0%) under tighter hard-
+ware deadlines—without training new weights. Crucially,
+naively expanding multi-view or multi-head graphs degrades
+compiled TensorRT efficiency due to L2 SRAM cache
+thrashing at batch Bbat=8, unfused TopK/Scatter epi-
+logues, and stream serialization (Sec. C.4). Letting d0 denote
+the native 1.00× graph with official hardware compilation
+speedup SCG,b(d0) ≜ TPT(d0)/TCG,b(d0) (b ∈ {1, 8}), we
+formulate latency-budget-aware graph selection on disjoint
+Algorithm 2 IR-ODWSP-DYN: Latency-Budget-Aware
+Dual-Stream Dynamic-Graph Inference
+Require: Calibrated (W ⋆,B) from Algorithm 1, latency budget
+β ≥ 0, tolerance ϵ, holdout Dhold, input x ∈ RBbat×3×H⋆×W ⋆ .
+Ensure: Zero-NMS detections ˆY ∈ RBbat×300×6 with T ≤
+(1+β)T0 and ρ1, ρ8 ≥ 1−ϵ.
+Offline Zero-Retraining Configuration (once per β):
+1: Instantiate modular sub-engines (Epri, Eaux, Econs) from
+(W ⋆,B) using fused custom IPluginV3 stems and consen-
+sus ops.
+2: Bind (Epri, Eaux) to disjoint execution workspaces on parallel
+CUDA streams (s1, s2) synchronized via static cudaEvent
+fork-join capture into g ∈ P Dyn; select g⋆(β) via Eq. (16) on
+Dhold.
+Online Inference Execution (0 Host Sync, 0 External NMS):
+3: if g⋆(β) = d0 then return E0(x) ▷ β=0% native 1.00×
+path
+4: end if
+5: for L2-resident sub-batch x(c) of size Bchunk = min(Bbat, 4)
+do
+6: Record fork event efork on s1; launch primary Stiefel/13-
+Group stem Epri(x(c)) on s1.
+7: Wait efork on s2; concurrently execute single-read
+warped/flipped auxiliary branch Eaux(x(c)) on s2 and record
+ejoin.
+8: Wait ejoin on s1; run single-kernel SRAM/warp 1-to-1 con-
+sensus Econs (peak-protected grid warp on CNNs or IoU-gated
+query fusion + bitonic TopK(300) on DETRs) on s1.
+9: end for
+10: return concatenated ˆY ∈ RBbat×300×6.
+holdout Dhold:
+g⋆(β) = arg max
+g∈P(W ⋆,B)
+APhold(g)
+s.t. T (g) ≤ (1 + β) T0,
+ρb(g) ≜ SCG,b(g) SCG,b(d0) ≥ 1 − ϵ, ∀b ∈ {1, 8},
+(16)
+where every candidate expanded graph g ∈ P(W ⋆,B) is as-
+sembled directly from the WSP-calibrated weights (W ⋆,B)
+without retraining any parameters and fuses predictions in
+1-to-1 slot correspondence with zero external NMS/WBF.
+To satisfy Eq. (16) while adapting to distinct deployment
+scenarios—spanning low-latency streaming environments
+that exploit concurrent multi-stream SM utilization and
+strict single-artifact runtimes requiring zero multi-engine
+scheduling—we co-design custom Tensor-Core GEMM and
+SRAM warp-consensus TensorRT 11.4 IPluginV3
+kernels (Sec. B) and propose both a dynamic-graph (IR-
+ODWSP-DYN) and a static-graph (IR-ODWSP-SG) ex-
+pansion algorithm:
+1. Latency-Budget-Aware Dual-Stream Dynamic-Graph
+Inference (IR-ODWSP-DYN, Algorithm 2). When low-
+6
+
+===== PDF PAGE 7 =====
+latency single-frame streaming (Bbat=1) leaves GPU SMs
+under-utilized on compact detectors, executing a second
+spatial/Stiefel branch sequentially inside one stream wastes
+idle compute. IR-ODWSP-DYN (Algorithm 2) parti-
+tions the calibrated WSP graph into GPU-resident pri-
+mary and auxiliary sub-engines assigned to disjoint mem-
+ory workspaces on two concurrent CUDA streams (s1, s2)
+captured via static cudaEvent fork-join dependencies
+into a single cudaGraph t. Single-read dual-view pre-
+processing plugins eliminate intermediate global-memory
+tensor writes, while custom warp-tiled grid consensus (on
+YOLO26) and SRAM-resident IoU-matched query consen-
+sus (on EdgeCrafter/RF-DETR) fuse multi-branch outputs
+into 300 1-to-1 detections in a single kernel (1.34×–2.35×
+faster than standard TensorRT lowering).
+2. Latency-Budget-Aware Monolithic Single-Engine
+Static-Graph Inference (IR-ODWSP-SG, Algorithm 3).
+For strict single-artifact deployment (nengines=1, zero multi-
+engine management), IR-ODWSP-SG (Algorithm 3) com-
+piles 100% of view synthesis, shared-backbone Stiefel/13-
+Group fan-out, and custom IPluginV3 consensus (x ∈
+RBbat×3×H⋆×W ⋆ ↦→ ˆY ∈ RBbat×300×6) into one Strongly-
+Typed FP16 ICudaEngine. Three compiler co-design
+mechanisms guarantee both FP16 parity (0.01–0.07 AP vs.
+FP32) and ρb ≥ 1 − ϵ: (i) horizontally fusing dual-basin
+readout convolutions while replacing per-anchor FP32 Pow
+gates with nested Sqrt algebraic equivalents; (ii) split-
+ting multi-scale ViT-DETR encoder memory per pyra-
+mid level prior to attention value projection to prevent
+TensorRT transpose-peephole corruption; and (iii) en-
+capsulating dual 2×(Bbat/2) execution contexts inside one
+CUDAGraph at Bbat=8 so multi-view working sets remain
+strictly inside GPU L2 SRAM. When the deployment envi-
+ronment permits either paradigm, IR-ODWSP-AUTO se-
+lects arg maxg∈{IR-ODWSP-DYN,IR-ODWSP-SG} APhold(g) on
+Dhold (controlled ablations over alternative static/dynamic
+topologies in Sec. C.4).
+3. Zero-Gradient Negative-Budget Contraction via
+Closed-Form Subgraph Bridges (β ∈ [−100%,−10%]).
+When β < 0%, native d0 exceeds the hard wall-clock budget
+(1 + β)T0 and leaves the feasible set. We construct a fam-
+ily of single-engine static contracted subgraphs P−(W ⋆,B)
+spanning: (i) single-head inference pruning (e.g., fusing
+Conv+BN and pruning auxiliary o2m or multi-group train-
+ing branches) paired with spatial resolution contraction; and
+(ii) topological layer bypass (e.g., bypassing the bidirec-
+tional PAN neck on YOLO26, truncating decoder layers
+from L → 1 or 0 on EdgeCrafter and RF-DETR, and shallow
+backbone truncation down to the β = −100% zero-compute
+null boundary). Naively bypassing intermediate neck or
+decoder blocks collapses accuracy because intermediate acti-
+Algorithm 3 IR-ODWSP-SG: Latency-Budget-Aware
+Monolithic Single-Engine Static-Graph Inference
+Require: Calibrated (W ⋆,B) from Algorithm 1, latency budget
+β ≥ 0, tolerance ϵ, holdout Dhold, input x ∈ RBbat×3×H⋆×W ⋆ .
+Ensure: Single-engine ICudaEngine detections
+ˆY ∈ RBbat×300×6 with T ≤ (1+β)T0 and ρ1, ρ8 ≥ 1−ϵ.
+Offline Monolithic Engine Compilation (once per β):
+1: Construct constant-shape graph G(x) from (W ⋆,B) via
+horizontal multi-head conv fusion, nested-Sqrt precision-
+safe gates, split-first decoder value projection, and custom
+IPluginV3 Tensor-Core proposal / SRAM consensus nodes
+(0 dynamic shapes).
+2: Compile G into one Strongly-Typed FP16 TensorRT
+ICudaEngine ESG (surgical FP32 guards on
+LayerNorm/GridSample reductions only); capture
+L2-chunked CUDAGraph ΓSG and select g⋆(β) via Eq. (16)
+on Dhold.
+Online Single-Launch Replay (1 Engine, 0 External NMS):
+3: if Bbat ≤ 4 or single-view topology then
+4: Replay monolithic ΓSG(x) ↦→ ˆY in a single
+cudaGraphLaunch.
+5: else▷ Dual-context L2-resident 2×(Bbat/2) capture inside ΓSG
+6: Replay ΓSG executing ESG(x1:Bbat/2) and
+ESG(xBbat/2+1:Bbat) within L2 SRAM capacity in one
+cudaGraphLaunch.
+7: end if
+8: return ˆY ∈ RBbat×300×6.
+vations no longer match the frozen detection head’s expected
+feature basis and variance scale. To bridge bypassed layers
+with zero backpropagation, we fit a closed-form Moment-
+Matched Foreground-Weighted Ridge (MM-FW-Ridge)
+linear projection P ⋆ br = diag(σY /σˆY ) Y ⊤ΩX(X⊤ΩX +
+λbrI)−1 ∈ Rdout×din strictly on forward calibration activa-
+tions from Dcal (weighting foreground-active spatial/query
+tokens via Ω and restoring target channel moments), then se-
+lect g⋆(β) = arg maxg∈P−:T(g)≤(1+β)T0 APhold(g) strictly
+on disjoint Dhold (Sec. C.5).
+5. Experimental Setup
+Datasets and Evaluation Protocol. We evaluate in-
+distribution (ID) detection on MS COCO 2017 [19], split-
+ting train2017 into forward-only calibration folds and
+a disjoint 3,000-image holdout Dhold while evaluating
+val2017 blindly. Zero-shot OOD generalization is tested
+directly on COCO-O [22] across six style and weather shifts
+with zero target exposure, alongside label-free weather adap-
+tation and corruption repair (Sec. B.1).
+Detector Families. Across 17 checkpoints (26 single-
+and cross-model settings), we span three end-to-end
+paradigms: (1) YOLO26 [15] (N–X), native NMS-free
+one-to-one CNNs; (2) EdgeCrafter (ECDet) [21] (S–
+7
+
+===== PDF PAGE 8 =====
+Table 1. Main comparison across 3 families and 17 scales on MS COCO [19] val2017 (ID) and Zero-Shot COCO-O [22] (6-domain
+mAP). O365→COCO denotes Objects365 [28]→COCO weights. All 1.00× methods (incl. Van. WSP adapted from [30]) add zero
+parameters, FLOPs, or latency (colors reflect 3-decimal AP, Tab. S3; edited parameter counts and ratios in Tab. S4); †IR-ODWSP+ denotes
+the unconstrained multi-subspace upper bound (Tab. 2).
+In-Distribution: MS COCO [19] val2017 (AP / Small APs) Zero-Shot OOD: COCO-O [22] (6-Domain mAP)
+Family Model Par. FLOPs Official Van. WSP OD-WSP IR-ODWSP IR-ODWSP IR-ODWSP+ † Official Van. WSP OD-WSP IR-ODWSP IR-ODWSP+ †
+(M) (G) (AP / APs) (1.00×) (1.00×) (Pure 0%) (1.00×) (Unconstr.) (1.00×) (1.00×) (1.00×) (Unconstr.)
+YOLO26 [15]
+(o2o)
+N 2.57 6.1 40.07 / 19.74 39.99 40.08 40.11 40.15 / 20.03 42.57 18.39 18.41 18.39 18.42 20.25
+S 10.01 22.8 47.79 / 29.16 47.77 47.76 47.85 47.90 / 29.47 49.89 24.41 24.48 24.41 24.50 26.19
+M 21.90 75.0 52.50 / 36.25 52.43 52.52 52.52 52.59 / 36.47 53.97 27.50 27.53 27.50 27.54 29.34
+L 26.30 93.4 54.35 / 37.88 54.27 54.36 54.37 54.51 / 38.15 55.45 29.54 29.54 29.76 29.62 30.77
+X 58.99 208.9 56.88 / 41.44 56.83 56.91 56.91 56.92 / 41.54 57.68 32.66 32.69 32.66 32.75 33.80
+ECDet [21]
+(COCO)
+S 9.88 50.1 51.71 / 32.26 51.70 51.67 51.73 51.73 / 32.30 53.25 30.08 30.10 29.97 30.08 31.71
+M 19.43 85.7 54.22 / 35.86 54.22 54.22 54.22 54.22 / 35.89 55.51 35.32 35.34 35.32 35.35 36.79
+L 32.97 148.3 56.99 / 38.70 56.99 56.99 56.99 56.99 / 38.68 58.37 43.78 43.78 43.78 43.76 44.62
+X 49.94 208.9 57.86 / 38.57 57.86 57.89 57.89 57.89 / 38.63 59.19 45.21 45.22 45.37 45.37 46.65
+ECDet [21]
+(O365→
+COCO)
+S 9.88 50.1 53.53 / 35.11 53.56 53.53 53.58 53.58 / 35.15 55.03 31.11 31.11 31.11 31.14 33.04
+M 19.43 85.7 56.75 / 38.93 56.75 56.75 56.76 56.76 / 38.92 58.14 37.55 37.55 37.55 37.55 38.93
+L 32.97 148.3 59.04 / 42.08 59.03 59.04 59.05 59.05 / 42.09 60.31 45.18 45.18 45.19 45.21 46.51
+X 49.94 208.9 59.87 / 42.35 59.86 59.85 59.90 59.90 / 42.43 61.10 47.32 47.35 47.39 47.34 48.54
+RF-DETR [26]
+N 30.47 31.9 48.41 / 25.32 48.39 48.47 48.49 48.49 / 25.43 54.63 30.12 30.09 30.13 30.10 33.58
+S 32.11 59.6 52.94 / 31.74 52.94 52.96 53.00 53.00 / 31.88 57.65 31.89 31.86 32.01 32.06 34.29
+M 33.69 78.6 54.75 / 35.95 54.74 54.88 54.91 54.91 / 36.19 58.68 32.44 32.42 32.51 32.70 34.15
+L 33.93 125.1 56.53 / 38.95 56.52 56.56 56.61 56.61 / 39.13 59.11 32.57 32.61 32.42 32.44 33.27
+17-Model Mean (∆ vs. Official) 53.78 / 35.31 −0.020 +0.014 +0.042 +0.061 / +0.123 +2.138 33.83 +0.012 +0.023 +0.052 +1.610
+X), distilled hybrid ViT-DETRs covering pure COCO
+and O365 [28]→COCO fine-tuned tracks; and (3) RF-
+DETR [26] (N–L), DINOv2 [24] multi-scale Deformable
+DETRs (specifications in Tab. 1 and Sec. B.1).
+Experimental Setup and Baselines. Offline WSP synthe-
+sis used Gemini 4; calibration and inference run determin-
+istically in PyTorch (PT) and TensorRT 11.4 FP16 (TRT +
+CUDAGraph) on NVIDIA RTX PRO 6000 GPUs (0 run-
+time LLM calls). At β = 0% (1.00× cost, ∇ ≡ 0), we
+compare Official, Vanilla WSP (adapted from [30]), OD-
+WSP, collapsed IR-ODWSP (Pure 0%), and IR-ODWSP
+(1.00×) (+o2m gate on YOLO26). To verify that our
+latency-budget-aware framework applies across every ar-
+chitecture and model scale (Secs. C.3 and 6.1), we evaluate
+IR-ODWSP-DYN (Algorithm 2), IR-ODWSP-SG (Algo-
+rithm 3), and IR-ODWSP-AUTO on each of the 17 detectors
+under budgets β ∈ {+10%, +20%, . . . , +100%} against
+multi-scale + flip Official TTA with and without NMS.
+6. Experimental Results
+6.1. Main Results Across Detectors and Scales
+Table 1 evaluates all 17 detectors across YOLO26 (N–X),
+EdgeCrafter (COCO / O365→COCO, S–X), and RF-DETR
+(N–L) on MS COCO val2017 (AP / APs) and zero-shot
+COCO-O 6-domain mAP (26/26 results in Sec. C).
+Breaking the 1.00× Ceiling & Head-DoF Scaling.
+Vanilla WSP degrades 13/17 converged detectors (Tab. 1),
+confirming that isotropic spectral truncation and binary ridge
+updates disrupt calibrated foreground-background decision
+boundaries in end-to-end heads. Set-prediction reformu-
+lation (OD-WSP) reverses this negative trend on average
+yet stalls inside narrow Euclidean valleys on heavily dis-
+tilled models such as EdgeCrafter. Lifting into decoupled
+subspaces breaks this ceiling: pure collapsed IR-ODWSP
+(Pure 0%) already yields 17/17 non-negative improvements
+(+0.042 AP), and full 1.00× IR-ODWSP achieves strictly
+positive blind gains across all 26/26 single- and cross-model
+settings (100%, up to +0.16 AP; +2.14 AP mean in uncon-
+strained IR-ODWSP+), scaling monotonically with readout
+degrees of freedom from compact O365→COCO to multi-
+scale RF-DETR and YOLO26 heads.
+Curvature Starvation & Zero-Shot Generalization. At
+native single-scale resolution, IR-ODWSP boosts small-
+object APs at 2×–3× the rate of overall AP (+0.123 vs.
++0.061 AP, up to +0.31 APs, Fig. 4(b)), uncovering cross-
+scale curvature starvation: high-energy stride-32 activa-
+tions dominate pooled Euclidean outer products and starve
+faint stride-8 features until IR-PCA/DCT preconditioning
+(Fig. S1(a)) equalizes cross-pyramid SNR alongside col-
+lision gating. Moreover, consistent with effective robust-
+ness [31], over 85% of 17-model ID gains transfer zero-shot
+to COCO-O [22] (Fig. 4(a)), as Empirical-Bayes updates
+sharpen structural contours over source texture while mo-
+ment/DCT recalibration repairs fog and corruptions label-
+free (Fig. S1(b), Sec. C).
+Latency-Budget-Aware Deployment Across Architec-
+tures & Scales vs. Official TTA. To verify that practition-
+ers can customize bidirectional latency budgets to determine
+the optimal deployed model across diverse architectures and
+scales without retraining any weights, Tab. 2 evaluates both
+closed-form bridged subgraph contraction (β ≤ −10%; full
+−10% to −100% continuum in Sec. C.5) and graph expan-
+8
+
+===== PDF PAGE 9 =====
+Table 2. Latency-budget-aware deployment without retraining across all 3 architectures and 17 scales on MS COCO [19] (ID AP) and
+Zero-Shot COCO-O [22] (OOD mAP). Both PyTorch and TensorRT (TensorRT 11.4 FP16 + CUDAGraph) report unified single-image
+streaming (B=1) GPU-resident latencies (ms/img) measured sequentially under zero cross-GPU contention. Applying closed-form bridged
+subgraph contraction (β ≤ −10%) and Algorithms 2 and 3 (β ∈ {+10%, +50%, +100%}) to each detector requires zero weight retraining
+and zero external NMS/WBF (batched B=8 latencies, speedup-retention ratios ρb, and full 11-tier positive/negative continuums in Secs. C.3
+to C.5).
+Ext. PyTorch (B=1) TensorRT (B=1) 17-Model Avg Family MS COCO AP
+Deployed Model / Custom Budget β NMS ms ∆Time ms ∆Time COCO ID COCO-O Y26 EC ECO→C RF
+Official (1.00×, β=0%) No 8.07 0.0% 2.22 0.0% 53.78 33.83 50.32 55.19 57.30 53.16
+IR-ODWSP (1.00× Folded, Algorithm 1) No 8.57 +8.9% 2.25 +2.8% 53.84 33.88 50.42 55.21 57.32 53.25
+Official TTA (0-Post) No 55.10 +586% 15.72 +592% 16.76 15.38 17.80 15.75 16.80 16.43
+Official TTA (NMS) Yes 57.30 +616% 19.03 +854% 54.98 35.77 51.99 55.87 57.89 54.94
+IR-ODWSP (Contraction, β ≤ −10%) No 7.05 −14.5% 1.78 −17.3% 51.62 33.48 47.61 53.75 55.84 50.29
+IR-ODWSP-DYN (Algorithm 2, β ≤ +10%) No 9.26 +16.5% 2.29 +4.1% 54.08 33.94 50.70 55.28 57.33 53.84
+IR-ODWSP-DYN (Algorithm 2, β ≤ +50%) No 15.20 +85% 3.03 +33% 54.68 34.27 50.95 55.46 57.44 55.78
+IR-ODWSP-DYN (Algorithm 2, β ≤ +100%) No 13.84 +72% 3.65 +54% 54.79 34.21 50.95 55.61 57.70 55.84
+IR-ODWSP-SG (Algorithm 3, β ≤ +10%) No 8.97 +11.0% 2.29 +3.8% 54.04 33.94 50.57 55.28 57.33 53.84
+IR-ODWSP-SG (Algorithm 3, β ≤ +50%) No 11.02 +34% 2.64 +19% 54.53 33.95 50.62 55.28 57.35 55.84
+IR-ODWSP-SG (Algorithm 3, β ≤ +100%) No 12.69 +58% 3.91 +69% 54.83 34.18 51.07 55.64 57.70 55.84
+IR-ODWSP-AUTO (β ≤ +100%) No 12.69 +58% 3.74 +62.6% 54.83 34.18 51.07 55.64 57.70 55.84
+IR-ODWSP+ (Unconstrained Best) No 291.6 36.1× 208.8 94.2× 55.91 35.44 51.91 56.58 58.64 57.52
+sion (Algorithms 2 and 3, β ∈ {+10%, +50%, +100%})
+across all 17 checkpoints under unified B=1 PyTorch (PT)
+and streaming TensorRT 11.4 FP16 (B=1, +CUDAGraph)
+latencies: (0) under negative budgets, β ≤ −10% cuts
+streaming TRT B=1 latency to 1.78 ms (−17.3%) and PT
+latency to 7.05 ms (−14.5%) while retaining 51.62 AP ID
+and 33.48 mAP zero-shot COCO-O, and every family’s
+second-smallest scale offers reduced-budget options sur-
+passing its native smallest model in both PT speed and
+AP (plus batched TRT B=8 retaining 44.37 AP [82.3%]
+at −50%, Sec. C.5); (1) whereas unmodified Official TTA
+(0-Post) collapses without external NMS, Soft-NMS [3],
+or WBF [29] (−37.0 AP) and Official TTA (NMS) incurs
+8.6× higher TRT B=1 latency (19.03 ms), at β ≤ +10%
+(9.26/8.97 ms PT, 2.29/2.29 ms TRT B=1), IR-ODWSP-
+DYN and IR-ODWSP-SG immediately lift 17-model ac-
+curacy to 54.08/54.04 AP ID (+0.30/+0.26 AP; up to
++1.12 AP on RF-DETR-N and +0.67 AP on YOLO26-
+N); (2) at β ≤ +50%, IR-ODWSP-DYN (15.20 ms PT,
+3.03 ms TRT B=1) reaches 54.68 AP (+0.90 AP mean),
+with RF-DETR (55.78 AP at 1.39 ms) already surpassing
+9.5×-slower Official TTA (NMS) (54.94 AP) at zero exter-
+nal post-processing; and (3) at β ≤ +100%, monolithic
+single-engine IR-ODWSP-SG (12.69 ms PT, 3.91 ms TRT
+B=1, 54.83 AP), dual-stream IR-ODWSP-DYN (13.84 ms
+PT, 3.65 ms TRT B=1, 54.79 AP), and holdout-selected
+IR-ODWSP-AUTO (12.69 ms PT, 3.74 ms TRT B=1,
+54.83 AP) scale 17-detector mean AP 100% monotonically
+across all 10 positive budget transitions (5.1× faster than
+Official TTA), overtaking Official TTA’s 17-model mean
+by β ≤ +200% and peaking at 55.91 AP ID (+2.14 AP)
+Table 3. Controlled ablations AB2 (6-stage cumulative de-
+composition, 6-model mean) and AB3 (Riemannian metric
+vs. random overparameterization control, 6-model mean) on
+MS COCO [19] (∆ID) and COCO-O [22] (∆OOD).
+AB2: Set-Pred. Stages AB3: Metric vs. Random Control
+Stage ∆ID ∆OOD Expansion Diff vs. IP ∆ID ∆OOD
+S1: Bin. IoU≥.5 −13.92 −6.63 M1: Native IP 0 +.008 +.004
+S2: +Top-1/Sib. +0.011 −0.009 M2: 2× Split < 10−7 +.008 +.004
+S3: +Soft-IoU +0.010 −0.016 M3: Haar O(P ) < 2·10−9 +.008 +.004
+S4: +JS & Box +0.011 −0.011 M4: Rand. Stief. non-zero +.006 +.008
+S5: +IR (Pure 0%) +0.064 +0.047 M5: IR-AdaNorm non-zero +.012 +.005
+S6: +Coll. Gate +0.088 +0.071 M6: IR-DCT non-zero +.025 −.013
+/ 35.44 mAP OOD (+1.61 mAP) in unconstrained IR-
+ODWSP+; batch B=8 latencies, speedup-retention ratios,
+and complete 11-tier positive and negative continuums are
+in Secs. C.3 to C.5.
+6.2. Ablation Studies
+We conduct three core controlled ablation suites (AB1–
+AB3; cross-basin symmetry ablation AB4 in Sec. C.2 and
+inference-graph co-design ablations in Sec. C.4), select-
+ing all hyperparameters strictly on the 3,000-image hold-
+out Dhold and evaluating blindly on COCO val2017 and
+COCO-O (Figs. 3 and 4, Tab. 3).
+1. Sample Scaling & Super-Additive Synergy (AB1).
+Figure 3(a) shows forward calibration scaling monotonically
+from 0 to 118k images without overfitting while Vanilla
+WSP stays flat or negative. In the 2×2×2 factorial across
+8 settings (Fig. 3(b)), IR with binary targets yields zero
+net gain and Euclidean OD-WSP yields marginal progress,
+9
+
+===== PDF PAGE 10 =====
+Figure 3. Sample scaling and controlled ablations (AB1–AB3) on MS COCO [19] and COCO-O [22]. (a) Forward calibration scaling
+(0–118k images, incl. 600-img dev). (b) AB1 2×2×2 factorial showing super-additive IR×OD synergy. (c) AB2 6-stage rescue from
+−13.9 AP naive binary collapse (S1) to S6. (d) AB3 Haar-O(P ) invariance vs. structured IR-DCT (3.1× gain).
+whereas IR + OD produces a six-fold super-additive leap
+(+0.055 AP synergy): set-prediction targets identify the true
+ascent direction while G−1 E steers updates along high-SNR
+principal axes rather than background noise.
+2. Anatomy of Duplicate Collapse & Collision Gating
+(AB2). Disabling holdout fallback at S1 (Tab. 3, Fig. 3(c))
+exposes naive binary WSP’s failure (−13.9 AP 6-model
+mean: −39.7/−43.7 AP on dense YOLO26-S/M vs. ∼0 AP
+DETR stall), as pooled IoU ≥ 0.50 targets drive 5–15 neigh-
+boring anchors per object toward 1 simultaneously. Top-1
+exclusivity and sibling masking (S2) eliminate this collapse
+while S3–S4 stay capped near +0.010 AP under Euclidean
+trapping (G = IP ); IR preconditioning (S5, Fig. S1(a))
+unlocks a 6× pure-weight leap across ID and OOD, and
+asymmetric collision gating (S6) yields consistent gains
+over stock across every YOLO26 scale (Tab. S5, Sec. C).
+3. Ruling Out Overparameterization Artifacts (AB3).
+Do IR-ODWSP’s gains merely reflect temporary overpa-
+rameterization during editing? Table 3 (AB3, Fig. 3(d))
+refutes this hypothesis at machine precision: under an iden-
+tical hyperparameter grid, an isometric 1√ 2 2× branch split
+(M2, < 10−7) and a full-rank Haar-random orthogonal ro-
+tation Q ∈ O(P ) (M3, < 2×10−9) fold back to native Eu-
+clidean weights, empirically verifying Proposition 1, while
+random Stiefel branches (M4) actually underperform native
+editing. Gains emerge exclusively under structured operators
+(IR-AdaNorm M5 and IR-DCT M6, 3.1× ID gain, with
+standalone natural-spectrum specialization resolved once
+paired with IR-AdaNorm/JS), proving improvement stems
+from anisotropic curvature GE.
+6.3. Qualitative Analysis
+Complementing the duplicate-collapse comparison in
+Fig. 1(c), Fig. 5 visualizes real predictions across scale and
+domain shifts: (1) on urban scenes (Fig. 5a–c), naive binary
+WSP triggers crowd duplicate FPs whereas IR-ODWSP’s
+PCA/DCT decoupling recovers small distant objects (traf-
+fic light) missed by the official model at native 640 resolu-
+tion; and (2) under zero-shot COCO-O Sketch (Fig. 5d–f),
+Figure 4. Zero-shot COCO-O [22] and small-object (APs) gains.
+(a) Per-domain COCO-O AP across all 6 shifts on ECDet-COCO-
+X [21]. (b) Disproportionate 1.00× APs boosts vs. overall AP
+across YOLO26 [15] and RF-DETR [26] (N–L).
+Weather (Fig. 5g–i), and Handmake (Fig. 5j–l) shifts, 1.00×
+IR-ODWSP recovers stylized contours while eliminating
+fog hallucinations and painted-screen person false positives
+across architectures (Sec. D).
+7. Conclusions
+We investigated why gradient-free Weight-Space Program-
+ming stalls or collapses on object detectors, identifying
+duplicate avalanches under set prediction and Euclidean
+trapping in compact parameterizations. Inverting structural
+reparameterization via exact lifts (E,C), IR-ODWSP in-
+duces a task-aligned Riemannian metric GE = (JCJ ⊤ C )−1 at
+zero overhead, delivering universal 26/26 blind MS COCO
+gains across 17 detectors, 2×–3× faster small-object APs
+scaling, zero-shot COCO-O transfer, zero-image repair,
+label-free weather adaptation, and Cross-Basin Procrustes
+alignment. Furthermore, without retraining weights, IR-
+ODWSP enables customizable bidirectional latency bud-
+gets (β ∈ [−100%, +100%]) across closed-form bridged
+subgraph contraction, dual-stream dynamic (IR-ODWSP-
+DYN), and single-engine TensorRT+CUDAGraph static
+(IR-ODWSP-SG) inference—retaining 51.62 AP under
+≤ −10% contraction and scaling monotonically across posi-
+tive budgets to 54.83 AP at ≤ +100% (3.74 ms TRT B=1)
+and 55.91 AP (+2.14 AP) / 35.44 mAP (+1.61 mAP) in IR-
+ODWSP+. More broadly, lifting converged networks into
+decoupled coordinates offers a general zero-gradient path-
+way for post-deployment calibration and hardware-native
+customization across vision.
+10
+
+===== PDF PAGE 11 =====
+Figure 5. Qualitative comparisons across YOLO26-S [15], EdgeCrafter-X [21], and RF-DETR-M [26] (emerald solid: TP; crimson
+dashed: FP; amber dotted: missed GT). (a–c) COCO [19] val2017: IR-ODWSP recovers distant small traffic light while naive binary
+WSP triggers crowd FPs. (d–f) COCO-O [22] Sketch: IR-ODWSP recovers stylized knife (FP = 0) vs. 187 binary WSP FPs. (g–i)
+Weather: 1.00× IR-ODWSP removes fog train hallucinations. (j–l) Handmake: 1.00× IR-ODWSP suppresses painted-screen person FPs
+(TP = 3/3, FP = 0; 6-domain gallery in Fig. S7).
+Acknowledgments
+This work was supported in part by Academia Sinica un-
+der Grant AS-IAIA-114-M11 and by the National Science
+and Technology Council (NSTC), Taiwan, under Grant
+NSTC115-2628-E-001-002-. The authors also wish to
+thank the National Center for High-performance Computing
+(NCHC) for providing computational and storage resources.
+LLM Usage Statement
+In accordance with the CVPR 2027 Author Guidelines,
+we disclose the use of large language models (LLMs) and
+generative AI tools in this work. Specifically, Gemini 4 was
+used as the Weight-Space Programming (WSP) [30] agent
+for weight-space diagnosis, inverse-reparameterization
+operator synthesis, experiment orchestration, figure-plotting
+scripts, bibliography verification, and manuscript drafting
+and refinement; in addition, a generative image model was
+used strictly to render non-empirical conceptual icons inside
+the schematic diagrams of Fig. 1(a) and Fig. 2. No genera-
+tive AI tools were used to synthesize benchmark images,
+detector predictions, or quantitative metrics: all forward
+inference passes, closed-form weight updates, mathematical
+proofs (Proposition 1 and Sec. A), numerical evaluations
+across MS COCO [19] and COCO-O [22], and qualitative
+detection visualizations (Fig. 1(c), Fig. 5, and Fig. S7) were
+executed deterministically in PyTorch and TensorRT 11.4
+FP16 on NVIDIA RTX PRO 6000 GPUs. The authors
+have thoroughly verified all mathematical derivations,
+code, citations, and experimental results, and take full re-
+sponsibility for all contents and scientific claims of this paper.
+References
+[1] Samuel K. Ainsworth, Jonathan Hayase, and Siddhartha Srini-
+vasa. Git Re-Basin: Merging models modulo permutation
+symmetries. In International Conference on Learning Repre-
+sentations (ICLR), 2023. 2
+[2] Shun-ichi Amari. Natural gradient works efficiently in learn-
+ing. Neural Computation, 10(2):251–276, 1998. 3
+[3] Navaneeth Bodla, Bharat Singh, Rama Chellappa, and
+Larry S. Davis. Soft-NMS — Improving object detection with
+one line of code. In Proceedings of the IEEE International
+Conference on Computer Vision (ICCV), pages 5562–5570,
+2017. 9, S15
+[4] Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nicolas
+Usunier, Alexander Kirillov, and Sergey Zagoruyko. End-to-
+end object detection with transformers. In European Confer-
+ence on Computer Vision (ECCV), pages 213–229, 2020. 1,
+2
+[5] Qiang Chen, Xiaokang Chen, Jian Wang, Shan Zhang, Kun
+Yao, Haocheng Feng, Junyu Han, Errui Ding, Gang Zeng,
+and Jingdong Wang. Group DETR: Fast DETR training
+with group-wise one-to-many assignment. In Proceedings of
+the IEEE/CVF International Conference on Computer Vision
+(ICCV), pages 6633–6642, 2023. 5, S2
+[6] Xiaohan Ding, Yuchen Guo, Guiguang Ding, and Jungong
+Han. ACNet: Strengthening the kernel skeletons for powerful
+CNN via asymmetric convolution blocks. In Proceedings of
+the IEEE/CVF International Conference on Computer Vision
+(ICCV), pages 1911–1920, 2019. 3
+[7] Xiaohan Ding, Xiangyu Zhang, Jungong Han, and Guiguang
+Ding. Diverse branch block: Building a convolution as an
+Inception-like unit. In Proceedings of the IEEE/CVF Confer-
+ence on Computer Vision and Pattern Recognition (CVPR),
+pages 10886–10895, 2021. 2, 3
+[8] Xiaohan Ding, Xiangyu Zhang, Ningning Ma, Jungong Han,
+Guiguang Ding, and Jian Sun. RepVGG: Making VGG-style
+11
+
+===== PDF PAGE 12 =====
+ConvNets great again. In Proceedings of the IEEE/CVF Con-
+ference on Computer Vision and Pattern Recognition (CVPR),
+pages 13733–13742, 2021. 2, 3
+[9] Xiaohan Ding, Xiangyu Zhang, Jungong Han, and Guiguang
+Ding. Scaling up your kernels to 31x31: Revisiting large
+kernel design in CNNs. In Proceedings of the IEEE/CVF Con-
+ference on Computer Vision and Pattern Recognition (CVPR),
+pages 11963–11975, 2022. 3
+[10] Xiaohan Ding, Yiyuan Zhang, Yixiao Ge, Sijie Zhao, Lin
+Song, Xiangyu Yue, and Ying Shan. UniRepLKNet: A uni-
+versal perception large-kernel ConvNet for audio, video, point
+cloud, time-series and image recognition. In Proceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition (CVPR), pages 5513–5524, 2024. 3
+[11] Bradley Efron and Carl Morris. Stein’s estimation rule and
+its competitors—an empirical Bayes approach. Journal of the
+American Statistical Association, 68(341):117–130, 1973. 4
+[12] Chengjian Feng, Yujie Zhong, Yu Gao, Matthew R. Scott,
+and Weilin Huang. TOOD: Task-aligned one-stage object
+detection. In Proceedings of the IEEE/CVF International
+Conference on Computer Vision (ICCV), pages 3490–3499,
+2021. 4
+[13] Mu Hu, Junyi Feng, Jiashen Hua, Baisheng Lai, Jianqiang
+Huang, Xiaojin Gong, and Xian-Sheng Hua. Online convolu-
+tional re-parameterization. In Proceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition
+(CVPR), pages 568–577, 2022. 3
+[14] Gabriel Ilharco, Marco Tulio Ribeiro, Mitchell Wortsman,
+Suchin Gururangan, Ludwig Schmidt, Hannaneh Hajishirzi,
+and Ali Farhadi. Editing models with task arithmetic. In In-
+ternational Conference on Learning Representations (ICLR),
+2023. 1, 2
+[15] Glenn Jocher, Jing Qiu, Mengyu Liu, Shuai Lyu, Fatih Ca-
+gatay Akyon, and Muhammet Esat Kalfaoglu. Ultralytics
+YOLO26: Unified real-time end-to-end vision models. arXiv
+preprint arXiv:2606.03748, 2026. 1, 2, 3, 7, 8, 10, 11, S2, S4,
+S5, S6, S7, S15
+[16] Keller Jordan, Hanie Sedghi, Olga Saukh, Rahim Entezari,
+and Behnam Neyshabur. REPAIR: Renormalizing permuted
+activations for interpolation repair. In International Confer-
+ence on Learning Representations (ICLR), 2023. 2
+[17] Xiang Li, Wenhai Wang, Lijun Wu, Shuo Chen, Xiaolin
+Hu, Jun Li, Jinhui Tang, and Jian Yang. Generalized focal
+loss: Learning qualified and distributed bounding boxes for
+dense object detection. In Advances in Neural Information
+Processing Systems (NeurIPS), pages 21002–21012, 2020. 4
+[18] Yanghao Li, Naiyan Wang, Jianping Shi, Xiaodi Hou, and Ji-
+aying Liu. Adaptive batch normalization for practical domain
+adaptation. Pattern Recognition, 80:109–117, 2018. 3, 4, 5,
+S5
+[19] Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays,
+Pietro Perona, Deva Ramanan, Piotr Doll´ar, and C. Lawrence
+Zitnick. Microsoft COCO: Common objects in context. In
+European Conference on Computer Vision (ECCV), pages
+740–755, 2014. 1, 7, 8, 9, 10, 11, S2, S4, S5, S6, S7, S15
+[20] Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and
+Piotr Doll´ar. Focal loss for dense object detection. In Pro-
+ceedings of the IEEE International Conference on Computer
+Vision (ICCV), pages 2980–2988, 2017. 4
+[21] Longfei Liu, Yongjie Hou, Yang Li, Qirui Wang, Youyang
+Sha, Yongjun Yu, Yinzhi Wang, Peizhe Ru, Xuanlong Yu,
+and Xi Shen. EdgeCrafter: Compact ViTs for edge dense
+prediction via task-specialized distillation. Transactions on
+Machine Learning Research (TMLR), 2026. 1, 2, 3, 7, 8, 10,
+11, S2, S4, S5, S6, S7, S15, S16
+[22] Xiaofeng Mao, Yuefeng Chen, Yao Zhu, Da Chen, Hang Su,
+Rong Zhang, and Hui Xue. COCO-O: A benchmark for object
+detectors under natural distribution shifts. In Proceedings of
+the IEEE/CVF International Conference on Computer Vision
+(ICCV), pages 6316–6327, 2023. 1, 2, 7, 8, 9, 10, 11, S2, S4,
+S5, S6, S7, S16
+[23] Kevin Meng, David Bau, Alex Andonian, and Yonatan Be-
+linkov. Locating and editing factual associations in GPT.
+In Advances in Neural Information Processing Systems
+(NeurIPS), pages 17359–17372, 2022. 1, 2
+[24] Maxime Oquab, Timoth´ee Darcet, Th´eo Moutakanni, Huy V.
+Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez,
+Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, Mah-
+moud Assran, Nicolas Ballas, Wojciech Galuba, Russell
+Howes, Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael
+Rabbat, Vasu Sharma, Gabriel Synnaeve, Hu Xu, Herv´e
+J´egou, Julien Mairal, Patrick Labatut, Armand Joulin, and
+Piotr Bojanowski. DINOv2: Learning robust visual features
+without supervision. Transactions on Machine Learning Re-
+search (TMLR), 2024. 8, S2
+[25] Yansong Peng, Hebei Li, Peixi Wu, Yueyi Zhang, Xiaoyan
+Sun, and Feng Wu. D-FINE: Redefine regression task of DE-
+TRs as fine-grained distribution refinement. In International
+Conference on Learning Representations (ICLR), 2025. 2
+[26] Isaac Robinson, Peter Robicheaux, Matvei Popov, Deva Ra-
+manan, and Neehar Peri. RF-DETR: Neural architecture
+search for real-time detection transformers. In International
+Conference on Learning Representations (ICLR), 2026. 1, 2,
+3, 8, 10, 11, S2, S4, S5, S6, S15
+[27] Peter H. Sch¨onemann. A generalized solution of the orthogo-
+nal Procrustes problem. Psychometrika, 31(1):1–10, 1966. 2,
+4, 6, S2, S7
+[28] Shuai Shao, Zeming Li, Tianyuan Zhang, Chao Peng, Gang
+Yu, Xiangyu Zhang, Jing Li, and Jian Sun. Objects365: A
+large-scale, high-quality dataset for object detection. In Pro-
+ceedings of the IEEE/CVF International Conference on Com-
+puter Vision (ICCV), pages 8430–8439, 2019. 3, 8, S2, S4,
+S5, S7
+[29] Roman Solovyev, Weimin Wang, and Tatiana Gabruseva.
+Weighted boxes fusion: Ensembling boxes from different
+object detection models. Image and Vision Computing, 107:
+104117, 2021. 9, S15
+[30] Rikiya Takehi, Jayden Teoh, Alex Zhang, and Omar Khattab.
+Sparks of weight-space programming: LLMs can natively
+read & write neural network weights. MIT CSAIL Research
+Release, 2026. 1, 2, 8, 11, S2, S4
+[31] Rohan Taori, Achal Dave, Vaishaal Shankar, Nicholas Carlini,
+Benjamin Recht, and Ludwig Schmidt. Measuring robustness
+to natural distribution shifts in image classification. In Ad-
+12
+
+===== PDF PAGE 13 =====
+vances in Neural Information Processing Systems (NeurIPS),
+pages 18583–18599, 2020. 8, S5
+[32] Pavan Kumar Anasosalu Vasu, James Gabriel, Jeff Zhu, Oncel
+Tuzel, and Anurag Ranjan. MobileOne: An improved one mil-
+lisecond mobile backbone. In Proceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition
+(CVPR), pages 7907–7917, 2023. 3
+[33] Ao Wang, Hui Chen, Zijia Lin, Jungong Han, and Guiguang
+Ding. RepViT: Revisiting mobile CNN from ViT perspective.
+In Proceedings of the IEEE/CVF Conference on Computer
+Vision and Pattern Recognition (CVPR), pages 15909–15920,
+2024. 2, 3
+[34] Ao Wang, Hui Chen, Lihao Liu, Kai Chen, Zijia Lin, Jungong
+Han, and Guiguang Ding. YOLOv10: Real-time end-to-
+end object detection. In Advances in Neural Information
+Processing Systems (NeurIPS), pages 107984–108011, 2024.
+1, 2, 4
+[35] Chien-Yao Wang, Alexey Bochkovskiy, and Hong-Yuan Mark
+Liao. YOLOv7: Trainable bag-of-freebies sets new state-
+of-the-art for real-time object detectors. In Proceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition (CVPR), pages 7464–7475, 2023. 3
+[36] Chien-Yao Wang, I-Hau Yeh, and Hong-Yuan Mark Liao.
+YOLOv9: Learning what you want to learn using pro-
+grammable gradient information. In European Conference on
+Computer Vision (ECCV), pages 1–21, 2024. 3
+[37] Mitchell Wortsman, Gabriel Ilharco, Samir Ya Gadre, Re-
+becca Roelofs, Raphael Gontijo-Lopes, Ari S. Morcos,
+Hongseok Namkoong, Ali Farhadi, Yair Carmon, Simon
+Kornblith, and Ludwig Schmidt. Model soups: Averaging
+weights of multiple fine-tuned models improves accuracy
+without increasing inference time. In International Con-
+ference on Machine Learning (ICML), pages 23965–23998,
+2022. 1, 2
+[38] Mitchell Wortsman, Gabriel Ilharco, Jong Wook Kim,
+Mike Li, Simon Kornblith, Rebecca Roelofs, Raphael Gon-
+tijo Lopes, Hannaneh Hajishirzi, Ali Farhadi, Hongseok
+Namkoong, and Ludwig Schmidt. Robust fine-tuning of zero-
+shot models. In Proceedings of the IEEE/CVF Conference
+on Computer Vision and Pattern Recognition (CVPR), pages
+7959–7971, 2022. 2, 6, S7, S16
+[39] Yian Zhao, Wenyu Lv, Shangliang Xu, Jinman Wei,
+Guanzhong Wang, Qingqing Dang, Yi Liu, and Jie Chen.
+DETRs beat YOLOs on real-time object detection. In Pro-
+ceedings of the IEEE/CVF Conference on Computer Vision
+and Pattern Recognition (CVPR), pages 16965–16974, 2024.
+2
+[40] Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang Wang,
+and Jifeng Dai. Deformable DETR: Deformable transformers
+for end-to-end object detection. In International Conference
+on Learning Representations (ICLR), 2021. 2
+13
+
+===== PDF PAGE 14 =====
+Reparameterizing Your Object Detectors for Weight Space Programming
+Supplementary Material
+A. Complete Mathematical Proofs and Deriva-
+tions
+A.1. Proof of Proposition 1 (Riemannian Metric
+Preconditioning)
+Proof. Let W0 ∈ RP denote the vectorized native detec-
+tor parameters and ˜θ0 = E(W0) ∈ R ~P ( ~P ≥ P ) de-
+note the lifted coordinates satisfying exact pre- and post-
+edit equivalence (Eqs. (4) and (5)): C(˜θ0) = W0 and ˜f(x; ˜θ) ≡ f(x;C(˜θ)) for all ˜θ in a neighborhood of ˜θ0.
+For any linear or affine collapse map C(˜θ0 + ∆˜θ) =
+W0 + JC∆˜θ (or the local first-order Taylor linearization
+C(˜θ0 + ∆˜θ) = W0 + JC∆˜θ + O(∥∆˜θ∥2 2) for smooth ratio-
+nal collapses such as IR-AdaNorm around σδ = 1) where
+JC = ∂C ∂ ˜θ ⏐⏐˜θ0 ∈ RP× ~P has full row rank (rank(JC) = P , so
+JCJ ⊤ C ≻ 0), functional equivalence implies ˆLOD(˜θ0+∆˜θ) =
+ˆLOD(W0 + JC∆˜θ).
+Consider the isotropic ridge-regularized optimization
+problem in the lifted space ~Θ with λ > 0:
+min
+∆˜θ∈R ~P
+ˆLOD(W0 + JC∆˜θ) + λ 2 ∥∆˜θ∥2 2. (17)
+Decompose R ~P = row(JC) ⊕ ker(JC), writing any ∆˜θ =
+∆˜θ∥ + ∆˜θ⊥ with JC∆˜θ⊥ = 0 and ∆˜θ⊤ ∥ ∆˜θ⊥ = 0. For
+any fixed native update ∆W = JC∆˜θ ∈ RP , the loss
+term ˆLOD(W0 + ∆W ) is independent of ∆˜θ⊥, while for
+λ > 0, ∥∆˜θ∥2 2 = ∥∆˜θ∥∥2 2 +∥∆˜θ⊥∥2 2 is uniquely minimized
+at ∆˜θ⊥ = 0, yielding the minimum-norm right-inverse rep-
+resentation:
+∆˜θ⋆(∆W ) = J ⊤ C ( JCJ ⊤ C )−1 ∆W. (18)
+Substituting Eq. (18) into the penalty λ 2 ∥∆˜θ∥2 2 gives:
+λ
+2
+‖‖∆˜θ⋆(∆W ) ‖‖2 2 = λ 2 ∆W ⊤( JCJ ⊤ C )−1 JCJ ⊤ C ( JCJ ⊤ C )−1 ∆W
+= λ 2 ∆W ⊤GE∆W, (19)
+where GE ≜ (JCJ ⊤ C )−1 ≻ 0. In particular, for the second-
+order quadratic set-prediction surrogate ˆLOD(W0 + ∆W ) =
+ˆL0 − g⊤∆W + 1 2∆W ⊤H∆W with H ⪰ 0 and λ > 0,
+solving the lifted normal equations (J ⊤ C HJC + λI ~P )∆˜θ⋆ =
+J ⊤ C g and collapsing ∆W ⋆ = JC∆˜θ⋆ via the Woodbury
+push-through identity yields:
+∆W ⋆ = JC ( J ⊤ C HJC + λI ~P )−1 J ⊤ C g
+=
+(
+H + λ(JCJ ⊤ C )−1)−1 g = ( H + λGE )−1 g.
+(20)
+More generally, diagonal lifted penalties 1 2∆˜θ⊤Λ∆˜θ (Λ ≻
+0) induce GE = λ−1(JCΛ−1J ⊤ C )−1. Whenever JCJ ⊤ C = IP
+(e.g., a Haar orthogonal rotation Q ∈ O(P ) or an isometric
+1√
+2 two-branch split), GE = IP and ∆W ⋆ ≡ ∆W ⋆(IP ); if
+JCJ ⊤ C = cIP (c > 0), GE = c−1IP merely rescales scalar
+λ ↦→ λ/c. Conversely, for IR-PCA + Procrustes
+(Eq. (14)), each class weight row has JC = [Id, P ⊤ pca, Q⊤ proc],
+yielding G−1 E = Id + Uh,r(˜Λh,r + ϵIr)U ⊤ h,r + Q⊤ procQproc ̸∝
+Id, proving strict anisotropic preconditioning.
+A.2. Exact Forward Equivalence Proofs for Indi-
+vidual IR Operators
+1. IR-AdaNorm (Eq. (11)). At initialization µδ =
+0, σδ = 1, ˜z = (Norm(x; γ0, β0) − 0)/1 ≡
+Norm(x; γ0, β0). After editing (µδ, σδ) with σδ >
+0, let ˆx denote the standardized activation ( x−µrun√ σ2run+ϵ for
+BatchNorm2d or x−µ(x)√
+σ2(x)+ϵ for LayerNorm). Then:
+˜z = (γ0 ⊙ ˆx + β0) − µδ
+σδ
+=
+( γ0
+σδ
+)
+| {z }
+γ⋆
+⊙ˆx +
+(β0 − µδ
+σδ
+)
+| {z }
+β⋆
+= Norm(x; γ⋆, β⋆),
+(21)
+establishing exact functional identity before and after col-
+lapse.
+2. IR-DCT (Eq. (12)). Because the 2D-DCT basis
+{Φu,v}K−1 u,v=0 is orthonormal on RK×K, completeness gives∑
+u,v⟨Wconv, Φu,v⟩ ⊗ Φu,v = Wconv. By linearity of spatial
+convolution (∗), ∑ u,v(A⋆ u,v ⊗ Φu,v) ∗ x = (∑ u,v A⋆ u,v ⊗
+Φu,v
+)
+∗ x = Cdct({A⋆ u,v}) ∗ x, while band-specific penal-
+ties 1 2 ∑ u,v λu,v∥∆Au,v∥2 F induce Gdct E = ICoutCin ⊗∑
+u,v
+λu,v
+λ vec(Φu,v)vec(Φu,v)⊤ ̸∝ I.
+3. IR-PCA + Procrustes (Eqs. (13) and (14)) &
+IR-BoxAffine. By bilinearity of matrix multiplica-
+tion, W ⋆ coreh + b⋆ 0 + W ⋆ pca(Ppcah) + B⋆ proc(Qproch) =
+(W ⋆ core + W ⋆ pcaPpca + B⋆ procQproc)h + b⋆ 0. Similarly,
+for IR-BoxAffine, M ⋆ dist(Wboxh + bbox) + d⋆ dist =
+(M ⋆ distWbox)h + (M ⋆ distbbox +d⋆ dist), folding into (W ⋆ box, b⋆ box)
+with IEEE-754 max discrepancy < 10−6.
+S1
+
+===== PDF PAGE 15 =====
+A.3. Derivation of Orthogonal Procrustes Align-
+ment
+For shared layers M0, M1 ∈ Rdout×din and square orthog-
+onal Q ∈ O(din) (Q⊤Q = QQ⊤ = Idin), expanding
+∥M0Q − M1∥2 F = Tr(M ⊤ 0 M0QQ⊤) + Tr(M ⊤ 1 M1) −
+2 Tr(Q⊤M ⊤ 0 M1) = ∥M0∥2 F +∥M1∥2 F − 2 Tr(Q⊤M ⊤ 0 M1)
+leaves maxQ∈O(din) Tr(Q⊤M ⊤ 0 M1). Substituting
+SVD M ⊤ 0 M1 = UΣV ⊤ yields Tr(V ⊤Q⊤UΣ) =∑
+k(U ⊤QV )kkσk ≤ ∑ k σk since U ⊤QV ∈ O(din)
+satisfies |(U ⊤QV )kk| ≤ 1, with equality achieved at
+Q⋆ = UV ⊤ [27].
+B. Experimental Setup, Operator Taxonomy,
+and Runtime Audit
+B.1. Dataset Statistics, Detector Specifications, and
+Baseline Engineering Details
+Detailed Dataset Splits and Statistics. In-distribution
+calibration and evaluation are performed on MS COCO
+2017 [19] (80 object categories, 118,287 train2017 im-
+ages, and 5,000 val2017 images). To prevent any test-
+set leakage, train2017 is deterministically partitioned
+into five disjoint forward-only calibration folds (115,287
+images total) and a strictly disjoint 3,000-image holdout
+split (wsp trainhold3000) used solely for hyperparam-
+eter and operator selection; official val2017 is evaluated
+blindly in a single pass with SHA-256 checkpoint verifi-
+cation prior to evaluation. Zero-shot out-of-distribution
+generalization is evaluated on COCO-O [22], containing
+6,782 images and 26,624 annotated boxes across six natural
+shifts: Cartoon (1,996 images), Handmake (961), Painting
+(954), Sketch (992), Tattoo (918), and Weather (961), re-
+porting unweighted 6-domain mean mAP0.50:0.95 and OOD
+retention (mAPCOCO-O/APCOCO) with 0 COCO-O images
+exposed during calibration or selection.
+Per-Scale Detector Specifications. Across the 17 pre-
+trained checkpoints (forming 17 single-model + 9 cross-
+model configurations paired with Objects365 [28] pretrain-
+ing priors WO365-pre):
+• YOLO26 [15] (pure NMS-free one-to-one mode,
+end2end=True, 640×640): Nano (2.57M params, 6.08
+GFLOPs), Small (10.01M, 22.78G), Medium (21.90M,
+75.01G), Large (26.30M, 93.38G), and XLarge (58.99M,
+208.91G), paired in cross-model mode with Objects365
+checkpoints (yolo26{n..x}-objv1-150.pt).
+• EdgeCrafter (ECDet) [21] (ViT + HybridEncoder
++ DETR, 640 × 640): S (9.88M, 50.06G), M
+(19.43M, 85.69G), L (32.97M, 148.34G), and X
+(49.94M, 208.93G), evaluated on both pure COCO-
+trained checkpoints (ecdet {s,m,l,x}) and
+Objects365-pretrained → COCO fine-tuned check-
+points (ecdet o3652coco {s,m,l,x}), paired in
+cross-model mode with un-finetuned Objects365-only
+priors WO365-pre.
+• RF-DETR [26] (DINOv2 [24] ViT + multi-scale De-
+formable DETR trained with 13 parallel Group-DETR [5]
+query groups [“13-Group”], evaluated at native reso-
+lutions): Nano (30.47M, 31.86G, 384 × 384), Small
+(32.11M, 59.61G, 512× 512), Medium (33.69M, 78.56G,
+576 × 576), and Large (33.93M, 125.13G, 704 × 704).
+Zero-Gradient Harness and Baseline Engineering Details.
+Offline WSP structural diagnosis and reusable closed-form
+operator synthesis were performed with Gemini 4, while all
+forward calibration passes, blind evaluations, PyTorch (PT),
+and TensorRT 11.4 FP16 (TRT + CUDAGraph) benchmarks
+execute deterministically on NVIDIA RTX PRO 6000
+GPUs (zero runtime LLM calls); in addition to zero-shot
+COCO-O evaluation, we audit label-free adverse-weather
+adaptation (composite night+fog+noise unlabeled target
+streams via IR-AdaNorm + IR-DCT) and zero-image
+corruption repair (blind rank-1 weight-spike localization and
+Empirical-Bayes SVD shrinkage via IR-5 SVD). To guar-
+antee 100% gradient-free execution, our evaluation harness
+calls torch.set grad enabled(False) at process
+startup and monkey-patches torch.Tensor.backward
+and torch.autograd.grad to raise immediate
+RuntimeError exceptions if invoked. For Vanilla
+WSP (our direct detector adaptation of [30]), we evaluate
+both zero-data SVD spectral truncation/rank filtering on
+terminal heads and forward ridge regression with pooled
+binary IoU ≥ 0.50 targets (λ = 2000) selected on Dhold
+(wsp trainhold3000). For IR-ODWSP (Pure 0%), all
+edited multi-branch parameters are algebraically collapsed
+into a standalone native state dict verified to have
+∆Params = 0, ∆FLOPs = 0, and bit-identical architecture
+graph to Official checkpoints; IR-ODWSP (1.00×) addi-
+tionally enables the zero-parameter pre-TopKdet collision
+gate (Eq. (10)) on dual-head YOLO26 without altering stock
+post-processing.
+B.2. Operator Taxonomy, Budgeted Graph Compi-
+lation, and Solver Complexity
+Complete Taxonomy of Inverse-Reparameterization
+Operators. Beyond the four core operators in Sec. 4.3,
+our general IR library implements 16 exact function-
+preserving operators spanning normalization (IR-1
+AdaBN, IR-13 AdaNorm), spatial kernels (IR-2
+5-Branch RepConv, IR-6 MultiConv, IR-9
+2D-DCT), spectral/subspace factorizations (IR-3
+Full+LowRank, IR-4 Whitened PCA, IR-5 SVD,
+IR-7 MultiFFN, IR-8 Polar Stiefel+SPD,
+IR-10 Coupled Conv-BN, IR-11 Whitened
+Cascade), and detection-specialized operators (IR-12
+S2
+
+===== PDF PAGE 16 =====
+FullStack, IR-14 AuxProcrustes, IR-15
+BoxDistAffine, IR-16 HierKronecker). As
+quantified in Fig. S1(a), IR-1/13, IR-4, IR-9, and
+IR-14/15/16 dominate sub-metric gains (∆AP75 and
+∆APs), motivating their unification in IR-ODWSP.
+Latency-Budget-Aware Graph Expansion Without Re-
+training (IR-ODWSP-DYN & IR-ODWSP-SG). Given
+any pretrained detector (W ⋆,B) with native 1.00× run-
+time T0 and a user-specified latency budget β ≥ 0,
+IR-ODWSP synthesizes an optimal deployed inference
+graph without retraining weights and with zero external
+NMS or WBF by solving the speedup-aligned holdout
+objective (Eq. (16)): (1) Dual-Stream Dynamic Shared-
+Backbone Graph Expansion (IR-ODWSP-DYN, Algo-
+rithm 2) executes each view’s backbone once, fans out
+shared features across orthogonal Stiefel/Procrustes heads
+(Wpri, Wint, Wmid, Wsup) and Group-DETR query groups
+across two concurrent non-blocking CUDA streams with
+disjoint workspace arenas, and fuses 1-to-1 slots on chip
+via custom sm 120 CUDA C++ IPluginV3 kernels; and
+(2) Monolithic Single-Engine Static-Graph Expansion (IR-
+ODWSP-SG, Algorithm 3) compiles 100% of view gen-
+eration, Stiefel routing, and fused IPluginV3 consen-
+sus (x[B, 3, H⋆, W ⋆] ↦→ ˆY [B, 300, 6]) into one Strongly-
+Typed FP16 TensorRT 11.4 ICudaEngine captured
+via CUDAGraph over three constant-shape topological prim-
+itives: multi-scale anisotropic DAG (GMS), constant-shape
+[K·B, 3, H⋆, W ⋆] foveated iso-batch (GIso), and shared-
+backbone multi-Stiefel iso-batch (GShBB). To prevent FP16
+overflow in deep ViT/DETR encoders without touching
+INT64 shape tensors, our ONNX-to-TRT compiler guards
+LayerNormalization and attention reductions in FP32
+and precomputes bounded [−1, 1] 2D sin-cos position
+buffers (Secs. C.3 and C.4).
+Computational Complexity and Hyperparameter Grid.
+Accumulating sufficient statistics (Hc, gc, Σh) requires one
+forward pass over Dcal (O(N · FLOPsfwd) time, O(Cd2)
+memory, 0 activation graphs stored). Solving the lifted
+normal equations costs O(C · ˜d3) where ˜d ≤ 768, tak-
+ing < 0.4 seconds per detector on a single GPU. Hy-
+perparameter grids use η ∈ {0.08, 0.16, 0.24, 0.32}, λ ∈
+{1800, 2800, 4200}, γ ∈ {0.75, 0.85}, κ0 ∈ {0.20, 0.30},
+and α ∈ {0.85, 0.92, 0.96} selected strictly on Dhold.
+S3
+
+===== PDF PAGE 17 =====
+Table S1. Per-detector and suite-level runtime breakdown of the main experiments (Tabs. 1 to 3 and S6) using Gemini 4 for WSP [30]
+synthesis and NVIDIA RTX PRO 6000 GPUs for zero-gradient forward execution across YOLO26 [15], EdgeCrafter [21] (COCO [19] &
+Objects365 [28]→COCO), and RF-DETR [26]. Single closed-form solve + collapse takes < 0.4 s per candidate.
+Family Detector 1.00× Fwd train2017 (118k) Stat IR Grid + Holdout (3k) COCO val2017 Zero-Shot COCO-O Total Per-Model
+Checkpoint PT / TRT Lat. (ms) Accum. (GPU-s / min) Selection (GPU-s / min) Eval (5k, s) Eval (6.8k, s) GPU Time (min)
+YOLO26 [15]
+yolo26n 5.39 / 0.52 248.3 / 4.1 439.9 / 7.3 4.6 6.2 11.6
+yolo26s 5.77 / 0.63 385.0 / 6.4 282.3 / 4.7 7.1 9.6 11.4
+yolo26m 6.19 / 1.01 720.4 / 12.0 483.9 / 8.1 13.2 17.9 20.6
+yolo26l 7.99 / 1.42 725.3 / 12.1 744.0 / 12.4 13.3 18.1 25.0
+yolo26x 8.14 / 2.06 1,255.1 / 20.9 1,622.2 / 27.0 23.1 31.3 48.9
+ECDet [21]
+(COCO)
+ecdet s 9.86 / 2.17 1,450.6 / 24.2 504.0 / 8.4 26.6 36.1 33.6
+ecdet m 9.80 / 3.01 2,444.9 / 40.7 439.5 / 7.3 44.9 60.9 49.8
+ecdet l 9.74 / 4.30 1,923.8 / 32.1 894.9 / 14.9 35.3 47.9 48.4
+ecdet x 9.74 / 4.65 2,824.4 / 47.1 732.4 / 12.2 51.9 70.4 61.3
+ECDet [21]
+(O365→COCO)
+ecdet o3652coco s 9.45 / 2.26 1,441.3 / 24.0 1,250.4 / 20.8 26.5 35.9 45.9
+ecdet o3652coco m 10.02 / 3.01 1,635.7 / 27.3 1,392.3 / 23.2 30.0 40.7 51.6
+ecdet o3652coco l 9.94 / 4.31 2,654.5 / 44.2 1,524.4 / 25.4 48.8 66.1 71.6
+ecdet o3652coco x 10.14 / 4.46 2,631.6 / 43.9 1,546.6 / 25.8 48.3 65.6 71.5
+RF-DETR [26]
+rfdetr n 5.59 / 0.70 284.8 / 4.7 973.3 / 16.2 5.2 7.1 21.2
+rfdetr s 6.19 / 0.90 339.8 / 5.7 1,628.5 / 27.1 6.2 8.5 33.1
+rfdetr m 6.59 / 1.04 468.3 / 7.8 979.0 / 16.3 8.6 11.7 24.5
+rfdetr l 6.67 / 1.25 781.9 / 13.0 1,067.3 / 17.8 14.4 19.5 31.4
+17-Model Sum (Single-GPU Equiv.) 8.07 / 2.22 (mean) 22,215.7 s (6.17 h) 16,504.9 s (4.58 h) 408.0 s (6.8 m) 553.4 s (9.2 m) 661.4 m (11.02 h)
+Parallel Multi-GPU Wall-Clock — 54.8 min (0.91 h) 168.7 min (2.81 h)† Core ID+OOD Audit: 26.7 min Abl. + TTA: 1.88 h‡
+†Includes 2.44 h (single+cross IR selection) +0.37 h (collision-gate calibration). ‡Controlled ablations AB1–AB4 (0.74 h) + 17-model TTA vs. Mem-Graph audit (1.14 h).
+B.3. Wall-Clock Runtimes of Main-Results Experi-
+ments
+Table S1 reports the wall-clock execution time for ev-
+ery model and stage of our main experiments (Sec. 6,
+Tabs. 1 to 3 and S6), pairing Gemini 4 for Weight-
+Space Programming [30] operator synthesis with NVIDIA
+RTX PRO 6000 GPUs for zero-gradient forward inference
+(torch.set grad enabled(False)):
+1. Per-Detector Main-Results Breakdown (Tab. 1):
+Across all 17 pretrained checkpoints, streaming one for-
+ward pass over all 118,287 MS COCO [19] train2017
+images (including task-aligned Top-1 winner match-
+ing and exact γ-stratified float64 outer-product ac-
+cumulation) requires 4.1–47.1 GPU-minutes per detector
+(22,215.7 GPU-s = 6.17 GPU-h total across all 17 mod-
+els; executed in 54.8 minutes wall-clock via 10-way data-
+sharded parallel streaming). Once sufficient statistics are
+cached, solving a single lifted closed-form IR-ODWSP
+normal equation and algebraically folding back takes
+< 0.4 seconds, while full multi-operator IR + LOSO
+hyperparameter grid selection on Dhold (3k images) takes
+4.7–27.1 GPU-minutes per model (16,504.9 GPU-s =
+4.58 GPU-h total; 2.44 hours wall-clock for single- and
+cross-model IR selection plus 0.37 hours [1,331.3 s]
+for pre-postprocess collision-gate calibration). Single-
+pass batched blind evaluation across all 17 models takes
+408.0 GPU-s (6.8 min) on MS COCO val2017 (5,000
+images) and 553.4 GPU-s (9.2 min) on zero-shot COCO-
+O [22] (6,782 images).
+2. Suite-Level Wall-Clock Summary Across All Paper
+Tables & Figures: Across our parallel NVIDIA RTX
+PRO 6000 testbed, end-to-end wall-clock durations for
+the remaining experiment suites were: (i) zero-data
+static IR WSP audit (1,664 cells): 1.39 h (5,006.8 s);
+(ii) core zero-shot COCO-O 6-domain multi-variant
+benchmark (Tab. 1, Fig. 4a): 0.44 h (1,601.5 s); (iii) four-
+paradigm synthesis and controlled ablation suites AB1–
+AB4 (Tabs. 3 and S6, Figs. S2 and 3): 0.74 h (2,653.5 s);
+(iv) multi-view TTA vs. WSP graph latency and accu-
+racy audit across all 17 models (Tabs. 2 and S8): 1.14 h
+(4,092.7 s); and (v) latency-budget-aware dynamic/static
+co-design calibration, custom sm 120 IPluginV3 +
+CUDAGraph benchmarking, and inference-graph topol-
+ogy ablations across all 17 detectors (Tab. 2 and Secs. C.3
+and C.4): 5.82 h.
+S4
+
+===== PDF PAGE 18 =====
+Figure S1. Extended mechanistic and domain-shift analyses. (a) Sub-metric blind gains (∆AP, ∆AP75, ∆APs) across individual IR
+operator families on MS COCO [19]. (b) Label-free, gradient-free domain adaptation (extending AdaBN [18] via IR-AdaNorm + IR-DCT)
+under composite Night+Fog+Noise shift across YOLO26 [15] (up to +2.79 AP on Y26-S), EdgeCrafter [21], and RF-DETR [26]. (c)
+In-distribution MS COCO [19] AP vs. zero-shot COCO-O [22] mAP effective robustness shift [31] (Official dashed → IR-ODWSP+ solid).
+Table S2. Per-domain Zero-Shot COCO-O [22] breakdown (Cartoon, Handmake, Painting, Sketch, Tattoo, Weather) comparing
+Official Stock vs. IR-ODWSP (1.00×) and IR-ODWSP+ (Uncollapsed Zero-PostProc) across representative scales of YOLO26 [15],
+EdgeCrafter [21] (COCO [19] and Objects365 [28]→COCO), and RF-DETR [26].
+Model Variant Cartoon Handmake Painting Sketch Tattoo Weather Mean mAP OOD Ret. (%)
+YOLO26-S (o2o)
+Official Stock 19.78 23.54 36.98 16.75 12.19 37.23 24.41 51.09
+IR-ODWSP (1.00×) 19.76 23.50 37.11 16.79 12.34 37.51 24.50 51.15
+IR-ODWSP+ (Uncoll.) 21.73 24.75 39.94 18.60 13.37 38.77 26.19 52.50
+ECDet-COCO-X
+Official Stock 44.99 40.70 54.05 41.65 38.34 51.53 45.21 78.14
+IR-ODWSP (1.00×) 45.21 40.85 54.23 42.06 38.50 51.36 45.37 78.38
+IR-ODWSP+ (Uncoll.) 46.69 42.50 55.04 43.54 39.48 52.63 46.65 78.81
+ECDet (O365→COCO)-X
+Official Stock 47.81 45.74 55.90 40.86 41.03 52.56 47.32 79.03
+IR-ODWSP (1.00×) 47.83 45.69 55.93 40.96 41.02 52.61 47.34 79.03
+IR-ODWSP+ (Uncoll.) 49.26 47.34 56.88 42.60 41.67 53.49 48.54 79.45
+RF-DETR-M
+Official Stock 29.76 34.10 46.56 18.94 19.35 45.93 32.44 59.25
+IR-ODWSP (1.00×) 29.84 34.20 46.67 18.88 19.35 47.28 32.70 59.56
+IR-ODWSP+ (Uncoll.) 31.84 35.45 48.03 20.74 17.71 51.11 34.15 58.19
+C. Extended Quantitative Results and Con-
+trolled Ablations
+C.1. Complete 1.00× Benchmark, Edited Parame-
+ters, Repair & Domain-Shift Analyses
+Figure S1 and Tabs. S2 to S4 detail our native 1.00× folded
+evaluations, edited parameter audits, zero-image repair, and
+domain-shift analyses:
+1. 26-Setting 1.00× Benchmark & Edited Parameter
+Ratios (Tabs. S3 and S4): Table S3 reports complete
+blind metrics across all 26 Strict 1.00× configurations
+(17 single-model + 9 cross-model), confirming 26/26
+(100%) positive blind AP gains on MS COCO val2017
+(mean +0.0618 AP, +0.127 APs) and 20/26 positive
+zero-shot gains on COCO-O (+0.050 mAP mean; on
+O365-finetuned checkpoints, Dhold sets α → 0.96–1.0
+so 1.00× Cross matches Single while preventing fixed-
+α WiSE-FT collapse in Tab. S6). Table S4 breaks
+down exact edited tensor/parameter counts across all 17
+models (3.38% mean, 0.21% median edited parameters;
+∆Params = 0 after algebraic re-collapse C).
+2. 16-Operator Sub-Metrics & 6-Domain Zero-Shot
+COCO-O (Fig. S1a,c, Tab. S2): Figure S1(a) confirms
+disproportionate ∆AP75 and ∆APs improvements across
+IR operator families, while Tab. S2 and Fig. S1(c) detail
+per-domain zero-shot COCO-O AP (Cartoon, Handmake,
+Painting, Sketch, Tattoo, Weather) and ID-to-OOD effec-
+tive robustness scaling [31].
+3. Zero-Image Repair & Label-Free Weather Adapta-
+tion (Fig. S1b): Injecting blind rank-1 spectral spikes
+into internal weights degrades 13-model COCO AP to
+47.77 and 17-model COCO-O mAP to 30.87; zero-pass
+IR-5 SVD (σ1/σ2) localization and Empirical-Bayes
+shrinkage with zero images recover 52.62 AP on COCO
+(+4.85 AP, 99.3% recovery) and 33.82 mAP on COCO-
+O (+2.95 mAP). Under composite Night+Fog+Noise
+shift using unlabeled target images via IR-AdaNorm
+(Eq. (11)) + IR-DCT Nyquist damping at 1.00× cost
+(Fig. S1b), detectors gain +2.50 AP on YOLO26-
+N (26.32 → 28.81) and +2.79 AP on YOLO26-S
+(32.43 → 35.22; +0.81 AP 13-model mean).
+S5
+
+===== PDF PAGE 19 =====
+Table S3. Complete blind evaluation across all 26 Strict 1.00× configurations (17 Single-Model + 9 Cross-Model) spanning
+YOLO26 [15], EdgeCrafter [21], and RF-DETR [26] at ∆Params = 0.00%, ∆GFLOPs = 0.00% on MS COCO [19] val2017 and
+Zero-Shot COCO-O [22] (6, 782 images).
+Scope Model Official Stock MS COCO val2017 IR-ODWSP (1.00×, ∆Params = 0%) MS COCO val2017 Zero-Shot COCO-O
+AP AP50 AP75 APs APm APl AP ∆AP AP50 AP75 APs APm APl Off. IR-ODWSP ∆OOD
+Single yolo26n 40.065 55.687 43.497 19.737 44.055 58.096 40.151 +.086 55.693 43.566 20.028 44.095 57.997 18.392 18.415 +.023
+Single yolo26s 47.786 64.556 52.152 29.155 52.505 64.331 47.904 +.118 64.608 52.251 29.465 52.670 64.343 24.412 24.504 +.092
+Single yolo26m 52.499 69.793 57.295 36.249 56.918 68.477 52.594 +.095 69.834 57.349 36.471 57.042 68.587 27.495 27.539 +.044
+Single yolo26l 54.351 71.501 59.413 37.881 58.591 70.339 54.509 +.158 71.587 59.575 38.148 58.777 70.380 29.539 29.622 +.083
+Single yolo26x 56.884 74.146 62.151 41.436 61.186 72.742 56.919 +.035 74.086 62.152 41.539 61.297 72.733 32.657 32.749 +.092
+Single ecdet s 51.707 69.365 55.779 32.262 56.369 70.494 51.731 +.024 69.450 55.805 32.295 56.278 70.509 30.080 30.075 −.005
+Single ecdet m 54.216 72.233 58.691 35.861 59.138 72.699 54.224 +.008 72.251 58.708 35.889 59.163 72.681 35.322 35.354 +.032
+Single ecdet l 56.985 75.081 61.724 38.704 62.527 75.019 56.992 +.007 75.111 61.731 38.683 62.510 75.005 43.779 43.764 −.015
+Single ecdet x 57.859 76.016 62.864 38.574 63.340 76.068 57.886 +.027 76.022 62.889 38.625 63.355 76.135 45.210 45.370 +.160
+Single ecdet o3652coco s 53.533 70.943 58.017 35.108 58.277 71.772 53.583 +.050 71.027 58.069 35.151 58.283 71.808 31.106 31.144 +.038
+Single ecdet o3652coco m 56.745 74.255 61.785 38.934 61.587 73.967 56.760 +.015 74.296 61.824 38.918 61.594 73.981 37.547 37.550 +.003
+Single ecdet o3652coco l 59.036 77.039 64.418 42.075 64.229 75.946 59.047 +.011 77.030 64.431 42.088 64.223 75.971 45.178 45.209 +.031
+Single ecdet o3652coco x 59.873 77.417 65.238 42.348 64.804 76.995 59.895 +.022 77.443 65.245 42.433 64.844 77.004 47.317 47.338 +.021
+Single rfdetr n 48.407 67.529 51.748 25.315 53.648 71.295 48.491 +.084 67.469 51.867 25.434 53.839 71.490 30.115 30.096 −.019
+Single rfdetr s 52.942 72.080 57.093 31.736 58.367 73.038 52.998 +.056 72.133 57.151 31.882 58.456 73.117 31.892 32.056 +.164
+Single rfdetr m 54.749 73.561 59.213 35.954 59.860 73.713 54.906 +.157 73.642 59.383 36.191 60.067 73.838 32.440 32.704 +.264
+Single rfdetr l 56.532 75.120 61.285 38.949 61.103 73.961 56.609 +.077 75.112 61.417 39.129 61.288 74.183 32.567 32.442 −.125
+Cross yolo26n 40.065 55.687 43.497 19.737 44.055 58.096 40.151 +.086 55.693 43.566 20.028 44.095 57.997 18.392 18.415 +.023
+Cross yolo26s 47.786 64.556 52.152 29.155 52.505 64.331 47.904 +.118 64.608 52.251 29.465 52.670 64.343 24.412 24.504 +.092
+Cross yolo26m 52.499 69.793 57.295 36.249 56.918 68.477 52.586 +.087 69.829 57.339 36.465 57.047 68.578 27.495 27.521 +.026
+Cross yolo26l 54.351 71.501 59.413 37.881 58.591 70.339 54.511 +.160 71.587 59.571 38.150 58.780 70.382 29.539 29.636 +.097
+Cross yolo26x 56.884 74.146 62.151 41.436 61.186 72.742 56.919 +.035 74.086 62.152 41.539 61.297 72.733 32.657 32.749 +.092
+Cross ecdet o3652coco s 53.533 70.943 58.017 35.108 58.277 71.772 53.569 +.036 70.980 58.058 35.126 58.287 71.795 31.106 31.103 −.003
+Cross ecdet o3652coco m 56.745 74.255 61.785 38.934 61.587 73.967 56.759 +.014 74.267 61.809 38.813 61.592 73.982 37.547 37.545 −.002
+Cross ecdet o3652coco l 59.036 77.039 64.418 42.075 64.229 75.946 59.050 +.014 77.075 64.427 42.125 64.218 75.953 45.178 45.224 +.046
+Cross ecdet o3652coco x 59.873 77.417 65.238 42.348 64.804 76.995 59.900 +.027 77.455 65.246 42.435 64.829 77.018 47.317 47.350 +.033
+26-Setting Mean 53.652 71.218 58.320 35.508 58.410 71.216 53.713 +.062 71.245 58.378 35.635 58.484 71.252 33.411 33.461 +.050
+Table S4. Exact edited parameter counts, ratios, and internal-trunk vs. detection-head breakdown for each of the 17 detectors
+in Tab. 1 (IR-ODWSP at 1.00× / Pure 0%; exact element-wise diff |W ⋆ − W0| > 10−7 over all learnable nn.Parameter tensors).
+Because all IR subspaces collapse algebraically back into native shapes (C), net added parameters equal ∆Params = 0 (0.00%) on every
+model.
+Detector Total Params Edited Tensors Internal Trunk Edited Head Edited Total Edited Params Edited Ratio Net ∆Params Holdout-Selected Scope & IR Operator
+yolo26n 2,572,280 12/366 (3.3%) 0 (0.00%) 19,644 (0.76%) 19,644 0.76% 0 (0.00%) Detect Head (IR-PCA/DCT)
+yolo26s 10,009,784 71/366 (19.4%) 4,383,072 (43.79%) 625,788 (6.25%) 5,008,860 50.04% 0 (0.00%) Full FPN/PAN Neck + Head (IR-12)
+yolo26m 21,896,248 12/396 (3.0%) 0 (0.00%) 62,460 (0.29%) 62,460 0.29% 0 (0.00%) Detect Head (IR-PCA/DCT)
+yolo26l 26,299,704 12/558 (2.2%) 0 (0.00%) 62,460 (0.24%) 62,460 0.24% 0 (0.00%) Detect Head (IR-PCA/DCT)
+yolo26x 58,993,368 12/558 (2.2%) 0 (0.00%) 93,564 (0.16%) 93,564 0.16% 0 (0.00%) Detect Head (IR-PCA/DCT)
+YOLO26 Mean 23,954,277 6.0% 876,614 (8.76%) 172,783 (1.54%) 1,049,398 10.30% 0 (0.00%) —
+ecdet s 9,884,102 2/484 (0.4%) 0 (0.00%) 15,440 (0.16%) 15,440 0.16% 0 (0.00%) Decoder Score Head (IR-AdaNorm)
+ecdet m 19,431,502 117/484 (24.2%) 19,392 (0.10%) 20,480 (0.11%) 39,872 0.21% 0 (0.00%) HybridEncoder Norms + Head (IR-AdaBN)
+ecdet l 32,966,110 4/538 (0.7%) 0 (0.00%) 54,484 (0.17%) 54,484 0.17% 0 (0.00%) Decoder Score + BBox Heads (IR-PCA)
+ecdet x 49,941,982 5/538 (0.9%) 1,203,984 (2.41%) 0 (0.00%) 1,203,984 2.41% 0 (0.00%) ViT Patch-Embed / Stem Convs (IR-12)
+ECDet-COCO Mean 28,055,924 6.6% 305,844 (0.63%) 22,601 (0.11%) 328,445 0.73% 0 (0.00%) —
+ecdet o3652coco s 9,884,102 194/484 (40.1%) 24,912 (0.25%) 15,824 (0.16%) 40,736 0.41% 0 (0.00%) Backbone/Enc/Dec Norms + Head (IR-AdaNorm)
+ecdet o3652coco m 19,431,502 193/484 (39.9%) 38,336 (0.20%) 20,992 (0.11%) 59,328 0.31% 0 (0.00%) Backbone/Enc/Dec Norms + Head (IR-AdaNorm)
+ecdet o3652coco l 32,966,110 229/538 (42.6%) 48,800 (0.15%) 20,992 (0.06%) 69,792 0.21% 0 (0.00%) Backbone/Enc/Dec Norms + Head (IR-AdaNorm)
+ecdet o3652coco x 49,941,982 229/538 (42.6%) 61,088 (0.12%) 20,992 (0.04%) 82,080 0.16% 0 (0.00%) Backbone/Enc/Dec Norms + Head (IR-AdaNorm)
+ECDet-O365→C Mean 28,055,924 41.3% 43,284 (0.18%) 19,700 (0.09%) 62,984 0.27% 0 (0.00%) —
+rfdetr n 30,467,298 2/465 (0.4%) 0 (0.00%) 23,387 (0.08%) 23,387 0.08% 0 (0.00%) Shared Decoder class embed (IR-DCT)
+rfdetr s 32,111,170 2/487 (0.4%) 0 (0.00%) 23,387 (0.07%) 23,387 0.07% 0 (0.00%) Shared Decoder class embed (IR-PCA)
+rfdetr m 33,687,458 2/509 (0.4%) 0 (0.00%) 23,387 (0.07%) 23,387 0.07% 0 (0.00%) Shared Decoder class embed (IR-RepConv)
+rfdetr l 33,933,218 6/509 (1.2%) 589,824 (1.74%) 23,387 (0.07%) 613,211 1.81% 0 (0.00%) NAS Multi-Scale Projector + Head (IR-LowRank)
+RF-DETR Mean 32,549,786 0.6% 147,456 (0.43%) 23,387 (0.07%) 170,843 0.51% 0 (0.00%) —
+17-Model Mean 27,906,936 13.2% 374,671 (2.87%) 66,275 (0.52%) 440,946 3.38% 0 (0.00%) Mean across 17 checkpoints
+17-Model Median 30,467,298 2.2% — — 59,328 0.21% 0 (0.00%) Median across 17 checkpoints
+S6
+
+===== PDF PAGE 20 =====
+C.2. Controlled 1.00× Mechanistic Ablations: Colli-
+sion Gate (AB2-S6) & Cross-Basin Symmetry
+(AB4)
+Grouping our 1.00× mechanistic ablations side-by-side,
+Tab. S5, Fig. S2, and Tab. S6 isolate dual-head collision
+gating on YOLO26 and cross-basin symmetry alignment
+across O365/COCO checkpoints:
+1. Per-Scale Dual-Head Collision-Gate Breakdown
+(AB2-S6, Tab. S5): Isolating each term of Eq. (10) on
+stock YOLO26 (N–X) verifies consistent gains over G0
+across every scale: ungated o2o+o2m mixing (G1) leaks
+duplicate false positives on crowded instances, whereas
+downward suppression (G2), spatial IoU overlap gat-
+ing (G3), and local peak protection (G4) progressively
+eliminate collisions before G5 (+collapsed IR weights)
+achieves the highest ID AP across all five scales while
+improving OOD mAP over G0 on every scale at 1.00×
+cost.
+2. Cross-Basin Symmetry Cosine Law & Fine-Tuning
+Drift (AB4, Fig. S2, Tab. S6): Evaluating cross-model
+fusion (Sec. 4.4, α = 0.85, 1.00× cost) uncovers a
+phase transition governed by trunk cosine cosraw between
+WO365-pre and W0: (i) in the linearly connected regime
+(cos > 0.95, YOLO26-X and ECDet-O365→COCO-S),
+linear interpolation preserves coherence; (ii) in disjoint
+or fine-tuning-drifted basins (cos < 0.70), multi-epoch
+fine-tuning rotates ECDet (O365→COCO)-X away from
+its ancestor (cos = 0.35 vs. 0.98 in Small), causing naive
+WiSE-FT [38] to plunge by −52.4 AP. Zero-gradient
+diagonal (Diag+) and Orthogonal Procrustes (Proc.
+O(d), Eq. (15)) alignment turn −40.2 AP collapse on
+disjoint ECDet-COCO-X into +1.42 mAP (46.6) and
++0.94 mAP (46.2) zero-shot OOD gains at fixed α =
+0.85, while holdout-selected IR-ODWSP preserves ID
+AP with +0.68 mAP OOD gain (45.9).
+Table S5. AB2 (S6 Breakdown): Per-scale YOLO26 [15] dual-
+head collision-gate ablation (MS COCO [19] val2017 AP /
+COCO-O [22] mAP; G1–G4 isolate Eq. (10) terms on stock o2o
+prior to combining with collapsed IR weights in G5).
+Gate Variant Y26-N Y26-S Y26-M Y26-L Y26-X
+G0: Stock o2o 40.07/18.39 47.79/24.41 52.50/27.50 54.35/29.54 56.88/32.66
+G1: Ungated 40.10/18.40 47.82/24.49 52.55/27.48 54.45/29.61 56.90/32.73
+G2: Down-Only 40.11/18.41 47.81/24.49 52.55/27.49 54.47/29.58 56.89/32.69
+G3: +IoU Gate 40.10/18.42 47.84/24.52 52.58/27.49 54.49/29.63 56.90/32.76
+G4: +Peak-Dom. 40.11/18.42 47.85/24.52 52.58/27.50 54.50/29.64 56.90/32.77
+G5: +IR Weights 40.15/18.42 47.90/24.50 52.59/27.54 54.51/29.62 56.92/32.75
+Figure S2. AB4 Symmetry-Basin Cosine Law. The
+vertical dashed line separates disjoint or fine-tuning-drifted
+basins (cos < 0.70, left four pairs, including ECDet [21]
+(O365 [28]→COCO [19])-X with cos = 0.35∗), where naive
+WiSE-FT [38] collapses and diagonal/Procrustes [27] symmetry
+alignment recovers gains, from linearly connected basins (cos >
+0.95, right two pairs).
+Table S6. AB4: Single- vs. cross-model symmetry-basin align-
+ment (α = 0.85, 1.00× cost) on MS COCO [19] val2017 /
+COCO-O [22] mAP comparing Naive WiSE-FT [38] against Diag-
+onal and Procrustes [27] alignment. ∗EC-O365→COCO-X [21]
+exhibits large-scale fine-tuning basin drift (cos = 0.35) from its
+Objects365 [28] pretraining prior WO365-pre.
+Pair (WO365-pre, W0) cosraw → cosQ Off. Naive {I} Diag+ Proc. O(d) IR-ODWSP
+Y26-N (Disj.) .65→.90 40.1/18.4 18.3/5.8 28.8/11.1 33.8/13.9 40.2/18.4
+EC-COCO-S (Disj.) .35→.75 51.7/30.1 7.3/4.8 47.8/28.3 48.5/28.1 51.2/30.0
+EC-COCO-X (Disj.) .34→.61 57.9/45.2 17.7/16.5 57.1/46.6 57.1/46.2 57.8/45.9
+EC-O365→COCO-X∗ .35→.62 59.9/47.3 7.5/5.6 55.1/41.9 48.4/40.5 59.9/47.4
+Y26-X (Conn.) .97→.98 56.9/32.7 56.5/32.8 56.5/32.8 56.6/32.7 56.9/32.7
+EC-O365→COCO-S .98→.99 53.5/31.1 53.3/31.7 53.4/31.3 52.6/30.5 53.6/31.1
+S7
+
+===== PDF PAGE 21 =====
+Figure S3. Latency-budget-aware continuums, batched serving frontiers, and hardware speedup retention across all 17 pretrained
+detectors (supplementing Tab. 2). (a) Complete 11-tier continuum (β ∈ [0%, +100%]) for IR-ODWSP-DYN (Algorithm 2), IR-ODWSP-
+SG (Algorithm 3), and IR-ODWSP-AUTO (strictly monotonic transitions across all budgets). (b) Streaming (B=1) and batched serving
+(B=8) CUDAGraph Pareto frontiers vs. Official TTA (NMS). (c) On-chip sm 120 IPluginV3 kernel microbenchmarks (1.34×–2.35×).
+(d) Individual checkpoint speedup retention (ρ1, ρ8 ≥ 0.99) across all 17 models at β = +100%.
+Table S7. Complete 11-tier latency-budget-aware continuums (β ∈ {0%, +10%, . . . , +100%}) and unconstrained upper bound
+(IR-ODWSP+) across all 17 detectors, supplementing Tab. 2 with B=1 PyTorch latencies (PT1, ms/img), batched CUDAGraph B=8
+latencies (IR-ODWSP-AUTO reports both B=1 and B=8-budgeted envelopes), and speedup-retention ratios ρb(min17) (0.022–0.069 AP
+FP16 parity, 0 retraining, 0 NMS/WBF; β=0% single-head floor d0 reports pure collapsed weights [53.79/33.87] without YOLO26’s o2m
+gate [53.84/33.88 in Tabs. 1 and 2]).
+IR-ODWSP-DYN (Algorithm 2) IR-ODWSP-SG (Algorithm 3) IR-ODWSP-AUTO (Holdout-Selected Envelope)
+Budget β PT1 CG1 CG8 ID / OOD PT1 CG1 CG8 ID / OOD PT1 CG1 / CG8 ρ1(min) ρ8(min) APs ID / OOD
++0% 8.07 2.22 1.62 53.79/33.87 8.07 2.22 1.62 53.79/33.87 8.07 2.22 / 1.62 1.00(1.00) 1.00(1.00) 35.40 53.79/33.87
++10% 9.26 2.29 1.69 54.08/33.94 8.97 2.29 1.69 54.04/33.94 9.26 2.29 / 1.67 1.12(1.00) 1.02(1.00) 35.76 54.08/33.94
++20% 9.96 2.35 1.72 54.26/34.01 9.52 2.35 1.72 54.24/33.98 10.13 2.36 / 1.72 1.17(1.01) 1.04(1.00) 36.12 54.31/34.02
++30% 10.90 2.41 1.79 54.34/34.08 10.27 2.37 1.75 54.39/33.98 11.80 2.43 / 1.78 1.28(1.01) 1.05(1.00) 36.50 54.47/34.07
++40% 12.98 2.67 2.01 54.60/34.10 9.86 2.45 1.79 54.51/33.87 12.99 2.67 / 1.84 1.31(1.01) 1.14(1.00) 36.75 54.63/34.07
++50% 15.20 3.03 2.41 54.68/34.27 11.02 2.64 1.91 54.53/33.95 14.89 3.05 / 2.00 1.36(1.03) 1.15(1.00) 36.93 54.69/34.21
++60% 17.04 3.23 2.54 54.73/34.28 12.62 2.92 2.09 54.58/34.03 16.31 3.25 / 2.46 1.39(1.03) 1.19(1.00) 36.97 54.73/34.25
++70% 16.63 3.41 2.86 54.75/34.25 13.87 3.34 2.47 54.65/34.14 15.59 3.45 / 2.60 1.41(1.18) 1.20(1.04) 37.01 54.77/34.20
++80% 15.50 3.53 3.07 54.77/34.24 15.48 3.57 2.66 54.72/34.21 13.92 3.58 / 2.68 1.41(1.23) 1.21(1.04) 37.02 54.80/34.20
++90% 14.38 3.61 3.20 54.78/34.21 13.53 3.80 3.16 54.78/34.18 12.80 3.66 / 2.71 1.39(1.19) 1.21(1.00) 37.07 54.81/34.16
++100% 13.84 3.65 3.25 54.79/34.21 12.69 3.91 3.40 54.83/34.18 12.69 3.74 / 2.72 1.35(1.14) 1.19(1.00) 37.09 54.83/34.18
+Official TTA (NMS) — — — — — — — — 57.30 19.03 / 13.55 — — 38.12 54.98/35.77
+IR-ODWSP+ (Unconstrained) 383.8 222.1 108.6 55.91/35.34 142.4 116.7 88.5 55.79/35.41 291.6 208.8 / 126.4 — — 39.34 55.91/35.44
+C.3. Latency-Budget-Aware Continuums, Batched
+Serving & Per-Detector Audit
+Directly supplementing Secs. 4.5 and 6.1 and expanding
+Tab. 2, Figs. S3 and S4 and Tabs. S7 to S10 report the com-
+plete 11-tier positive-budget continuums, batched B=8 serv-
+ing frontiers, and per-detector 10%-step trajectories across
+all 3 architectures and 17 scales:
+1. 11-Tier Continuum, Batched B=8 Serving & Speedup
+Retention (Fig. S3a–c, Tab. S7): Starting from com-
+piled single-head d0 (53.79 AP without YOLO26’s o2m
+gate; 53.84 AP with gate in Tabs. 1 and 2), across Py-
+Torch (53.79 → 54.71 AP), batched CUDAGraph B=8
+(1.62 → 2.72 ms/img, 53.79 → 54.73 AP), and stream-
+ing CUDAGraph B=1 (2.22 → 3.74 ms/img, 53.79 →
+54.83 AP), all transitions are strictly non-decreasing with-
+out retraining. On-chip sm 120 IPluginV3 fusion
+(1.34×–2.35× faster kernels, Fig. S3c) and 2-stream
+fork-join cudaGraph t capture raise mean speedup re-
+tention to ρ1=1.35× and ρ8=1.19× (min17 ρb ≥ 0.99;
+54.71 AP under min17 ρb ≥ 1.002), running 5.0× faster
+at B=8 than Official TTA (13.55 ms).
+S8
+
+===== PDF PAGE 22 =====
+Figure S4. Per-scale accuracy–latency trajectories across all 3 architectures (4 checkpoint tracks, 17 scales) and 11 budgets
+(β ∈ {0%, +10%, +20%, . . . , +100%}), expanding Tab. 2. X-axis: streaming TensorRT 11.4 FP16 (B=1, +CUDAGraph)
+latency (ms/img); Y-axis: MS COCO val2017 AP (%). (a) YOLO26 (N, S, M, L, X). (b) EdgeCrafter — Pure COCO (S, M,
+L, X). (c) EdgeCrafter — Objects365→COCO (S, M, L, X). (d) RF-DETR (N, S, M, L). Gray dotted curves connect official
+1.00× checkpoints; solid/dashed curves trace IR-ODWSP-DYN/ IR-ODWSP-SG across 10%-step budgets (black rings mark β ≤ +10%;
+coordinates in Tabs. S9 and S10), enabling smaller scales (ecdet o3652coco l, rfdetr s, rfdetr m) to match or surpass official
+next-larger backbones.
+Table S8. Per-detector expansion of Tab. 2 focusing on detailed β ≤ +10% budget metrics across all 17 checkpoints and 4 detector
+families (contrasted against 1.00×, Official TTA [NMS], and unconstrained IR-ODWSP+). At β ≤ +10%, we report streaming B=1
+PyTorch latency (ms), streaming B=1 TensorRT+CUDAGraph latency (ms and relative overhead ∆TRT% over native T0), MS COCO
+val2017 AP (∆AP vs. Official 1.00×), small-object APs, and zero-shot COCO-O mAP (when dual-head overhead exceeds +10%,
+IR-ODWSP-SG falls back to compiled single-head d0).
+1.00× (β=0%) IR-ODWSP-DYN (Algorithm 2, β ≤ +10%) IR-ODWSP-SG (Algorithm 3, β ≤ +10%) Ref. & Upper Bound
+Detector PT1 TRT1 Off/Ours ID Off/Ours OOD PT1 TRT1 (∆%) ID (∆AP) APs OOD PT1 TRT1 (∆%) ID (∆AP) APs OOD Off. TTA (TRT1/ID) IR-ODWSP+ (ID/OOD)
+yolo26n 5.39 0.52 40.07/40.15 18.39/18.42 10.41 0.55 (+5.7%) 40.74 (+0.67) 20.61 18.56 5.39 0.52 (+0.0%) 40.11 (+0.05) 19.81 18.45 4.5/42.68 42.57/20.25
+yolo26s 5.77 0.63 47.79/47.90 24.41/24.50 5.77 0.63 (+0.0%) 47.85 (+0.06) 29.43 24.40 5.77 0.63 (+0.0%) 47.85 (+0.06) 29.43 24.40 6.0/49.96 49.89/26.19
+yolo26m 6.19 1.01 52.50/52.59 27.50/27.54 6.19 1.07 (+6.1%) 52.83 (+0.33) 36.52 27.33 6.19 1.07 (+6.1%) 52.83 (+0.33) 36.52 27.33 7.6/54.02 53.97/29.34
+yolo26l 7.99 1.42 54.35/54.51 29.54/29.62 7.99 1.45 (+2.1%) 54.89 (+0.54) 37.98 29.63 7.99 1.45 (+2.1%) 54.89 (+0.54) 37.98 29.63 10.4/55.49 55.45/30.77
+yolo26x 8.14 2.06 56.88/56.92 32.66/32.75 8.14 2.16 (+4.9%) 57.18 (+0.30) 41.32 32.84 8.14 2.16 (+4.9%) 57.18 (+0.30) 41.32 32.84 14.6/57.79 57.68/33.80
+YOLO26 Mean 6.70 1.13 50.32/50.42 26.50/26.57 7.70 1.17 (+3.8%) 50.70 (+0.38) 33.17 26.55 6.70 1.17 (+2.6%) 50.57 (+0.26) 33.01 26.53 8.6/51.99 51.91/28.07
+ecdet s 9.86 2.17 51.71/51.73 30.08/30.08 10.72 2.30 (+5.7%) 51.81 (+0.10) 32.82 30.12 10.72 2.30 (+5.7%) 51.81 (+0.10) 32.82 30.12 18.1/52.53 53.25/31.71
+ecdet m 9.80 3.01 54.22/54.22 35.32/35.35 10.80 3.15 (+5.0%) 54.26 (+0.05) 35.94 35.41 10.80 3.15 (+5.0%) 54.26 (+0.05) 35.94 35.41 24.2/54.92 55.51/36.79
+ecdet l 9.74 4.30 56.99/56.99 43.78/43.76 11.40 4.44 (+3.1%) 57.05 (+0.06) 38.84 43.82 11.40 4.44 (+3.1%) 57.05 (+0.06) 38.84 43.82 33.0/57.63 58.37/44.62
+ecdet x 9.74 4.65 57.86/57.89 45.21/45.37 11.68 4.81 (+3.5%) 57.99 (+0.13) 38.84 45.50 11.68 4.81 (+3.5%) 57.99 (+0.13) 38.84 45.50 35.6/58.39 59.19/46.65
+ECDet-COCO Mean 9.79 3.53 55.19/55.21 38.60/38.64 11.15 3.67 (+4.3%) 55.28 (+0.09) 36.61 38.71 11.15 3.67 (+4.3%) 55.28 (+0.09) 36.61 38.71 27.7/55.87 56.58/39.94
+ecdet o3652coco s 9.45 2.26 53.53/53.58 31.11/31.14 10.38 2.28 (+0.9%) 53.65 (+0.12) 35.20 31.22 10.38 2.28 (+0.9%) 53.65 (+0.12) 35.20 31.22 18.0/54.19 55.03/33.04
+ecdet o3652coco m 10.02 3.01 56.75/56.76 37.55/37.55 10.41 3.01 (+0.0%) 56.73 (-0.02) 38.64 37.51 10.41 3.01 (+0.0%) 56.73 (-0.02) 38.64 37.51 27.9/57.29 58.14/38.93
+ecdet o3652coco l 9.94 4.31 59.04/59.05 45.18/45.21 11.46 4.47 (+3.7%) 59.07 (+0.03) 42.27 45.34 11.46 4.47 (+3.7%) 59.07 (+0.03) 42.27 45.34 33.2/59.70 60.31/46.51
+ecdet o3652coco x 10.14 4.46 59.87/59.90 47.32/47.34 11.92 4.48 (+0.5%) 59.89 (+0.01) 42.35 47.32 11.92 4.48 (+0.5%) 59.89 (+0.01) 42.35 47.32 37.8/60.37 61.10/48.54
+ECDet-O365→C Mean 9.89 3.51 57.30/57.32 40.29/40.31 11.04 3.56 (+1.3%) 57.33 (+0.04) 39.62 40.35 11.04 3.56 (+1.3%) 57.33 (+0.04) 39.62 40.35 29.2/57.89 58.64/41.75
+rfdetr n 5.59 0.70 48.41/48.49 30.12/30.10 7.11 0.76 (+8.7%) 49.53 (+1.12) 27.13 30.47 7.11 0.76 (+8.7%) 49.53 (+1.12) 27.13 30.47 14.0/51.18 54.63/33.58
+rfdetr s 6.19 0.90 52.94/53.00 31.89/32.06 7.77 0.96 (+6.8%) 53.73 (+0.79) 34.33 32.15 7.77 0.96 (+6.8%) 53.73 (+0.79) 34.33 32.15 12.0/54.79 57.65/34.29
+rfdetr m 6.59 1.04 54.75/54.91 32.44/32.70 8.15 1.11 (+6.3%) 55.22 (+0.47) 36.52 32.78 8.15 1.11 (+6.3%) 55.22 (+0.47) 36.52 32.78 13.7/56.10 58.68/34.15
+rfdetr l 6.67 1.25 56.53/56.61 32.57/32.44 7.18 1.33 (+6.5%) 56.88 (+0.35) 39.28 32.67 7.18 1.33 (+6.5%) 56.88 (+0.35) 39.28 32.67 13.1/57.68 59.11/33.27
+RF-DETR Mean 6.26 0.97 53.16/53.25 31.75/31.82 7.55 1.04 (+7.1%) 53.84 (+0.68) 34.31 32.02 7.55 1.04 (+7.1%) 53.84 (+0.68) 34.31 32.02 13.2/54.94 57.52/33.82
+17-Model Mean 8.07 2.22 53.78/53.84 33.83/33.88 9.26 2.29 (+4.1%) 54.08 (+0.30) 35.76 33.94 8.97 2.29 (+3.8%) 54.04 (+0.26) 35.72 33.94 19.03/54.98 55.91/35.44
+2. Per-Detector β ≤ +10% Audit & Per-Scale 10%-Step
+Trajectories (Fig. S3d, Fig. S4, Tabs. S8 to S10): Ta-
+ble S8 reports per-checkpoint metrics at β ≤ +10%
+(PT1 ms, TRT B=1 ms/∆%, COCO AP, APs, COCO-
+O mAP, and family sub-means), while Fig. S4 and
+Tabs. S9 and S10 trace every scale of YOLO26, Edge-
+Crafter (COCO & O365→COCO), and RF-DETR
+across 0%–+100%. Every checkpoint (0.52–0.70 ms
+yolo26n/rfdetr n to 4.65 ms ecdet x) obeys
+T (g) ≤ (1 + β)T0 and ρb ≥ 0.99, letting smaller scales
+match or surpass next-larger backbones without retrain-
+ing.
+S9
+
+===== PDF PAGE 23 =====
+Table S9. Complete per-detector 10%-step budget continuum (β ∈ {0%, +10%, +20%, . . . , +100%}) for IR-ODWSP-DYN (Al-
+gorithm 2) across all 17 checkpoints and 4 detector families, expanding Tab. 2 and providing the exact numerical coordinates (TRT
+B=1 ms / MS COCO AP) plotted in Fig. S4 (+0% reports the compiled single-head FP16 engine floor d0; rightmost column lists
+holdout-selected IR-ODWSP-AUTO at β ≤ +100%).
+Detector +0% +10% +20% +30% +40% +50% +60% +70% +80% +90% +100% Auto (+100%)
+yolo26n 0.52/40.11 0.55/40.74 0.55/40.74 0.55/40.74 0.55/40.74 0.55/40.74 0.55/40.74 0.55/40.74 0.55/40.74 0.55/40.74 0.55/40.74 1.00/41.02
+yolo26s 0.63/47.85 0.63/47.85 0.75/48.41 0.80/48.52 0.80/48.52 0.80/48.52 0.80/48.52 0.80/48.52 0.80/48.52 0.80/48.52 0.80/48.52 0.80/48.52
+yolo26m 1.01/52.52 1.07/52.83 1.07/52.83 1.07/52.83 1.40/53.07 1.40/53.07 1.40/53.07 1.40/53.07 1.40/53.07 1.40/53.07 1.40/53.07 1.65/53.27
+yolo26l 1.42/54.37 1.45/54.89 1.45/54.89 1.79/54.90 1.85/55.08 1.85/55.08 1.85/55.08 1.85/55.08 1.85/55.08 1.85/55.08 1.85/55.08 2.15/55.15
+yolo26x 2.06/56.90 2.16/57.18 2.16/57.18 2.65/57.36 2.65/57.36 2.65/57.36 2.65/57.36 2.65/57.36 2.65/57.36 2.65/57.36 2.65/57.36 3.00/57.40
+YOLO26 Mean 1.13/50.35 1.17/50.70 1.20/50.81 1.37/50.87 1.45/50.95 1.45/50.95 1.45/50.95 1.45/50.95 1.45/50.95 1.45/50.95 1.45/50.95 1.72/51.07
+ecdet s 2.17/51.73 2.30/51.81 2.30/51.81 2.30/51.81 2.30/51.81 2.30/51.81 3.41/52.11 3.41/52.11 3.41/52.11 3.41/52.11 3.41/52.11 4.25/52.21
+ecdet m 3.01/54.22 3.15/54.26 3.15/54.26 3.15/54.26 4.08/54.43 4.27/54.58 4.27/54.58 4.27/54.58 4.27/54.58 5.56/54.66 5.56/54.66 5.56/54.66
+ecdet l 4.30/56.99 4.44/57.05 4.44/57.05 4.44/57.05 5.82/57.09 6.10/57.28 6.10/57.28 7.23/57.37 7.23/57.37 7.23/57.37 7.23/57.37 7.23/57.37
+ecdet x 4.65/57.88 4.81/57.99 4.81/57.99 4.81/57.99 4.81/57.99 6.75/58.17 6.75/58.17 7.80/58.31 7.80/58.31 7.80/58.31 7.80/58.31 7.80/58.31
+ECDet-COCO Mean 3.53/55.21 3.67/55.28 3.67/55.28 3.67/55.28 4.25/55.33 4.85/55.46 5.13/55.54 5.68/55.59 5.68/55.59 6.00/55.61 6.00/55.61 6.21/55.64
+ecdet o3652coco s 2.26/53.55 2.28/53.65 2.28/53.65 2.28/53.65 2.28/53.65 2.28/53.65 3.46/53.88 3.84/53.89 3.84/53.89 3.84/53.89 4.37/54.05 3.95/54.05
+ecdet o3652coco m 3.01/56.76 3.01/56.73 3.01/56.73 3.01/56.73 3.01/56.73 4.25/57.02 4.69/57.01 4.69/57.01 5.37/57.01 5.53/57.11 5.53/57.11 5.53/57.11
+ecdet o3652coco l 4.31/59.04 4.47/59.07 4.47/59.07 4.47/59.07 4.47/59.07 6.16/59.21 6.63/59.27 6.63/59.27 7.37/59.43 7.37/59.43 7.37/59.43 7.37/59.43
+ecdet o3652coco x 4.46/59.89 4.48/59.89 5.12/59.90 5.12/59.90 6.00/59.88 6.61/59.90 6.61/59.90 7.19/60.08 7.76/60.22 7.76/60.22 7.76/60.22 7.76/60.22
+ECDet-O365→C Mean 3.51/57.31 3.56/57.33 3.72/57.34 3.72/57.34 3.94/57.33 4.83/57.44 5.35/57.52 5.59/57.56 6.09/57.63 6.12/57.66 6.26/57.70 6.15/57.70
+rfdetr n 0.70/48.15 0.76/49.53 0.82/51.09 0.89/51.54 0.96/52.48 1.00/52.50 1.00/52.50 1.00/52.50 1.00/52.50 1.00/52.50 1.00/52.50 1.00/52.50
+rfdetr s 0.90/53.01 0.96/53.73 1.03/54.82 1.03/54.82 1.25/55.21 1.27/55.53 1.41/55.81 1.41/55.81 1.41/55.81 1.41/55.81 1.41/55.81 1.23/55.81
+rfdetr m 1.04/54.92 1.11/55.22 1.11/55.22 1.11/55.22 1.45/57.07 1.45/57.07 1.45/57.07 1.45/57.07 1.45/57.07 1.45/57.07 1.45/57.07 1.45/57.07
+rfdetr l 1.25/56.58 1.33/56.88 1.45/56.85 1.56/57.46 1.73/57.95 1.82/58.00 1.82/58.00 1.82/58.00 1.82/58.00 1.82/58.00 1.82/58.00 1.82/58.00
+RF-DETR Mean 0.97/53.16 1.04/53.84 1.10/54.49 1.15/54.76 1.35/55.68 1.39/55.78 1.42/55.84 1.42/55.84 1.42/55.84 1.42/55.84 1.42/55.84 1.38/55.84
+17-Model Mean 2.22/53.79 2.29/54.08 2.35/54.26 2.41/54.34 2.67/54.60 3.03/54.68 3.23/54.73 3.41/54.75 3.53/54.77 3.61/54.78 3.65/54.79 3.74/54.83
+Table S10. Complete per-detector 10%-step budget continuum (β ∈ {0%, +10%, +20%, . . . , +100%}) for IR-ODWSP-SG (Al-
+gorithm 3) across all 17 checkpoints and 4 detector families, expanding Tab. 2 and providing the exact numerical coordinates (TRT
+B=1 ms / MS COCO AP) plotted in Fig. S4 (+0% reports the compiled single-head FP16 engine floor d0; rightmost column lists
+holdout-selected IR-ODWSP-AUTO at β ≤ +100%).
+Detector +0% +10% +20% +30% +40% +50% +60% +70% +80% +90% +100% Auto (+100%)
+yolo26n 0.52/40.11 0.52/40.11 0.52/40.11 0.52/40.11 0.52/40.11 0.52/40.11 0.81/40.50 0.81/40.50 0.81/40.50 0.81/40.50 1.00/41.02 1.00/41.02
+yolo26s 0.63/47.85 0.63/47.85 0.63/47.85 0.63/47.85 0.63/47.85 0.63/47.85 0.63/47.85 0.63/47.85 1.12/48.52 1.12/48.52 1.12/48.52 0.80/48.52
+yolo26m 1.01/52.52 1.07/52.83 1.07/52.83 1.07/52.83 1.07/52.83 1.07/52.83 1.07/52.83 1.65/53.27 1.65/53.27 1.65/53.27 1.65/53.27 1.65/53.27
+yolo26l 1.42/54.37 1.45/54.89 1.45/54.89 1.45/54.89 1.45/54.89 1.45/54.89 2.15/55.15 2.15/55.15 2.15/55.15 2.15/55.15 2.15/55.15 2.15/55.15
+yolo26x 2.06/56.90 2.16/57.18 2.16/57.18 2.16/57.18 2.16/57.18 3.00/57.40 3.00/57.40 3.00/57.40 3.00/57.40 3.00/57.40 3.00/57.40 3.00/57.40
+YOLO26 Mean 1.13/50.35 1.17/50.57 1.17/50.57 1.17/50.57 1.17/50.57 1.33/50.62 1.53/50.75 1.65/50.83 1.75/50.97 1.75/50.97 1.78/51.07 1.72/51.07
+ecdet s 2.17/51.73 2.30/51.81 2.30/51.81 2.30/51.81 2.30/51.81 2.30/51.81 2.30/51.81 2.30/51.81 3.81/51.98 4.00/52.11 4.25/52.21 4.25/52.21
+ecdet m 3.01/54.22 3.15/54.26 3.15/54.26 3.15/54.26 3.15/54.26 3.15/54.26 4.72/54.43 4.94/54.58 4.94/54.58 4.94/54.58 5.82/54.66 5.56/54.66
+ecdet l 4.30/56.99 4.44/57.05 4.44/57.05 4.44/57.05 4.44/57.05 4.44/57.05 6.72/57.09 7.19/57.20 7.19/57.20 7.76/57.37 7.76/57.37 7.23/57.37
+ecdet x 4.65/57.88 4.81/57.99 4.81/57.99 4.81/57.99 4.81/57.99 4.81/57.99 4.81/57.99 7.63/58.17 7.63/58.17 8.40/58.31 8.40/58.31 7.80/58.31
+ECDet-COCO Mean 3.53/55.21 3.67/55.28 3.67/55.28 3.67/55.28 3.67/55.28 3.67/55.28 4.64/55.33 5.51/55.44 5.89/55.48 6.27/55.59 6.56/55.64 6.21/55.64
+ecdet o3652coco s 2.26/53.55 2.28/53.65 2.28/53.65 2.28/53.65 2.28/53.65 2.28/53.65 2.28/53.65 2.28/53.65 3.95/54.05 3.95/54.05 3.95/54.05 3.95/54.05
+ecdet o3652coco m 3.01/56.76 3.01/56.73 3.01/56.73 3.01/56.73 3.01/56.73 3.01/56.73 3.01/56.73 4.93/57.02 5.20/57.01 5.20/57.01 5.79/57.11 5.53/57.11
+ecdet o3652coco l 4.31/59.04 4.47/59.07 4.47/59.07 4.47/59.07 4.47/59.07 6.08/59.11 6.08/59.11 7.21/59.21 7.21/59.21 7.76/59.43 7.76/59.43 7.37/59.43
+ecdet o3652coco x 4.46/59.89 4.48/59.89 5.12/59.90 5.12/59.90 6.00/59.88 6.61/59.90 6.61/59.90 6.61/59.90 6.61/59.90 8.36/60.22 8.36/60.22 7.76/60.22
+ECDet-O365→C Mean 3.51/57.31 3.56/57.33 3.72/57.34 3.72/57.34 3.94/57.33 4.50/57.35 4.50/57.35 5.26/57.44 5.74/57.54 6.32/57.68 6.47/57.70 6.15/57.70
+rfdetr n 0.70/48.15 0.76/49.53 0.82/51.09 0.89/51.54 0.96/52.48 1.00/52.50 1.00/52.50 1.00/52.50 1.00/52.50 1.00/52.50 1.00/52.50 1.00/52.50
+rfdetr s 0.90/53.01 0.96/53.73 1.03/54.82 1.12/55.53 1.23/55.81 1.23/55.81 1.23/55.81 1.23/55.81 1.23/55.81 1.23/55.81 1.23/55.81 1.23/55.81
+rfdetr m 1.04/54.92 1.11/55.22 1.21/55.99 1.32/56.46 1.45/57.07 1.45/57.07 1.45/57.07 1.45/57.07 1.45/57.07 1.45/57.07 1.45/57.07 1.45/57.07
+rfdetr l 1.25/56.58 1.33/56.88 1.45/56.85 1.59/57.72 1.73/57.95 1.82/58.00 1.82/58.00 1.82/58.00 1.82/58.00 1.82/58.00 1.82/58.00 1.82/58.00
+RF-DETR Mean 0.97/53.16 1.04/53.84 1.13/54.69 1.23/55.31 1.34/55.83 1.38/55.84 1.38/55.84 1.38/55.84 1.38/55.84 1.38/55.84 1.38/55.84 1.38/55.84
+17-Model Mean 2.22/53.79 2.29/54.04 2.35/54.24 2.37/54.39 2.45/54.51 2.64/54.53 2.92/54.58 3.34/54.65 3.57/54.72 3.80/54.78 3.91/54.83 3.74/54.83
+S10
+
+===== PDF PAGE 24 =====
+Figure S5. Controlled ablations on dynamic and static inference-graph design under per-model relative budgets (supplementing
+Secs. 4.5 and 6.2). (a) Breaking stock-TensorRT serialization ceiling across β ∈ [0%, +100%] (54.35 → 54.83 AP). (b) Eliminating
+B=8 L2-cache thrashing (min17 ρ8 : 0.64 →≥ 0.99) without losing accuracy. (c) Complementarity of the three monolithic static-graph
+topologies (GMS,GIso,GShBB) and their envelope (GEnv) across per-model relative budgets β. (d) Per-model relative-budget scaling across all
+four detector families vs. Official TTA (NMS) on TensorRT B=1 latency.
+C.4. Controlled Ablations on Dynamic and Static
+Inference-Graph Design
+Supplementing Secs. 4.5 and 6.2, Fig. S5 (above) and
+Tabs. S11 and S12 isolate the three core design choices
+behind IR-ODWSP-DYN and IR-ODWSP-SG under per-
+model relative latency budgets β:
+1. Why Algorithm–Toolchain Co-Design Is Required
+(Fig. S5a–b, Tab. S11): Comparing three regimes side-
+by-side across β ∈ [0%, +100%] shows that (i) Speedup-
+Unaligned Expansion reaches 54.68/54.76 AP but suffers
+B=8 L2-cache thrashing (min17 ρ8 = 0.64, 3.00 ms)
+from unchunked [K·8] views and FP32 Pow gates;
+(ii) Stock-Operator Alignment (StdOp: horizontal
+Conv fusion, nested Sqrt, and 2×B=4 L2-chunked
+CUDAGraph) cuts B=8 latency (3.00 → 1.99 ms,
+min17 ρ8 = 0.985) but stalls at 54.35 AP due to seri-
+alized multi-group decoder/grid kernels; and (iii) Full
+Co-Design breaks this serialization ceiling via custom
+IPluginV3 kernels, recovering +0.48 AP (54.83 AP)
+with min17 ρb ≥ 0.99.
+2. Complementarity of Static-Graph Topologies Across
+Budgets (Fig. S5c, Tab. S12): Evaluating GMS (multi-
+scale DAG), GIso ([K·B, 3, H⋆, W ⋆] foveated iso-batch),
+and GShBB (shared-backbone multi-Stiefel fan-out) re-
+veals three hardware regimes: (i) at tight budgets
+(+10%–+50%), GShBB dominates (12/17 models at
++10%, 53.91 → 54.48 AP) by running the backbone
+once; (ii) at +60%–+100%, GMS and GIso join GShBB to
+lift GEnv (IR-ODWSP-SG) to 54.83 AP (3.91 ms CG1);
+and (iii) at +200%–Full, GIso maximizes L2 weight
+reuse (16/17 models at +200%, 55.14 AP), GMS unlocks
+the spatial ceiling (55.77 AP), GShBB maximizes COCO-
+O transfer (35.47 mAP), and GEnv reaches 55.79 AP /
+35.41 mAP.
+3. Cross-Family Per-Model Budget Scaling vs. Official
+TTA (Fig. S5d, Tab. S12): Formulating Algorithms 2
+and 3 against each model’s own T0 scales all four families
+without cross-scale subsidization: on TensorRT B=1,
+RF-DETR surpasses Official TTA (13.16 ms, 54.94 AP)
+already at β ≤ +30% (1.23 ms, 55.31 AP, 10.7× faster;
+55.84 AP at +50%), ECDet-COCO climbs monoton-
+ically from 55.19 to 55.87 AP at +200% (56.58 AP
+in IR-ODWSP+, +0.71 AP over 27.7 ms Official
+TTA [55.87 AP]), ECDet-O365→COCO overtakes Of-
+ficial TTA (29.25 ms, 57.89 AP) by +200% (57.92 AP;
+58.64 AP in IR-ODWSP+), and YOLO26 scales mono-
+tonically from 50.35 (50.42 with gate) to 51.07 AP at
++100% (51.91 AP in IR-ODWSP+).
+S11
+
+===== PDF PAGE 25 =====
+Table S11. Controlled Ablation 1: Speedup-Unaligned vs. Stock-Operator Speedup-Aligned vs. Full Algorithm–Toolchain Co-Design
+across budgets β ∈ {0%, +10%, +20%, +30%, +50%, +70%, +100%} on all 17 detectors. Without ρb constraints, Unaligned suffers
+B=8 L2-cache thrashing (min17 ρ8=0.64, 3.00 ms); stock-operator alignment (StdOp) cuts B=8 latency (1.99 ms, min17 ρ8=0.985)
+but stalls at 54.35 AP; full co-design reclaims 54.83 AP while maintaining min17 ρb ≥ 0.99.
+(i) Unaligned-SG (No ρb Gate) (i) Unaligned-Dyn (No ρb Gate) (ii) StdOp-Auto (Stock TRT) (iii) Co-Design (CG-B=8-Bud.) (iii) Co-Design (CG-B=1-Bud.)
+Budget β CG1/CG8 min ρ8(ρ8) ID / OOD CG1/CG8 min ρ8(ρ8) ID / OOD CG1/CG8 min ρ8(ρ8) ID / OOD CG8 min ρ8(ρ8) ID / OOD CG1 min ρ1(ρ1) ID / OOD
++0% 2.22/1.62 1.00(1.00) 53.79/33.87 2.22/1.62 1.00(1.00) 53.79/33.87 2.22/1.62 1.00(1.00) 53.79/33.87 1.62 1.00(1.00) 53.79/33.87 2.22 1.00(1.00) 53.79/33.87
++10% 2.23/1.68 0.86(0.97) 54.05/34.06 2.20/1.65 0.91(0.99) 54.06/34.06 2.25/1.65 1.00(1.01) 53.82/33.91 1.67 1.00(1.02) 53.83/33.92 2.29 1.00(1.12) 54.08/33.94
++20% 2.29/1.70 0.86(0.98) 54.17/34.09 2.23/1.67 0.84(0.98) 54.11/34.09 2.31/1.67 1.00(1.03) 53.89/33.99 1.72 1.00(1.04) 53.98/33.91 2.36 1.01(1.17) 54.31/34.02
++30% 2.34/1.73 0.77(0.98) 54.32/34.14 2.27/1.69 0.84(0.98) 54.19/34.10 2.34/1.69 1.00(1.04) 53.91/33.99 1.78 1.00(1.05) 54.08/33.94 2.43 1.01(1.28) 54.47/34.07
++50% 2.54/1.83 0.64(0.99) 54.40/34.17 2.40/1.75 0.84(0.99) 54.40/34.15 2.49/1.78 1.00(1.07) 53.93/34.00 2.00 1.00(1.15) 54.36/34.14 3.05 1.03(1.36) 54.69/34.21
++70% 2.79/2.00 0.64(1.01) 54.43/34.22 2.51/1.79 0.84(1.00) 54.45/34.14 2.55/1.81 0.99(1.08) 54.03/34.01 2.60 1.04(1.20) 54.56/34.32 3.45 1.18(1.41) 54.77/34.20
++100% 3.76/3.00 0.64(0.96) 54.76/34.47 3.27/2.50 0.84(1.00) 54.68/34.30 2.82/1.99 0.99(1.11) 54.35/34.08 2.72 1.00(1.19) 54.73/34.25 3.74 1.14(1.35) 54.83/34.18
+Table S12. Controlled Ablations 2 & 3: Monolithic Single-Engine Static-Graph Topologies (GMS,GIso,GShBB) and Holdout Envelope
+(GEnv) Across Per-Model Relative Latency Budgets β on all 17 detectors (from β=0% to +100% and extended multi-view regimes
++200%, +500%, Full; vs. Official TTA [NMS]). GShBB dominates tight sub-2-view budgets (+10%–+50%) via single-backbone Stiefel
+fan-out, GIso dominates multi-view budgets (+200%–+500%) via L2 weight reuse, and GMS unlocks the spatial ceiling at Full while GShBB
+maximizes zero-shot OOD.
+Multi-Scale (GMS) Foveated Iso (GIso) Iso+ShBB (GShBB) Static Envelope (GEnv) Family GEnv COCO AP
+Budget β CG1/8 ID / OOD CG1/8 ID / OOD CG1/8 ID / OOD CG1/8 ID / OOD Mix Y26 EC ECO→C RF
++0% 2.22/1.62 53.79/33.87 2.22/1.62 53.79/33.87 2.22/1.62 53.79/33.87 2.22/1.62 53.79/33.87 0/0/0 50.35 55.21 57.31 53.16
++10% 2.23/1.63 53.93/33.90 2.22/1.62 53.79/33.87 2.28/1.68 53.91/33.92 2.29/1.69 54.04/33.94 3/0/12 50.57 55.28 57.33 53.84
++20% 2.25/1.65 54.11/33.95 2.22/1.62 53.79/33.87 2.34/1.72 54.22/33.98 2.35/1.72 54.24/33.98 3/0/12 50.57 55.28 57.34 54.69
++30% 2.26/1.66 54.17/33.96 2.29/1.70 53.77/34.12 2.37/1.75 54.38/33.98 2.37/1.75 54.39/33.98 1/0/14 50.57 55.28 57.34 55.31
++40% 2.29/1.70 54.36/33.87 2.29/1.70 53.77/34.12 2.45/1.79 54.48/33.85 2.45/1.79 54.51/33.87 3/0/12 50.57 55.28 57.33 55.83
++50% 2.53/1.80 54.37/33.95 2.31/1.73 53.81/34.06 2.45/1.79 54.48/33.85 2.64/1.91 54.53/33.95 5/1/9 50.62 55.28 57.35 55.84
++60% 2.95/2.04 54.42/34.05 2.33/1.75 53.86/33.99 2.51/1.82 54.48/33.85 2.92/2.09 54.58/34.03 8/2/6 50.75 55.33 57.35 55.84
++70% 3.19/2.30 54.46/34.11 2.35/1.77 53.91/33.93 2.79/1.98 54.50/33.91 3.34/2.47 54.65/34.14 10/3/3 50.83 55.44 57.44 55.84
++80% 3.41/2.41 54.54/34.19 2.35/1.77 53.91/33.93 3.24/2.40 54.56/34.00 3.57/2.66 54.72/34.21 11/3/3 50.97 55.48 57.54 55.84
++90% 3.42/2.43 54.54/34.20 3.21/2.70 54.00/33.99 3.69/2.70 54.60/34.05 3.80/3.16 54.78/34.18 7/7/3 50.97 55.59 57.68 55.84
++100% 3.55/2.49 54.60/34.29 3.21/2.70 54.00/33.99 3.90/3.23 54.64/33.99 3.91/3.40 54.83/34.18 5/7/5 51.07 55.64 57.70 55.84
++200% 4.10/3.06 54.86/34.49 5.47/5.01 55.13/34.74 4.55/3.83 54.85/34.43 5.50/5.02 55.14/34.73 1/16/0 51.18 55.87 57.92 56.57
++500% 8.93/7.92 55.18/34.87 9.81/9.40 55.40/35.03 8.74/7.51 55.14/34.84 10.91/10.54 55.42/35.03 2/14/1 51.35 56.16 58.22 56.96
+Full 122.5/89.8 55.77/35.28 37.0/36.4 55.62/35.31 109.4/83.5 55.70/35.47 116.7/88.5 55.79/35.41 11/1/5 51.57 56.59 58.64 57.43
+S12
+
+===== PDF PAGE 26 =====
+Figure S6. Per-scale accuracy–latency contraction trajectories across all 3 architectures (4 checkpoint tracks, 17 scales) under
+negative latency budgets (β ∈ {0%,−10%,−20%, . . . ,−100%}), expanding Tab. 2. X-axis: streaming TensorRT 11.4 FP16
+(B=1, +CUDAGraph) latency (ms/img); Y-axis: MS COCO val2017 AP (%). (a) YOLO26 (N, S, M, L, X). (b) EdgeCrafter
+— Pure COCO (S, M, L, X). (c) EdgeCrafter — Objects365→COCO (S, M, L, X). (d) RF-DETR (N, S, M, L). Gray dotted
+curves connect official 1.00× checkpoints across scales; colored curves trace holdout-selected closed-form bridged subgraph contraction
+across 10% negative budget steps (black rings mark β ≤ −10%). Collapsed ultra-shallow / 0-decoder / null regimes (AP < 5.0%) are
+omitted from the plot to preserve scale readability; all 11 tiers (0% to −100%) are reported in full in Tab. S13.
+C.5. Negative-Budget Subgraph Contraction Con-
+tinuum & Per-Detector Breakdown
+Directly expanding the β ≤ −10% row of Tab. 2, Fig. S6
+(above) and Tabs. S13 and S14 evaluate zero-gradient sub-
+graph contraction across all 17 detectors and 11 negative
+steps (β ∈ {0%,−10%, . . . ,−100%}):
+1. Per-Scale Non-Collapsed Trajectories (Fig. S6,
+Tab. S13): Figure S6 plots streaming TensorRT B=1
+latency vs. COCO AP across YOLO26, EdgeCrafter
+(Pure COCO and O365→COCO), and RF-DETR (omit-
+ting AP < 5.0% regimes; all 11 steps in Tab. S13).
+Compute-dense scales contract smoothly (β ≤ −50%:
+yolo26x 38.65 AP in 1.03 ms, ecdet x 46.82 AP in
+2.30 ms, rfdetr l 39.31 AP in 0.55 ms), whereas sub-
+ms scales (yolo26n 0.52 ms, rfdetr n 0.70 ms) hit
+sequential launch floors and switch to layer bypass.
+2. Hardware Scaling Regimes Across B=1, Batched
+B=8 & PyTorch B=1 (Tab. S14): Solving Tmode(g) ≤
+(1 + β)T0,mode per runtime reveals Amdahl’s law: at
+β ≤ −10%, streaming CUDAGraph B=1 cuts 17-model
+mean latency by −17.3% (2.22 → 1.78 ms) while re-
+taining 95.6% ID AP (51.62 AP) and 98.6% COCO-O
+mAP (33.48 mAP); batched CUDAGraph B=8 retains
+48.84 AP (90.7%) at −30%, 44.37 AP (82.3%) at −50%,
+and 31.05 AP (56.7%) at −70%.
+3. Cross-Scale Dominance: Reduced-Budget Second-
+Smallest Models Surpass Smallest Models: When
+reducing budgets without retraining, every fam-
+ily’s second-smallest model (yolo26s, ecdet m,
+ecdet o3652coco m, rfdetr s) offers con-
+tracted options surpassing its native 1.00× smallest
+model (yolo26n, ecdet s, ecdet o3652coco s,
+rfdetr n) in both speed and AP. Under PyTorch
+B=1, all 4/4 tracks achieve dual dominance: yolo26s
+at −10% (4.04 ms, 47.41 AP) and −30% (3.97 ms,
+45.09 AP) beats yolo26n (5.39 ms, 40.10 AP; up to
+26.4% faster, +7.31 AP); ecdet m at −10% (8.23 ms,
+53.45 AP) and −20% (7.21 ms, 52.55 AP) beats
+ecdet s (9.86 ms, 51.73 AP); ecdet o3652coco m
+at −10% (8.46 ms, 56.01 AP) and −20% (7.33 ms,
+55.16 AP) beats ecdet o3652coco s (9.45 ms,
+53.55 AP); and rfdetr s at −10% (5.23 ms,
+49.49 AP) beats rfdetr n (5.59 ms, 48.49 AP).
+Under batched TRT+CUDAGraph B=8, yolo26s
+(−40%: 0.11 < 0.15 ms, 40.80 > 40.10 AP), ecdet m
+(−10%: 1.71 < 1.83 ms, 52.91 > 51.73 AP), and
+ecdet o3652coco m (−10%: 1.71 < 1.84 ms,
+55.36 > 53.55 AP) likewise beat their smallest models
+in both speed and AP.
+4. Closed-Form MM-FW-Ridge Subgraph Bridges vs.
+Naive Bypass (Tab. S14): Fitting MM-FW-Ridge
+bridges strictly on Dcal rescues +5.99 AP ID /
++5.38 mAP OOD across 17 models on deep contraction
+and lifts YOLO26 PAN-neck bypass (384 × 384) from
+1.37 to 18.95 AP mean (+17.58 AP; 4.55 → 27.04 AP
+on yolo26x).
+S13
+
+===== PDF PAGE 27 =====
+Table S13. Complete per-detector 10%-step negative-budget contraction continuum (β ∈ {0%,−10%,−20%, . . . ,−100%}) across
+all 17 checkpoints and 4 detector families, expanding Tab. 2 and providing the complete numerical coordinates (TRT B=1 ms /
+MS COCO AP) underlying Fig. S6 (including extreme −70%–−100% regimes omitted from the plot; 0% reports the 300-slot single-head
+anchor n00, and the rightmost column reports compute-bound batched CUDAGraph B=8 at β ≤ −50%).
+Detector 0% -10% -20% -30% -40% -50% -60% -70% -80% -90% -100% CG8 (-50%)
+yolo26n 0.52/40.10 0.46/32.01 0.34/7.67 0.34/7.67 0.17/0.16 0.17/0.16 0.17/0.16 0.15/0.18 0.08/0.04 0.00/0.00 0.00/0.00 0.07/32.01
+yolo26s 0.63/47.83 0.54/45.09 0.48/27.62 0.41/13.46 0.37/13.64 0.17/0.33 0.17/0.33 0.17/0.33 0.10/0.05 0.00/0.00 0.00/0.00 0.10/38.26
+yolo26m 1.01/52.51 0.85/51.61 0.79/50.40 0.65/46.59 0.59/34.46 0.48/21.98 0.29/0.94 0.29/0.94 0.11/0.06 0.08/0.01 0.00/0.00 0.19/46.59
+yolo26l 1.42/54.36 1.21/53.36 1.11/50.54 0.98/48.28 0.78/31.01 0.69/23.63 0.40/0.94 0.40/0.94 0.11/0.05 0.11/0.05 0.00/0.00 0.26/48.28
+yolo26x 2.06/56.90 1.79/55.99 1.46/53.47 1.39/51.46 1.20/48.96 1.03/38.65 0.82/26.82 0.47/1.06 0.35/0.80 0.10/0.08 0.00/0.00 0.45/51.46
+YOLO26 Mean 1.13/50.34 0.97/47.61 0.84/37.94 0.75/33.49 0.62/25.64 0.51/16.95 0.37/5.84 0.30/0.69 0.15/0.20 0.06/0.03 0.00/0.00 0.22/43.32
+ecdet s 2.17/51.73 1.88/49.95 1.55/46.24 1.28/39.34 1.28/39.34 0.97/10.80 0.73/0.71 0.57/0.07 0.14/0.00 0.14/0.00 0.00/0.00 0.81/46.24
+ecdet m 3.01/54.22 2.41/52.91 1.87/49.47 1.87/49.47 1.61/43.05 1.17/31.69 1.17/31.69 0.85/1.56 0.12/0.00 0.12/0.00 0.00/0.00 1.12/49.47
+ecdet l 4.30/56.99 3.16/55.60 3.16/55.60 2.56/51.66 2.56/51.66 2.03/44.57 1.46/13.68 1.07/1.92 0.77/0.09 0.00/0.00 0.00/0.00 1.19/44.57
+ecdet x 4.65/57.88 3.62/56.53 3.62/56.53 2.89/53.14 2.30/46.82 2.30/46.82 1.83/19.00 1.23/2.29 0.87/0.24 0.00/0.00 0.00/0.00 1.34/46.82
+ECDet-COCO Mean 3.53/55.21 2.77/53.75 2.55/51.96 2.15/48.40 1.94/45.22 1.62/33.47 1.30/16.27 0.93/1.46 0.47/0.08 0.06/0.00 0.00/0.00 1.11/46.77
+ecdet o3652coco s 2.26/53.55 1.95/51.66 1.62/47.47 1.35/40.41 1.35/40.41 0.99/11.90 0.76/1.03 0.59/0.08 0.15/0.00 0.15/0.00 0.00/0.00 0.81/47.47
+ecdet o3652coco m 3.01/56.76 2.41/55.36 1.85/51.79 1.85/51.79 1.62/44.82 1.22/32.08 1.06/15.10 0.85/1.60 0.12/0.00 0.12/0.00 0.00/0.00 1.13/51.79
+ecdet o3652coco l 4.31/59.04 3.25/57.78 3.25/57.78 2.61/54.38 2.03/48.06 2.03/48.06 1.38/16.66 1.10/2.34 0.79/0.12 0.06/0.00 0.00/0.00 1.19/48.06
+ecdet o3652coco x 4.46/59.88 3.53/58.56 3.53/58.56 2.82/54.43 2.24/46.75 1.95/33.19 1.78/15.43 1.24/1.74 0.87/0.08 0.14/0.00 0.00/0.00 1.33/46.75
+ECDet-O365→C Mean 3.51/57.31 2.78/55.84 2.56/53.90 2.15/50.25 1.81/45.01 1.55/31.31 1.24/12.05 0.94/1.44 0.48/0.05 0.12/0.00 0.00/0.00 1.11/48.52
+rfdetr n 0.70/48.49 0.57/42.21 0.54/39.21 0.47/25.65 0.42/8.79 0.31/0.35 0.27/0.12 0.18/0.01 0.10/0.00 0.00/0.00 0.00/0.00 0.11/30.27
+rfdetr s 0.90/52.99 0.75/50.23 0.71/46.51 0.63/44.72 0.49/25.00 0.42/15.93 0.28/0.04 0.24/0.01 0.11/0.00 0.00/0.00 0.00/0.00 0.13/35.87
+rfdetr m 1.04/54.90 0.87/52.74 0.74/48.43 0.65/45.20 0.57/39.26 0.51/32.04 0.29/0.08 0.29/0.08 0.19/0.00 0.00/0.00 0.00/0.00 0.19/45.20
+rfdetr l 1.25/56.60 1.09/55.99 0.96/54.67 0.63/45.18 0.63/45.18 0.55/39.31 0.43/24.09 0.28/0.13 0.24/0.02 0.11/0.00 0.00/0.00 0.20/45.18
+RF-DETR Mean 0.97/53.25 0.82/50.29 0.74/47.20 0.59/40.19 0.53/29.56 0.45/21.91 0.32/6.08 0.25/0.06 0.16/0.01 0.03/0.00 0.00/0.00 0.16/39.13
+17-Model Mean 2.22/53.81 1.78/51.62 1.62/47.17 1.37/42.52 1.19/35.73 1.00/25.38 0.78/9.81 0.59/0.90 0.31/0.09 0.07/0.01 0.00/0.00 0.62/44.37
+Table S14. Multi-regime 11-tier negative-budget contraction continuums (β ∈ {0%,−10%, . . . ,−100%}) across all 17 detectors,
+comparing streaming CUDAGraph B=1, compute-bound batched CUDAGraph B=8, and standalone PyTorch B=1 (each independently
+constrained by Tmode(g) ≤ (1 + β)T0,mode on Dhold; bottom block isolates closed-form MM-FW-Ridge subgraph bridges vs. unbridged
+naive layer bypass across all 17 models).
+Streaming TRT+CUDAGraph (B=1) Batched TRT+CUDAGraph (B=8) Standalone PyTorch (B=1)
+Budget β ms ∆Time ID / OOD Ret. ID% ms ∆Time ID / OOD Ret. ID% ms ∆Time ID / OOD Ret. ID%
+0% 2.22 +0.0% 53.81/33.86 100.0% 1.62 +0.0% 53.81/33.86 100.0% 8.07 +0.0% 53.81/33.86 100.0%
+-10% 1.78 −17.3% 51.62/33.48 95.6% 1.19 −23.3% 52.40/33.84 97.3% 6.47 −20.7% 51.51/32.57 95.5%
+-20% 1.62 −26.6% 47.17/30.90 86.2% 1.17 −27.1% 51.82/33.58 96.2% 5.92 −26.6% 50.07/31.73 92.8%
+-30% 1.37 −37.1% 42.52/27.87 77.3% 0.83 −45.0% 48.84/31.30 90.7% 4.58 −43.2% 21.72/14.19 41.5%
+-40% 1.19 −46.1% 35.73/23.46 64.4% 0.80 −51.0% 47.20/30.43 87.4% 4.39 −46.4% 16.71/11.10 31.8%
+-50% 1.00 −56.1% 25.38/16.68 45.1% 0.62 −58.6% 44.37/28.42 82.3% 1.44 −78.9% 2.57/1.33 6.1%
+-60% 0.78 −66.1% 9.81/6.35 17.3% 0.52 −67.3% 39.16/25.41 71.7% 1.29 −81.2% 2.36/1.23 5.8%
+-70% 0.59 −73.4% 0.90/0.50 1.6% 0.38 −75.2% 31.05/19.83 56.7% 0.89 −87.7% 0.64/0.38 1.5%
+-80% 0.31 −86.8% 0.09/0.07 0.2% 0.24 −84.7% 15.40/9.68 27.6% 0.58 −92.2% 0.02/0.02 0.1%
+-90% 0.07 −96.8% 0.01/0.01 0.0% 0.14 −91.6% 0.42/0.35 0.7% 0.40 −95.3% 0.01/0.01 0.0%
+-100% 0.00 −100.0% 0.00/0.00 0.0% 0.00 −100.0% 0.00/0.00 0.0% 0.00 −100.0% 0.00/0.00 0.0%
+Bridge Ablation A (17-Model Deep Spatial / Partial-Dec): Naive vs. MM-FW-Ridge Naive: 19.42 AP MM-FW-Ridge: 25.42 AP Gain: +5.99 ID / +5.38 OOD
+Bridge Ablation B (17-Model Mid-Trunk Layer Bypass): Naive vs. MM-FW-Ridge Naive: 0.57 AP MM-FW-Ridge: 6.37 AP Gain: +5.80 ID / +2.91 OOD
+Bridge Ablation C (YOLO26 PAN-Neck Bypass @ 384): Naive vs. MM-FW-Ridge Naive: 1.37 AP MM-FW-Ridge: 18.95 AP Gain: +17.58 ID / +9.04 OOD
+S14
+
+===== PDF PAGE 28 =====
+Table S15. Effect of pairing our Memory-Graph (IR-ODWSP-DYN/ IR-ODWSP+) with external post-processing (NMS, Soft-
+NMS [3], Canonical WBF [29], and Score-Gated Hybrid WBF-NMS) on MS COCO [19] val2017 AP across 8 representative
+detectors spanning YOLO26 [15], EdgeCrafter [21], and RF-DETR [26].
+Reference Baselines Regime A: Shared-Query Mem Regime B: Unbound / Multi-View Mem + Post-Proc In-Graph Full
+Detector Official (1×) Official TTA (NMS) Compact (0-Post) +Post-NMS (.65) Unbound + WBF Unbound + NMS Best Hybrid / Flip-NMS IR-ODWSP+ (0-Post)
+yolo26s 47.79 49.96 48.88 48.65 (−0.23) 49.84 (o2o-6v) 49.96 (o2o-6v) 49.87 (o2m Hybrid) 49.89
+yolo26l 54.35 55.49 54.95 54.67 (−0.28) 55.58 (o2o-6v) 55.56 (o2m-6v) 55.57 (o2m Hybrid) 55.45
+ecdet s (COCO) 51.71 52.53 52.26 52.07 (−0.19) 50.72 (−1.54) 52.49 52.74 (2×Flip + NMS.70) 53.25
+ecdet x (COCO) 57.86 58.39 58.44 58.22 (−0.22) 54.82 (−3.62) 58.30 58.58 (2×Flip + NMS.70) 59.19
+ecdet o3652coco s 53.53 54.19 53.97 53.80 (−0.17) 49.00 (−4.97) 54.13 53.44 (Unbound Hybrid) 55.03
+ecdet o3652coco x 59.87 60.37 60.34 60.08 (−0.26) 55.49 (−4.85) 60.31 59.83 (Unbound Hybrid) 61.10
+rfdetr n (384) 48.41 51.18 53.15 53.04 (−0.11) 52.69 (−0.46) 52.91 53.38 (13-Grp Hybrid WBF-NMS) 54.63
+rfdetr m (576) 54.75 56.10 57.80 57.57 (−0.23) 57.25 (−0.55) 57.63 57.68 (13-Grp Hybrid WBF-NMS) 58.68
+C.6. Pairing Memory-Graph Routing with External
+Post-Processing (NMS / WBF)
+A natural question arising from Sec. 6.1 is whether pair-
+ing our in-graph Memory-Graph routing (IR-ODWSP-
+DYN/ IR-ODWSP+) with external NMS, Soft-NMS [3],
+or WBF [29] yields further improvements. Table S15 evalu-
+ates eight representative detectors across all four tracks on
+MS COCO val2017 under two distinct regimes—(A) ap-
+pending post-hoc NMS or Gaussian Soft-NMS directly after
+a uniform uncalibrated shared-query/anchor Memory-Graph
+probe (fixing uniform branch weights without Dhold tun-
+ing so post-processing effects are isolated cleanly), and
+(B) relaxing the single-view shared-query constraint so
+each multi-basin/scale/flip memory proposes independent
+candidates fused via canonical WBF, Batched NMS, or a
+score-gated Hybrid WBF-NMS (NMS cluster selection at
+IoU = 0.65 followed by s2 IoU2.5-weighted box expecta-
+tion over IoU ≥ 0.72 agreeing memories):
+1. Post-Hoc NMS on Shared-Query Memory-Graph Uni-
+versally Degrades Accuracy (8/8 Models, −0.11 to
+−0.28 AP): Because shared-query (DETR) and peak-
+protected (YOLO26) memory routing already produces 1-
+to-1 duplicate-free predictions per instance, applying hard
+NMS (IoU = 0.65) deletes legitimate crowded/occluded
+same-class True Positives rather than false duplicates (and
+even Gaussian Soft-NMS dips −0.01– − 0.05 AP).
+2. In-Decoder Shared-Query Fusion Outperforms Box-
+Space WBF/NMS on High-Capacity DETRs: Un-
+bound canonical WBF degrades DETRs by −0.46– −
+4.97 AP due to Top-300 low-confidence tail query dis-
+tortion, and even unbound 6-memory NMS on ECDet-X
+(58.30 AP) and ECDet (O365→COCO)-X (60.31 AP)
+trails in-decoder shared-query IR-ODWSP+ (59.19 and
+61.10 AP) by 0.89 and 0.79 AP, confirming that latent
+per-query trajectory fusion preserves substantially richer
+geometry than post-hoc box pruning.
+3. Targeted Gains When Unlocking Multi-View / o2m
+Proposals in Recall-Limited Regimes: Once external
+post-processing is permitted, relaxing single-view pro-
+posal bottlenecks improves three recall-limited regimes:
+(i) on YOLO26-S/L, unlocking our Procrustes bi-basin
+(WO365-pre, W0) memories across 6 views (o2o / o2m)
+with WBF or NMS jumps +0.63– + 1.08 AP over
+0-PostProc Compact Mem (55.58 AP on YOLO26-L,
+surpassing both Official TTA (NMS, 55.49) and 6v-
+WBF (55.56 AP) at identical 6-view budget); (ii) on
+low-resolution RF-DETR-N (384 × 384), unbound 13-
+Group multi-scale/flip proposals paired with score-gated
+Hybrid WBF-NMS lift Compact Mem from 53.15 to
+53.38 AP (+0.23 AP; +2.20 AP over Official TTA
+[NMS]); and (iii) on pure-COCO ECDet-COCO-S, fus-
+ing original and horizontal-flip shared-query Memory-
+Graphs via high-threshold NMS (IoU = 0.70) lifts AP
+from 52.26 to 52.74 AP (+0.48 AP), outperforming Of-
+ficial TTA (NMS, 52.53 AP), while zero-postprocessing
+IR-ODWSP+ reaches 53.25 AP.
+S15
+
+===== PDF PAGE 29 =====
+Figure S7. Extended qualitative gallery across all 6 natural OOD domains of COCO-O [22] (Cartoon, Handmake, Painting, Sketch,
+Tattoo, Weather) on EdgeCrafter-X [21] at 1.00× deployment cost, illustrating cross-basin collapse under naive WiSE-FT [38] vs. accurate
+zero-shot domain generalization under IR-ODWSP.
+D. Extended Multi-Domain Qualitative Results
+Figure S7 presents a six-row qualitative gallery spanning
+all six natural distribution shifts of COCO-O (Cartoon,
+Handmake, Painting, Sketch, Tattoo, Weather), compar-
+ing Official EdgeCrafter-X, Naive Cross-Model WiSE-FT
+(α = 0.85), and Symmetry-Aligned Cross-Model IR-
+ODWSP (1.00× inference speed). Across every domain,
+naive Euclidean interpolation across disjoint weight basins
+(cos = 0.340) suffers severe activation cancellation and
+misses primary foreground objects, whereas IR-ODWSP
+aligns channel variances and orthogonal bases without gra-
+dients to recover missed stylized objects and suppress spu-
+rious background detections. Specifically, across Cartoon
+and Sketch monochrome contours, Handmake craft geome-
+tries, Painting impressionist brushwork, Tattoo skin-ink
+occlusions, and Weather highway snow and glare, folded
+1.00× IR-ODWSP preserves tight box boundaries and high-
+confidence true positives without retraining weights or exter-
+nal post-hoc NMS.
+E. Limitations
+While IR-ODWSP achieves 100% non-regression and
+strictly positive blind gains across all 26 single- and cross-
+model detector settings at 1.00× deployment cost (β = 0%,
+2.22 ms CUDAGraph at B=1), the absolute AP gain of pure
+single-checkpoint 1.00× collapse on already heavily con-
+verged detectors is naturally bounded (+0.01– + 0.16 AP
+overall, up to +0.31 APs), as algebraic re-collapse C can-
+not increase the representational rank or spatial resolution
+of a frozen backbone; unlocking larger gains without re-
+training weights (+0.30 AP already at β ≤ +10% in IR-
+ODWSP-DYN, +1.05 AP at β ≤ +100% in IR-ODWSP-
+SG/IR-ODWSP-AUTO, and +2.14 AP in unconstrained IR-
+ODWSP+) trades off a user-customizable inference latency
+budget (Secs. C.3, C.4 and 6.1). Second, cross-model Or-
+thogonal Procrustes alignment (Eq. (15)) requires matching
+shared layer widths (din) between Waux and W0; extending
+exact zero-gradient transport across heterogeneous backbone
+channel widths remains an open direction.
+S16

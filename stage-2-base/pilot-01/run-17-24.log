@@ -1,0 +1,132 @@
+
+=== decision 17/30 (pilot-01-d0016) ===
+All three submission attempts returned host errors without diagnostic details. The archives were created successfully, but no candidate commits or evaluations were confirmed. I’ll check version history and the journal before retrying, to determine whether any submissions committed despite the errors and avoid duplicate candidates. The last confirmed active version is W000.
+
+[tool] history {"limit": 30}
+[observation] {"active": "W000", "recent_events": [{"kind": "program", "observation": {"analysis_version": "W000", "exit_code": 0, "job_id": "p-199f50b4428f2662", "program_sha256": "b53becb8875311f657b27bfeae4a1acbfdc9b7582e40959f692c7ca5d0270e8d", "state_sha256": "5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68", "timed_out": false}, "time": 1796284295.6991084}, {"kind": "program", "observation": {"analysis_version": "W000", "exit_code": 0, "job_id": "p-b72142c3fcd85981", "program_sha256": "2f31338c5e2c132a4cb47f5ade13897c999be833b72f2c704dc021598b0f6053", "state_sha256": "5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68", "timed_out": false}, "time": 1796284332.4883602}, {"kind": "candidate", "observation": {"after_abs_mean": 1.1795837879180908, "before_abs_mean": 1.1234130859375, "changed_elements": 4, "factor": 1.05, "parent": "W000", "tensor": "param:model.23.one2one_cv2.0.2.bias", "version": "W001"}, "time": 1796284406.240527}, {"kind": "candidate", "observation": {"after_abs_mean": 1.235754370689392, "before_abs_mean": 1.1234130859375, "changed_elements": 4, "factor": 1.1, "parent": "W000", "tensor": "param:model.23.one2one_cv2.0.2.bias", "version": "W002"}, "time": 1796284408.8118885}, {"kind": "evaluation", "observation": {"baseline": {"precision": 0.7484407484407485, "recall": 0.8391608391608392, "version": "W000"}, "delta": {"precision": 0.004158004158004158, "recall": 0.004662004662004615}, "detections_sha256": "558d6db59d34e24fb3eccd58075d57ce9cc3c78433a633a8a6b94d866fea1de2", "evaluation_set": {"fixed": true, "images": 128, "manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2"}, "f1": 0.7956043956043956, "fn": 67, "fp": 119, "ground_truth": 429, "images": 128, "map50": 0.7719802620844035, "precision": 0.7525987525987526, "predictions_file": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/.runtime/model/pilot-01/lab/evaluations/W001-128.jsonl", "raw_predictions_file": "/root/paddl
+
+[context] full=224333B sent=22344B messages=11 | tokens=16417 cost=$0.08732500000000001 time=14413ms
+
+=== decision 18/30 (pilot-01-d0017) ===
+History confirms that none of the three failed submissions created a verified version; W000 remains active. W003 is still the best measured candidate on the fixed development subset: P=0.765073, R=0.857809, with eight more TPs than W000.
+
+The submission errors do not establish their cause. Before retrying, I’ll inspect the exported state’s exact key, shape, and dtype, then prepare one center-preserving expansion archive using that schema and the conventional filename `replacements.npz`. This is preparation only—not an evaluation or a confirmed fix.
+
+[tool] run_research_program (code saved) {"timeout": 60, "version": "W000"}
+[program] exit=1 timeout=False seconds=0.705 job=p-0fbcce465044bafc files=[]
+[stdout] State key examples: ['t000000', 't000001', 't000002', 't000003', 't000004', 't000005', 't000006', 't000007', 't000008', 't000009', 't000010', 't000011']
+[stdout] Matching keys: []
+[stdout] Traceback (most recent call last):
+[stdout]   File "/work/program.py", line 10, in <module>
+[stdout]     assert len(matches) == 1, 'Need one unambiguous exact state key'
+[stdout] AssertionError: Need one unambiguous exact state key
+[stdout] 
+
+[context] full=237168B sent=30214B messages=11 | tokens=23503 cost=$0.13719499999999998 time=30508ms
+
+=== decision 19/30 (pilot-01-d0018) ===
+The preparation program failed before writing an archive: `/research/state.npz` uses anonymous keys such as `t000000`, not tensor names. This explains the latest assertion failure, but does not establish why the earlier submissions failed.
+
+I’ll inspect the export metadata to find the exact name-to-key mapping before preparing another replacement. W000 remains active; W003 remains the best measured candidate on the development subset.
+
+[tool] run_research_program (code saved) {"timeout": 60, "version": "W000"}
+[program] exit=0 timeout=False seconds=0.262 job=p-a21d462124692963 files=[]
+[stdout] Research root entries: ['evidence', 'inputs', 'kernel', 'lab_api.py', 'manifest.json', 'model.pt', 'state.npz']
+[stdout] Root file: lab_api.py bytes: 818
+[stdout] Root file: manifest.json bytes: 978
+[stdout] JSON schema: manifest.json dict ['baseline', 'evidence', 'evidence_version', 'inputs', 'model', 'program', 'state']
+[stdout] Root file: model.pt bytes: 105733198
+[stdout] Root file: state.npz bytes: 105587168
+[stdout] NPZ key count: 1093
+[stdout] Non-anonymous NPZ keys: ['__metadata__']
+[stdout] NPZ metadata: __metadata__ shape: (205986,) dtype: uint8
+[stdout] Inspection only; no replacement files or candidates created.
+[stdout] 
+
+[context] full=240627B sent=28020B messages=11 | tokens=21951 cost=$0.129535 time=24888ms
+
+=== decision 20/30 (pilot-01-d0019) ===
+The export contains `__metadata__` as a uint8 byte array; the previous inspection did not decode it. I’ll decode that metadata and inspect the local replacement API to establish the exact tensor mapping and archive format before another submission. No new candidate has been verified; W003 remains the best measured development-subset candidate.
+
+[tool] run_research_program (code saved) {"timeout": 60, "version": "W000"}
+[program] exit=0 timeout=False seconds=0.261 job=p-aad09f7cd17c95bf files=[]
+[stdout] Metadata type: dict
+[stdout] Metadata top-level keys: ['byteorder', 'schema', 'tensors']
+[stdout] Field schema: byteorder str
+[stdout] Field schema: schema int
+[stdout] Field schema: tensors list
+[stdout] First record: [{"array": "t000000", "dtype": "int64", "key": "buffer:model.0.bn.num_batches_tracked", "nbytes": 8, "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc", "shape": []}]
+[stdout] Target mapping: $.tensors[873] {"array": "t000873", "dtype": "float32", "key": "param:model.23.one2one_cv2.0.2.bias", "nbytes": 16, "sha256": "111f7e9f0f0d7d2cdf0fce9e34ccc3758be1531acb3c4071882420f3b5224079", "shape": [4]}
+[stdout] 
+[stdout] LOCAL API/MANIFEST: /research/lab_api.py
+[stdout] """Read exact state/inputs and write exact replacements inside the lab."""
+[stdout] import json
+[stdout] from pathlib import Path
+[stdout] import sys
+[stdout] 
+[stdout] import numpy as np
+[stdout] import torch
+[stdout] 
+[stdout] sys.path.insert(0, "/research")
+[stdout] from kernel import state
+[stdout] 
+[stdout] 
+[stdout] def load_state():
+[stdout]     return state.load_archive("/research/state.npz")
+[stdout] 
+[stdout] 
+[stdout] def load_input(name):
+[stdout]     array = np.load("/research/inputs/" + name + ".npy", allow_pickle=False)
+[stdout]     return torch.from_numpy(array)
+[stdout] 
+[stdout] 
+[stdout] def manifest():
+[stdout]     return json.loads(Path("/research/manifest.json").read_text(encoding="utf-8"))
+[stdout] 
+[stdout] 
+[stdout] def save_replacements(tensors, path="/out/replacements.npz"):
+[stdout]     return state.save_archive(path, tensors)
+[stdout] 
+[stdout] 
+[stdout] def save_tensors(tensors, path="/out/replacements.npz"):
+[stdout]     """Alias with an explicit name; the returned value is the archive SHA256."""
+[stdout]     return state.save_archive(path, tensors)
+[stdout] 
+[stdout] 
+[stdout] LOCAL API/MANIFEST: /research/manifest.json
+[stdout] {"baseline":{"state_sha256":"5d332956418d59a3533002e1480135b3cc50b46b989c01a87d43684feafb5b68","version":"W000"},"evidence":"evidence","evidence_version":"W000","inputs":["20260814597293ra00000678.jpg","20260814599996ra00000124.jpg","20260814599996ra00000325.jpg","20260814600073ra00000046.jpg","20260814600174ra00000028.jpg","20260814600174ra00000384.jpg","20260814600420ra00000231.jpg","20260814600433ra00000006.jpg","20260814600672ra00000004.jpg","20260814601059ra00000233.jpg","20260814601495ra00000
+
+[context] full=244465B sent=31971B messages=13 | tokens=23657 cost=$0.133025 time=18624ms
+
+=== decision 21/30 (pilot-01-d0020) ===
+The metadata maps the target bias to `t000873`, and the local API provides the archive writer. I’ll use that API rather than constructing an NPZ manually.
+
+The next candidate is a controlled ablation of W003: retain its 15% increase in opposing-distance sums while preserving box centers. This tests whether expansion alone accounts for the measured gain. The program will write and round-trip-check the replacement archive; submission and frozen evaluation remain pending.
+
+[tool] run_research_program (code saved) {"timeout": 60, "version": "W000"}
+[program] exit=0 timeout=False seconds=3.315 job=p-83313df105aee064 files=[{'bytes': 777, 'name': 'metadata.json', 'sha256': 'bcf210e87ace9065fc381acdfc0ce64b9bd7c028abd1e7e3e1b7a0d4d5ab5a0c'}, {'bytes': 767, 'name': 'replacements.npz', 'sha256': 'deee25c7ce7a47daf6235a17d0932902678f9e6b493627337c8a27a19c61fb35'}]
+[stdout] Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+[stdout] Loaded tensor type: Tensor
+[stdout] {"parent": "W000", "tensor": "param:model.23.one2one_cv2.0.2.bias", "hypothesis": "Center-preserving expansion ablation of W003 bias scaling", "formula": "b_new = b + 0.075*[b0+b2,b1+b3,b0+b2,b1+b3]", "before": [1.505859375, 0.60009765625, 1.763671875, 0.6240234375], "after": [1.751074194908142, 0.691906750202179, 2.0088868141174316, 0.715832531452179], "dtype": "float32", "shape": [4], "opposing_sum_delta": [0.49042975902557373, 0.1836181879043579], "center_delta_distance_units": [5.960464477539063e-08, 0.0], "archive_sha256": "deee25c7ce7a47daf6235a17d0932902678f9e6b493627337c8a27a19c61fb35", "status": "Prepared and round-trip checked only; not submitted or evaluated"}
+[stdout] 
+
+[context] full=250332B sent=35990B messages=11 | tokens=27033 cost=$0.15598499999999998 time=24044ms
+
+=== decision 22/30 (pilot-01-d0021) ===
+The replacement archive was successfully written and round-trip checked using the local API. It changes only the target bias, increasing opposing-distance sums by 15% while preserving centers to floating-point precision. This verifies archive preparation—not detection performance.
+
+I’ll submit this controlled ablation of W003, then evaluate the resulting version under the frozen protocol. W000 remains active.
+
+[tool] submit_replacements {"file": "replacements.npz", "job_id": "p-83313df105aee064", "parent": "W000"}
+[observation] {"changes": {"buffers": [], "parameters": ["param:model.23.one2one_cv2.0.2.bias"]}, "job_id": "p-83313df105aee064", "noop": false, "parent": "W000", "program_sha256": "b41eabb16d9f902b208fdd1e965c273c9745bdfe5bf8b5cbe129930c57e17c72", "replacement_keys": ["param:model.23.one2one_cv2.0.2.bias"], "version": "W007"}
+
+[context] full=255050B sent=27874B messages=11 | tokens=19847 cost=$0.10325500000000001 time=8463ms
+
+=== decision 23/30 (pilot-01-d0022) ===
+W007 was successfully committed, changing only the target bias; its detection performance is still untested. I’ll evaluate it on the fixed 128-image development subset to test the center-preserving expansion hypothesis. W000 remains active pending measured results.
+
+[tool] evaluate_candidate {"limit": 128, "version": "W007"}
+[evaluate] W007 images=128 P=0.7650727650727651 R=0.8578088578088578 F1=0.8087912087912088 TP/FP/FN=368/113/61 delta={'precision': 0.016632016632016633, 'recall': 0.018648018648018683}
+
+[context] full=256134B sent=25676B messages=11 | tokens=18677 cost=$0.099165 time=11043ms
+[pilot] interrupted between decisions

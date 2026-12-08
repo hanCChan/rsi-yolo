@@ -1,0 +1,57 @@
+[prepare] reusing research-pool evidence
+[prepare] reusing W000 fixed-128 baseline
+{
+  "prepared": true,
+  "research_images": 24,
+  "pool_images": 96,
+  "eval_images": 128,
+  "baseline": {
+    "version": "W000",
+    "precision": 0.7484407484407485,
+    "recall": 0.8391608391608392,
+    "f1": 0.7912087912087912,
+    "map50": 0.7700756760433498,
+    "tp": 360,
+    "fp": 121,
+    "fn": 69,
+    "ground_truth": 429,
+    "eval_images": 128,
+    "eval_manifest_sha256": "2258ff23b149bb5ac9cb704f813c38d0751253f334581e86a25686dec47c25e2"
+  },
+  "coverage": {
+    "types": {
+      "tp": 21,
+      "class_confusion_fp": 6,
+      "class_confusion_fn": 5,
+      "localization_fp": 5,
+      "localization_fn": 4,
+      "duplicate_fp": 8,
+      "background_fp": 12,
+      "missed_fn": 2
+    },
+    "classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      11,
+      12,
+      15,
+      16,
+      17,
+      18
+    ],
+    "images": 24,
+    "ground_truth_objects": 82,
+    "tp": 64,
+    "fp": 51,
+    "fn": 18
+  },
+  "setup": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/pilot-01/setup.json",
+  "precheck": "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/pilot-01/precheck.json"
+}

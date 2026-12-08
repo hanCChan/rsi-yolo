@@ -1,0 +1,6 @@
+==> 2026-08-13 11:13:08 <==
+# cmd: /root/paddlejob/workspace/env_run/yangkun/sattlite/Envs/miniconda3/bin/conda create --name yolo_env_a100 --file environment.txt --offline
+# conda version: 23.5.2
++<unknown>/linux-64::pip-23.3-py310h06a4308_0
++<unknown>/linux-64::python-3.10.0-h12debd9_0
+# update specs: ['python[url=file:///root/paddlejob/workspace/env_run/yangkun/sattlite/Envs/pip_installs/python-3.10.0-h12debd9_0.tar.bz2]', 'pip[url=file:///root/paddlejob/workspace/env_run/yangkun/sattlite/Envs/pip_installs/pip-23.3-py310h06a4308_0.tar.bz2]']

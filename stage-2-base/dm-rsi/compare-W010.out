@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/dm_rsi.py", line 1961, in <module>
+    main()
+  File "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/dm_rsi.py", line 1951, in main
+    compare(args)
+  File "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/dm_rsi.py", line 1907, in compare
+    results = [compare_stage1(context, version, split) for split in splits]
+  File "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/dm_rsi.py", line 1907, in <listcomp>
+    results = [compare_stage1(context, version, split) for split in splits]
+  File "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/dm_rsi.py", line 1095, in compare_stage1
+    payload = full_evaluate(context, version)
+  File "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/stage-2-base/dm_rsi.py", line 980, in full_evaluate
+    completed = subprocess.run(command, cwd=str(ROOT.parent / "stage-1"),
+  File "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/yolo1/lib/python3.10/subprocess.py", line 503, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/yolo1/lib/python3.10/subprocess.py", line 1141, in communicate
+    self.wait()
+  File "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/yolo1/lib/python3.10/subprocess.py", line 1204, in wait
+    return self._wait(timeout=timeout)
+  File "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/yolo1/lib/python3.10/subprocess.py", line 1938, in _wait
+    (pid, sts) = self._try_wait(0)
+  File "/root/paddlejob/workspace/env_run/hanchengcheng/rsi-yolo/yolo1/lib/python3.10/subprocess.py", line 1896, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+KeyboardInterrupt
