@@ -431,6 +431,9 @@ def _status(path, session, workspace, client, episodes, knowledge, *, state, err
         "error": error,
         "note": "One complete Astra; no DM roles/generation/exam. Subset results are not full-dev generalization.",
     }
+    evolution = getattr(workspace, "task_evolution", None)
+    if evolution is not None:
+        result["task_evolution"] = evolution.status()
     atomic_json(path, result)
     return result
 
@@ -472,11 +475,20 @@ def run(args, *, client_factory=None):
 
 
 def _run_locked(args, run_root, steps, *, client_factory=None):
+    task_driven = bool(getattr(args, "task_driven", False))
+    if task_driven and (getattr(args, "research_set_setup", None) or args.freeze_head
+                        or args.require_conv_regions or getattr(args, "require_broad_research", False)
+                        or getattr(args, "research_requirements", None)
+                        or not getattr(args, "open_layer_exploration", False)):
+        raise ValueError("Task-driven mode requires full development access and open model edits")
     # Detect edits during initialization instead of claiming disk bytes were loaded.
     startup_sources = [ROOT / name for name in (
         "lab/traffic_research.py", "lab/workspace.py", "agent/session.py",
         "run_research_smoke.py", "run_traffic_twohour.py", "adapters/yolo26.py",
         "astra_api/ducc_backend.py", "astra_api/client.py", "astra_api/process.py")]
+    if task_driven:
+        startup_sources.extend(ROOT / name for name in ("lab/error_atlas.py", "lab/task_evolution.py",
+                                                        "lab/asset_tools.py"))
     startup_hashes = {path: sha256_file(path) for path in startup_sources}
     if client_factory is None:
         os.environ["RSI_CLI_CAPTURE_DIR"] = str(run_root / "private-cli-diagnostics")
@@ -502,9 +514,7 @@ def _run_locked(args, run_root, steps, *, client_factory=None):
     from lab.workspace import ResearchWorkspace
     from learning.mechanism_bank import MechanismBank
     from scheduler.resource_broker import ResourceBroker
-    from rsi_v1 import knowledge_tools
-    # Stateless store tool factory only; do not construct DMContext or its loop.
-    from dm_rsi import data_tools
+    from lab.asset_tools import knowledge_tools, data_tools
     import prompts
 
     if not torch.cuda.is_available():
@@ -632,6 +642,8 @@ def _run_locked(args, run_root, steps, *, client_factory=None):
     if research_requirements:
         contract["research_requirements"] = research_requirements
         contract["paired_feedback_sha256"] = (paired_feedback or {}).get("changes_sha256")
+    if task_driven:
+        contract["task_driven"] = True
     contract_path = run_root / "input-contract.json"
     if focused:
         contract.update(focused_round=True, wall_seconds=args.max_seconds,
@@ -681,7 +693,8 @@ def _run_locked(args, run_root, steps, *, client_factory=None):
     )
     destination = workspace_root / "evidence"
     destination.mkdir(parents=True, exist_ok=True)
-    _hydrate_evaluations(workspace, inherit_root, asset_root, dataset, paired_feedback)
+    if not task_driven:
+        _hydrate_evaluations(workspace, inherit_root, asset_root, dataset, paired_feedback)
     # All 8381 development error/GT records remain available, not merely the
     # representative JPEG page. Pixel staging stays bounded per math program.
     evidence_sources = {
@@ -839,14 +852,38 @@ def _run_locked(args, run_root, steps, *, client_factory=None):
         "revise_knowledge", "list_knowledge", "register_data_program",
         "list_data_programs", "read_data_artifact", "record_observation",
     }
+    if task_driven:
+        direct -= {"open_joint_edits", "freeze_prediction", "submit_knowledge",
+                   "revise_knowledge", "record_observation"}
     tools = {key: value for key, value in all_tools.items() if key in direct}
+    evolution = None
+    if task_driven:
+        from .task_evolution import TaskEvolution, compact_batch
+        evolution = TaskEvolution(workspace, base, development, eval_names, profile,
+                                  lambda: args.max_seconds - (time.monotonic() - round_started))
+        workspace.task_evolution = evolution
+        tools["query_error_atlas"] = evolution.tool()
+        tools["evaluate_candidate"] = {
+            "description": "Evaluate a real edited version: fast fixed128, screen fixed512, or full development8381. "
+                           "Only full P/R can select the task champion. No threshold changes.",
+            "schema": {"type": "object", "properties": {
+                "version": {"type": "string"},
+                "scope": {"type": "string", "enum": ["fast", "screen", "full"]}},
+                "required": ["version"], "additionalProperties": False},
+            "handler": evolution.evaluate,
+        }
+        def task_batch(arguments, *, call_id=None):
+            return compact_batch(workspace.evaluate_experiment_batch(arguments, call_id=call_id))
+        tools["evaluate_experiment_batch"] = {**tools["evaluate_experiment_batch"],
+                                              "handler": task_batch}
     def prediction_feedback(arguments, *, call_id=None):
         """Deliver exact business/identity fields without repeated histogram payloads."""
         return compact_feedback(workspace.prediction_status(arguments, call_id=call_id))
     tools["prediction_status"] = {**tools["prediction_status"], "handler": prediction_feedback}
     if len(tools) > 31:
         raise ValueError("Tool catalog must leave room for read_transcript")
-    prompt = prompts.load("traffic_research_system")
+    prompt_name = "traffic_task_system" if task_driven else "traffic_research_system"
+    prompt = prompts.load(prompt_name)
     report = read_json(input_path("report"), max_bytes=32 * 1024**2)
     goal = args.goal_file.read_text(encoding="utf-8") if args.goal_file else None
     task = {
@@ -874,6 +911,12 @@ def _run_locked(args, run_root, steps, *, client_factory=None):
         "prior_paired_feedback": paired_feedback,
         "transfer_capacity": capacity,
     }
+    if evolution is not None:
+        task["task"] = "任务驱动模型进化：使用真实开发集GT自主编辑YOLO26权重，提高业务Precision和Recall"
+        task["error_atlas"] = evolution.initial()
+        task["validation"] = "All 8381 development images are fitting/selection data; original external holdout/research split remains excluded."
+        task["inherited"] = {key: handoff[key] for key in ("prior_round", "evaluations", "programs", "observations") if key in handoff}
+        task["constraints"] = "先实际编辑和评价；无需机制证明、知识登记或上游追踪。保留固定业务口径。"
     from .sandbox import sdk_reference, SDK_EXAMPLE, _LAB_API
     task["research_python_api"] = sdk_reference()
     task["research_python_example"] = SDK_EXAMPLE
@@ -918,6 +961,8 @@ def _run_locked(args, run_root, steps, *, client_factory=None):
         } for item in captures.list(limit=8)
             if all(row["image"] in set(research_names) for row in item["images"])]
         value["objective"] = goal
+        if evolution is not None:
+            value["task_evolution"] = evolution.status()
         return value
 
     def run_program(arguments, *, call_id=None):
@@ -928,6 +973,8 @@ def _run_locked(args, run_root, steps, *, client_factory=None):
             key: value for key, value in usage.items() if key not in {"samples", "reads"}}}
         result["research_usage"]["recorded_samples"] = len(usage.get("samples", []))
         result["research_coverage"] = workspace.research_progress()
+        if evolution is not None and "experiments" in result:
+            result["experiments"] = compact_batch(result["experiments"])
         return compact_feedback(result)
 
     def capture(arguments, *, call_id=None):
@@ -971,12 +1018,12 @@ def _run_locked(args, run_root, steps, *, client_factory=None):
         # candidate too, so a large batch does not start fresh work during closing.
         workspace.evaluate_candidate = timed_handler(workspace.evaluate_candidate)
     effective_prompt = prompt["text"]
-    if focused:
+    if focused and not task_driven:
         effective_prompt += (
             "\n\n本轮新协议优先于旧提示的每轮广度与完成要求：聚焦一个或少数关联科学问题，"
             "继承已有W/K/P/D，不必本轮重做64图或全部迁移验收。覆盖仍如实记录，不能冒充有效学习。"
             "及时保存完整可执行源码、证据、失败和下一轮问题；没有收益也可以安全结束。")
-    if open_exploration:
+    if open_exploration and not task_driven:
         effective_prompt += (
             "\n本轮宿主明确允许model.0–23全网络真实权重及内部计算探索，"
             "旧Detect冻结、先两区域独立再联合要求不适用。自主从Head现象追踪Neck/Backbone"
@@ -997,7 +1044,8 @@ def _run_locked(args, run_root, steps, *, client_factory=None):
         raise APIError("runtime_source_changed", "Source changed during initialization; no API request allowed.")
     _verify_prompt_manifest(session, run_root, effective_prompt, task, [
         Path(__file__).resolve(), ROOT / "lab/workspace.py", ROOT / "agent/session.py",
-        ROOT / "prompts/traffic_research_system.md", ROOT / "run_research_smoke.py",
+        ROOT / "prompts" / (prompt_name + ".md"), ROOT / "run_research_smoke.py",
+        *([ROOT / "lab/error_atlas.py", ROOT / "lab/task_evolution.py", ROOT / "lab/asset_tools.py"] if task_driven else []),
         ROOT / "lab/upstream.py", ROOT / "lab/paired_feedback.py",
         ROOT / "adapters/yolo26.py", ROOT / "astra_api/client.py",
         ROOT / "astra_api/ducc_backend.py", ROOT / "astra_api/process.py",
@@ -1150,6 +1198,15 @@ def _run_locked(args, run_root, steps, *, client_factory=None):
         error = {"code": type(caught).__name__, "message": str(caught)[:1000]}
         raise
     finally:
+        if (evolution is not None and state_name in {"astra_concluded", "decision_budget_finished",
+                "round_saved_time_bound", "round_success_budget_finished",
+                "project_call_budget_finished", "round_api_cost_budget_finished"}
+                and not session.snapshot().get("pending") and not args.prepare_only):
+            try:
+                evolution.finalize()
+            except Exception as failure:
+                atomic_json(evolution.root / "finalization-error.json", {
+                    "type": type(failure).__name__, "message": str(failure)[:2000]})
         _episodes(workspace, episodes, predictions)
         result = _status(status_path, session, workspace, client, episodes, knowledge,
                          state=state_name, error=error)

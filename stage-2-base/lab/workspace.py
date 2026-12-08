@@ -517,7 +517,7 @@ class ResearchWorkspace:
             case = dict(paired.get("after") or paired.get("before"))
             case["case_id"] = arguments["case_id"]
         else:
-            case = self._case_by_id(arguments["case_id"])
+            case = self._case_by_id(arguments["case_id"], arguments.get("version"))
         path = self._approved_image(case["image"])
         image = cv2.imread(str(path))
         if image is None:

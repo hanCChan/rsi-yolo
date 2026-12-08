@@ -156,7 +156,7 @@ def build(stage1=STAGE1, output=ATLAS):
 
     totals = collections.Counter(row["kind"] for row in rows)
     expected = {key: aggregate[key] for key in ("tp", "fp", "fn")}
-    if dict(totals) != expected:
+    if {key: totals[key] for key in expected} != expected:
         raise ValueError(f"Atlas totals {dict(totals)} differ from business evaluator {expected}")
 
     per_class = {}
@@ -243,8 +243,8 @@ def build(stage1=STAGE1, output=ATLAS):
                                       if row["kind"] != "tp")
     e01 = [row["confidence_gap"] for row in rows
            if row["atlas_type"] == "E01" and row["confidence_gap"] is not None]
-    precision = expected["tp"] / (expected["tp"] + expected["fp"])
-    recall = expected["tp"] / (expected["tp"] + expected["fn"])
+    precision = expected["tp"] / (expected["tp"] + expected["fp"]) if expected["tp"] + expected["fp"] else 0.0
+    recall = expected["tp"] / (expected["tp"] + expected["fn"]) if expected["tp"] + expected["fn"] else 0.0
     summary = {
         "schema_version": SCHEMA_VERSION, "version": report.get("version", "W000"),
         "population": report.get("population"), "images": aggregate["image_count"],
@@ -254,7 +254,7 @@ def build(stage1=STAGE1, output=ATLAS):
                    "report_sha256": sha256_file(report_path),
                    "profile_sha256": sha256_file(stage1 / "profile.json")},
         **expected, "precision": precision, "recall": recall,
-        "f1": 2 * precision * recall / (precision + recall),
+        "f1": 2 * precision * recall / (precision + recall) if precision + recall else 0.0,
         "atlas_types": ATLAS_TYPES,
         "fn_by_type": {t: type_totals[("fn", t)] for t in ATLAS_TYPES if type_totals[("fn", t)]},
         "fp_by_type": {t: type_totals[("fp", t)] for t in ATLAS_TYPES if type_totals[("fp", t)]},
@@ -377,16 +377,35 @@ class ErrorAtlas:
 
 
 def ensure(stage1=STAGE1, output=ATLAS):
-    """Build once; rebuild only when the Stage-1 cases/report changed."""
-    output = Path(output)
-    summary_path = output / "summary.json"
-    if summary_path.is_file():
-        source = json.loads(summary_path.read_text(encoding="utf-8")).get("source", {})
-        if (source.get("cases_sha256") == sha256_file(Path(stage1) / "cases.jsonl")
-                and source.get("report_sha256") == sha256_file(Path(stage1) / "report.json")):
-            return ErrorAtlas(output)
-    build(stage1, output)
-    return ErrorAtlas(output)
+    """Reuse the verified cache, or rebuild from CPU records only."""
+    import fcntl
+    stage1, output = Path(stage1), Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / ".atlas.lock").open("a+b") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        source = {key + "_sha256": sha256_file(stage1 / filename)
+                  for key, filename in (("cases", "cases.jsonl"),
+                                        ("report", "report.json"),
+                                        ("profile", "profile.json"))}
+        required = ("summary.json", "class_stats.json", "confusion.json", "error_groups.json",
+                    "fn_cases.jsonl", "fp_cases.jsonl", "tp_cases.jsonl", "case_index.sqlite3")
+        candidate = None
+        try:
+            if all((output / name).is_file() for name in required):
+                candidate = ErrorAtlas(output)
+                counts = dict(candidate._db.execute("SELECT kind, COUNT(*) FROM cases GROUP BY kind"))
+                summary = candidate.summary
+                if (summary.get("schema_version") == SCHEMA_VERSION
+                        and summary.get("source") == source
+                        and all(counts.get(k, 0) == summary[k] for k in ("tp", "fp", "fn"))
+                        and len(candidate.class_stats()) == 20):
+                    return candidate
+        except (OSError, ValueError, KeyError, sqlite3.Error):
+            pass
+        if candidate is not None:
+            candidate.close()
+        build(stage1, output)
+        return ErrorAtlas(output)
 
 
 def main():

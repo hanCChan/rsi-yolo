@@ -129,7 +129,6 @@ def supervise(args):
                 "--session-id", session_id, "--asset-session", "traffic-w000-01",
                 "--inherit-from", previous, "--stage1-setup",
                 str(ROOT.parent / "stage-1/business-traffic-w000-gpubound/setup.json"),
-                "--research-set-setup", str(ROOT / "splits/traffic-research-1024-v1/manifest.json"),
                 "--api-config", str(CONFIG), "--goal-file", str(args.goal_file),
                 "--decisions", str(decisions), "--max-seconds", str(args.max_seconds),
                 "--closing-reserve", str(args.closing_reserve),
@@ -140,6 +139,10 @@ def supervise(args):
                 "--candidate-budget", str(args.candidate_budget),
                 "--program-budget", str(args.program_budget), "--recovery-limit", "3",
                 "--focused-round", "--open-layer-exploration", "--device", "cuda:3"]
+            if getattr(args, "task_driven", False):
+                command.append("--task-driven")
+            else:
+                command.extend(["--research-set-setup", str(ROOT / "splits/traffic-research-1024-v1/manifest.json")])
             if not args.offline_acceptance:
                 command.extend(["--api-reserved-ceiling", str(allocation["reserved_ceiling"])])
             if args.steps is not None:
@@ -186,12 +189,13 @@ def main():
                         help="Explicitly allocate this round once on the historical ledger.")
     parser.add_argument("--round-api-calls", type=int, default=120)
     parser.add_argument("--round-max-reserved-usd", default="240")
-    parser.add_argument("--inherit-from", default="traffic-sol-14")
+    parser.add_argument("--inherit-from", default=None)
+    parser.add_argument("--legacy-research", action="store_true", help="Explicitly opt in to the old mechanism protocol.")
     parser.add_argument("--api-config", type=Path, default=CONFIG)
-    parser.add_argument("--goal-file", type=Path, default=ROOT / "prompts/traffic_astra_round15.md")
+    parser.add_argument("--goal-file", type=Path, default=None)
     parser.add_argument("--decisions", type=int, default=120)
     parser.add_argument("--max-seconds", type=int, default=7200)
-    parser.add_argument("--closing-reserve", type=int, default=900)
+    parser.add_argument("--closing-reserve", type=int, default=None)
     parser.add_argument("--forward-budget", type=int, default=160)
     parser.add_argument("--evaluation-budget", type=int, default=48)
     parser.add_argument("--candidate-budget", type=int, default=48)
@@ -200,6 +204,13 @@ def main():
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--steps", type=int)
     args = parser.parse_args()
+    args.task_driven = args.live and not args.legacy_research
+    if args.goal_file is None:
+        args.goal_file = ROOT / "prompts" / ("traffic_task_evolution.md" if args.task_driven else "traffic_astra_round15.md")
+    if args.inherit_from is None:
+        args.inherit_from = "traffic-astra-15" if args.task_driven else "traffic-sol-14"
+    if args.closing_reserve is None:
+        args.closing_reserve = min(2400, max(300, args.max_seconds // 3)) if args.task_driven else 900
     if args.live == args.offline_acceptance:
         parser.error("Choose exactly one of --live or --offline-acceptance; configuration changes do not start research")
     if args.offline_acceptance and (not args.single_round or args.decisions != 13):
